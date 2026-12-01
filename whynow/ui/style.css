@@ -403,14 +403,25 @@ a.wn-preview-link:hover .wn-pv-view { color: var(--emerald-bright); }
 [data-testid="stLayoutWrapper"]:has(> .st-key-wn_scroll_hint) { margin-bottom: -1rem !important; }
 /* "Choose a different company": a quiet link beside "Back to home" */
 .st-key-wn_report_links { gap: 1.1rem !important; }
-.st-key-wn_report_links [data-testid="stElementContainer"] { width: auto !important; flex: 0 0 auto !important; }
-.st-key-wn_choose_again button { background: transparent !important; border: none !important; padding: 0 !important;
+.st-key-wn_report_links [data-testid="stElementContainer"], .st-key-wn_scored [data-testid="stElementContainer"] {
+  width: auto !important; flex: 0 1 auto !important; }
+.st-key-wn_choose_again button, .st-key-wn_change_offer button { background: transparent !important; border: none !important; padding: 0 !important;
   min-height: 0; color: var(--blue-bright) !important; font-size: 0.85rem; font-weight: 600; box-shadow: none !important; }
-.st-key-wn_choose_again button p { font-size: 0.85rem; font-weight: 600; }
-.st-key-wn_choose_again button:hover { color: var(--head) !important; background: transparent !important; }
+.st-key-wn_choose_again button p, .st-key-wn_change_offer button p { font-size: 0.85rem; font-weight: 600; }
+.st-key-wn_choose_again button:hover, .st-key-wn_change_offer button:hover { color: var(--head) !important; background: transparent !important; }
 /* While research runs, the progress card sits right under the search bar */
 .st-key-wn_progress { scroll-margin-top: 1rem; }
 .st-key-wn_report_links { scroll-margin-top: 1rem; }
+
+/* "Change offer": the form sits flat inside the expander's card, with no "Press ⌘+Enter" hint */
+.st-key-wn_offer [data-testid="stForm"] { background: transparent !important; border: none !important; box-shadow: none;
+  padding: 0 !important; }
+.st-key-wn_offer [data-testid="InputInstructions"] { display: none !important; }
+
+/* "Scored against: …" under the fit card, with a quiet "(change)" link */
+.st-key-wn_scored { gap: 0.4rem !important; margin-top: -0.4rem; }
+.wn-scored { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+.wn-scored i { color: var(--body); }
 
 /* Filing history: a full-width card under the More about grid */
 .wn-mini-card.wide { grid-column: 1 / -1; }

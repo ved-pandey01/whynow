@@ -167,21 +167,34 @@ def test_owner_area_is_hidden_without_owner_1_in_the_address(page, monkeypatch):
             at.query_params[k] = v
         at.run()
         assert not at.exception
-        assert not [e for e in at.expander if e.label == "Owner"]
         assert not at.get("text_input") or not [t for t in at.text_input if t.key == "wn_owner_password"]
         assert "Owner mode" not in " ".join(c.value for c in at.caption)
+        assert "Owner mode is off" not in " ".join(w.value for w in at.warning)
     at = page()
     at.query_params["owner"] = "1"
     at.run()
-    assert [e for e in at.expander if e.label == "Owner"]                # shown with ?owner=1
+    assert [t for t in at.text_input if t.key == "wn_owner_password"]   # shown with ?owner=1
+
+
+def test_owner_box_is_near_the_top_of_the_page(page, monkeypatch):
+    """Ved couldn't find the box under the footer: it now comes straight after the top bar, before the search bar."""
+    monkeypatch.setenv("OWNER_PASSWORD", "open-sesame")
+    at = page()
+    at.query_params["owner"] = "1"
+    at.run()
+    order = [t.key for t in at.text_input]                              # in the order they appear on the page
+    assert order.index("wn_owner_password") < order.index("wn_company")
 
 
 def test_owner_mode_is_off_without_a_password(page, monkeypatch):
+    """No OWNER_PASSWORD in the secrets: ?owner=1 explains how to add it, instead of showing nothing."""
     monkeypatch.delenv("OWNER_PASSWORD", raising=False)
     at = page()
     at.query_params["owner"] = "1"
     at.run()
-    assert not [e for e in at.expander if e.label == "Owner"]
+    assert not at.exception
+    assert not [t for t in at.text_input if t.key == "wn_owner_password"]
+    assert any("add OWNER_PASSWORD to this app's Secrets" in w.value for w in at.warning)
 
 
 def test_usage_totals_only_for_the_owner(page, monkeypatch):

@@ -441,6 +441,16 @@ def fit_card(r, by_id):
     return card("ICP fit", "target", body)
 
 
+def offer_line(r):
+    """'Scored against: <first words of the offer>' under the fit card, so it's clear which offer was used."""
+    offer = " ".join((r.get("offer") or "").split())
+    default = not offer or offer == " ".join(settings.DEFAULT_OFFER.split())
+    words = (offer or settings.DEFAULT_OFFER).split()
+    short = " ".join(words[:settings.OFFER_LINE_WORDS]) + ("…" if len(words) > settings.OFFER_LINE_WORDS else "")
+    label = f"the default offer, <i>{esc(short)}</i>" if default else f"<i>{esc(short)}</i>"
+    return f'<div class="wn-scored">Scored against: {label}</div>'
+
+
 def role_html(r):
     if not r.get("suggested_role"):
         return '<p class="wn-empty">No one: this company isn\'t worth contacting.</p>'

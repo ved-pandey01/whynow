@@ -159,6 +159,8 @@ def research_company(company_number, typed, on_step=_no_progress):
     warnings = []
 
     profile = ch.get_company_profile(company_number)
+    if not (typed or "").strip() or ch.as_company_number(typed):
+        typed = profile["name"]   # a company number says nothing about the brand: use the official name everywhere
     # Official SIC meanings from Companies House, so the AI never has to guess what a code means
     sic = "; ".join(profile["sic_descriptions"]) or None
     sources.add("companies_house", f"Companies House: {profile['name']}", profile["source"], _lines([

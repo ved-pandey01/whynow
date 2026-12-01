@@ -53,7 +53,14 @@ def search_filters():
                          max_chars=60)
         trade.text_input("Industry", placeholder="Keyword or SIC code, e.g. software", key="wn_industry",
                          max_chars=60)
+        st.text_input(settings.BRAND_LABEL, placeholder=settings.BRAND_PLACEHOLDER, key="wn_brand",
+                      max_chars=settings.MAX_SEARCH_CHARS, help=settings.BRAND_HELP)
         st.toggle("Include dissolved companies", value=False, key="wn_include_dissolved")
+
+
+def typed_brand():
+    """The 'Brand name or website (optional)' box, tidied ('' when empty). Not a filter: it never hides companies."""
+    return " ".join((st.session_state.get("wn_brand") or "").split())[:settings.MAX_SEARCH_CHARS]
 
 
 def current_filters():
@@ -157,13 +164,17 @@ def owner_link_opened():
 
 
 def owner_login():
-    """A small, quiet 'Owner' area under the footer."""
+    """With ?owner=1: the owner's password box, near the top of the page (or how to set the password up)."""
     if is_owner():
         st.caption("Owner mode: no daily limit, 'Research a list' and usage totals are on.")
         return
-    with st.expander("Owner", key="wn_owner_login"):
+    if not config.get_secret("OWNER_PASSWORD"):
+        st.warning(settings.OWNER_SETUP_MESSAGE, icon=":material/key:")
+        return
+    with st.container(key="wn_box_owner"):
+        st.markdown("**Owner login**")
         entered = st.text_input("Owner password", type="password", key="wn_owner_password")
-        if st.button("Unlock", key="wn_owner_unlock"):
+        if st.button("Unlock", key="wn_owner_unlock", type="primary"):
             if check_owner_password(entered):
                 st.session_state["owner"] = True
                 st.rerun()
@@ -245,10 +256,7 @@ def search_form():
         st.html(ui.searches_left_line(usage.searches_left(visitor_id())))
     search_filters()
     tried = try_chips()
-    # The offer keeps its default unless the user opens "Change offer"
-    with st.expander("Change offer", key="wn_offer"):
-        st.text_area("What are you selling?", value=settings.DEFAULT_OFFER, height=80, key="offer_text")
-        st.caption(settings.OFFER_HINT)
+    offer_box()
     if tried:
         run_try(tried)
     if submitted and len(typed) > settings.MAX_SEARCH_CHARS:
@@ -261,6 +269,52 @@ def search_form():
         start_search(typed)
 
 
+def current_offer():
+    """The offer applied with 'Apply offer' (kept for the whole visit), or the default one."""
+    return (st.session_state.get("applied_offer") or "").strip() or settings.DEFAULT_OFFER
+
+
+def offer_box():
+    """
+    'Change offer': type what you're selling, then press 'Apply offer'. The applied offer is remembered for the
+    rest of the visit and used for every new search; typing alone changes nothing.
+    """
+    if "offer_text" not in st.session_state:
+        st.session_state["offer_text"] = current_offer()   # the box shows the offer in use
+    with st.expander("Change offer", key="wn_offer", on_change="rerun"):
+        # A form sends the text and the click together, so a click straight after typing always applies the new text
+        with st.form("wn_offer_form", border=False):
+            st.text_area("What are you selling?", height=80, key="offer_text")
+            st.caption(settings.OFFER_HINT)
+            st.form_submit_button("Apply offer", key="wn_apply_offer", icon=":material/check:", on_click=apply_offer)
+        note = st.session_state.pop("offer_note", None)
+        if note:
+            st.success(note)
+    if st.session_state.pop("scroll_to_offer", False):
+        scroll_to(".st-key-wn_offer", "offer")
+
+
+def open_offer_box():
+    """'(change)' on a report: open 'Change offer' and scroll to it (runs before the page is redrawn)."""
+    st.session_state["wn_offer"] = True
+    st.session_state["scroll_to_offer"] = True
+
+
+def apply_offer():
+    """'Apply offer' (runs before the page is redrawn): save what's in the box as the offer for this visit.
+    An empty box means the default offer, which is then shown in the box."""
+    text = " ".join((st.session_state.get("offer_text") or "").split())
+    default = not text or text == " ".join(settings.DEFAULT_OFFER.split())
+    st.session_state["applied_offer"] = "" if default else text
+    note = "Using the default offer ✓" if default else "Offer applied ✓"
+    if "report" in st.session_state:
+        note += " New research will use this offer."
+    st.session_state["offer_note"] = note
+    if default:
+        st.session_state["offer_text"] = settings.DEFAULT_OFFER
+
+
+
 def start_search(typed, paid_lookup=True):
     """
     Search Companies House and show the company list (the Research button and ?company= links both use this).
@@ -269,8 +323,9 @@ def start_search(typed, paid_lookup=True):
     """
     for key in ("report", "email", "emails", "sample"):
         st.session_state.pop(key, None)
-    st.session_state["offer"] = st.session_state.get("offer_text") or settings.DEFAULT_OFFER
+    st.session_state["offer"] = current_offer()
     st.session_state["typed"] = typed
+    st.session_state["brand"] = typed_brand()   # used for the research, if filled in (see run_report)
     for key in ("registration", "last_matches", "chosen", "search_info"):
         st.session_state.pop(key, None)
     filters = current_filters()
@@ -320,7 +375,8 @@ def run_try(chip):
     name, website, number = chip
     for key in ("report", "email", "emails", "sample", "matches", "last_matches", "chosen"):
         st.session_state.pop(key, None)
-    st.session_state["offer"] = st.session_state.get("offer_text") or settings.DEFAULT_OFFER
+    st.session_state["offer"] = current_offer()
+    st.session_state.pop("brand", None)   # a Try company has its own website
     st.session_state["typed"] = website   # the website still guides the news and signal searches
     run_report({"company_number": number, "name": name})
 
@@ -506,8 +562,10 @@ def run_report(choice):
     Only fresh research counts towards today's limits, counted as it starts; the sample and cached
     companies are free, and a failed attempt is given back.
     """
-    typed = choice.get("typed") or st.session_state["typed"]
-    offer = st.session_state["offer"]
+    # The brand box wins (e.g. "The AA" for AUTOMOBILE ASSOCIATION DEVELOPMENTS LIMITED); a company number
+    # typed in the search bar is swapped for the official name inside report.research_company
+    typed = st.session_state.get("brand") or choice.get("typed") or st.session_state["typed"]
+    offer = st.session_state.get("offer") or current_offer()
     fresh = cached_report(report_id(choice["company_number"], typed, offer)) is None
     if fresh:
         allowed, reason = usage.live_search_allowed(visitor_id(), owner=is_owner())
@@ -702,6 +760,9 @@ def show_report(r):
 
     left, right = st.columns([3, 2])
     left.html(ui.fit_card(r, by_id))
+    with left, st.container(key="wn_scored", horizontal=True, vertical_alignment="center"):
+        st.html(ui.offer_line(r))
+        st.button("(change)", key="wn_change_offer", type="tertiary", on_click=open_offer_box)
     with right:
         show_contact(r)
 
@@ -756,7 +817,7 @@ def batch_report(match, typed, offer, box):
 
 def run_batch(names):
     """Research each company in turn with live progress (the work itself is in batch.research_list)."""
-    offer = st.session_state.get("offer_text") or settings.DEFAULT_OFFER
+    offer = current_offer()
     overall = st.progress(0.0)
     box = st.empty()
     rows, reports = batch.research_list(
@@ -805,6 +866,8 @@ def main():
     search_from_link()
     open_sample_from_link()
     st.html(ui.topbar())
+    if owner_link_opened():
+        owner_login()            # near the top, so it's easy to find
     if st.session_state.get("batch_mode") and is_owner() and "report" not in st.session_state:
         batch_page()
     elif "report" in st.session_state or st.session_state.get("matches") is not None:
@@ -815,7 +878,5 @@ def main():
     else:
         landing()
     st.html(ui.footer())
-    if config.get_secret("OWNER_PASSWORD") and owner_link_opened():
-        owner_login()
 
 main()

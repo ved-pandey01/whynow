@@ -141,6 +141,15 @@ APP_TYPING_LINES = [             # the animated amber line on the landing page
 SEARCH_PLACEHOLDER = "Type a company or website, e.g. cognism.com"
 SEARCH_PLACEHOLDER_PHONE = "Company or website"   # on screens under 600px, so it isn't cut off
 OFFER_HINT = "WhyNow uses this to score the fit and write your email."
+OFFER_LINE_WORDS = 8               # "Scored against: …" on each report shows the offer's first words
+BRAND_LABEL = "Brand name or website (optional)"
+BRAND_PLACEHOLDER = "e.g. The AA or theaa.com"
+BRAND_HELP = ("Big brands often trade under a different name from their legal one (The AA is registered as "
+              "AUTOMOBILE ASSOCIATION DEVELOPMENTS LIMITED). Search for the legal name or number above; this is "
+              "then used for the news, website and LinkedIn searches and as the report's title. "
+              "A brand name gives the best title.")
+OWNER_SETUP_MESSAGE = ("Owner mode is off: no owner password is set. On Streamlit Cloud, add OWNER_PASSWORD to "
+                       "this app's Secrets (App settings → Secrets), then reboot the app. Locally, add it to .env.")
 EMAIL_PERSONAS = {                 # who the email is for, and what that person cares about
     "Head of Sales": "meetings and pipeline: helping their reps book more meetings and build more pipeline",
     "Head of RevOps": "tools and data: cleaner data, less manual research, and tools that fit the sales stack",
