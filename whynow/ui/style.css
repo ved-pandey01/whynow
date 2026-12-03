@@ -13,6 +13,8 @@
   --tint: #EEF0FA;          /* hover, chips, tiles */
   --navy: #0B1430;          /* hero */
   --navy-2: #0E1D45;
+  --navy-deep: #060B1F;     /* the hero's left side */
+  --royal: #3B82F6;  --indigo: #6366F1;   /* the glass tile's 'WhyNow' gradient (with --teal) */
   --on-dark: #FFFFFF;
   --on-dark-muted: #B4BEDD; /* secondary text on the hero */
   --blue: #3B5BFD;          /* accent */
@@ -156,6 +158,69 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 
 /* ---------- Hero (dark) and the report pages' dark band ---------- */
 .st-key-wn_hero { padding: var(--s6) var(--s6) var(--s5); margin: var(--s1) 0 var(--s3); gap: var(--s1) !important; }
+/* The hero's own background: deep navy on the left (clean, for the text) to royal blue, a soft teal glow on the right */
+.st-key-wn_hero::before {
+  background: radial-gradient(460px 400px at 80% 50%, rgba(20, 184, 166, 0.30), transparent 70%),
+              linear-gradient(90deg, var(--navy-deep) 0%, #08112B 34%, #13307F 66%, #1B3C9E 100%) !important; }
+.st-key-wn_hero::after { display: none; }   /* the old tile grid: the glass artwork has its own */
+/* Left: the big headline (one sentence per line) and the description */
+.stApp .wn-hero-headline { font-family: var(--f-head) !important; font-size: var(--t-64); font-weight: 700; line-height: 1.05;
+  letter-spacing: 0; color: var(--on-dark); margin: 0; padding: 0; }
+.wn-hero-headline span { display: block; }
+/* Right: a frosted glass tile with a light-catching edge, in a grid of softer tiles that fade away */
+.wn-hero-art { position: relative; height: 380px; display: flex; align-items: center; justify-content: center; }
+.wn-art-glow { position: absolute; inset: 8% 4%; border-radius: 50%; filter: blur(32px);
+  background: radial-gradient(closest-side, rgba(20, 184, 166, 0.42), rgba(59, 130, 246, 0.16) 60%, transparent 100%); }
+.wn-art-grid { position: absolute; inset: -48px -64px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Crect x='10' y='10' width='220' height='220' rx='44' fill='white' fill-opacity='0.05' stroke='white' stroke-opacity='0.12'/%3E%3C/svg%3E"); background-size: 240px 240px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); }
+.wn-glass { position: relative; width: min(100%, 420px); aspect-ratio: 4 / 3; border-radius: 40px; display: flex;
+  align-items: center; justify-content: center;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.08));
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 30px 80px rgba(6, 11, 31, 0.5), 0 0 64px rgba(20, 184, 166, 0.18); }
+/* The bright edge: light blue to teal, brightest on the top and left (a ring drawn with a mask, no hard lines) */
+.wn-glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 1) 0%, rgba(125, 211, 252, 0.9) 22%, rgba(45, 212, 191, 0.65) 48%,
+              rgba(45, 212, 191, 0.12) 78%, rgba(255, 255, 255, 0.04) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.wn-glass-word { font-family: var(--f-display); font-weight: 800; font-size: 72px; letter-spacing: -0.045em; line-height: 1;
+  background: linear-gradient(100deg, var(--royal) 0%, var(--indigo) 50%, var(--teal) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  opacity: 0.9; filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.45)); }
+/* Under the search bar: one small grey row (free searches · Try: … · Filters · Change offer) */
+.st-key-wn_quickrow { gap: var(--s1) var(--s2) !important; flex-wrap: wrap; padding-left: var(--s3); position: relative; z-index: 5; }
+.st-key-wn_quickrow > * { width: auto !important; flex: 0 0 auto !important; position: relative; }
+.st-key-wn_quickrow > * + *::before { content: "·"; position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
+  color: var(--on-dark-muted); font-size: var(--t-14); }
+.st-key-wn_quickrow > :has(> [class*="st-key-wn_scroll_"]), .st-key-wn_quickrow > [class*="st-key-wn_scroll_"] { display: none; }
+.st-key-wn_quickrow .wn-searches-left { padding: 0; font-size: var(--t-14); }
+.st-key-wn_quickrow .st-key-wn_try { padding: 0; gap: 4px var(--s2) !important; }
+.st-key-wn_quickrow .wn-try-label { font-weight: 500; margin-right: -8px; }
+.st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary span:has(> [data-testid="stIconMaterial"]) { display: none; }   /* plain words */
+/* On the hero the search row shares its width with the artwork: a little less padding, so the hint fits */
+.st-key-wn_hero .st-key-wn_search { gap: var(--s1) !important; }
+.st-key-wn_hero .st-key-wn_search [data-testid="stHorizontalBlock"] { padding-left: 12px; }
+.st-key-wn_hero .st-key-wn_search [data-testid="stFormSubmitButton"] > button { padding: 0 14px; }
+.st-key-wn_hero .st-key-wn_hero_sample button { padding: 0 var(--s2); }
+.st-key-wn_quickrow .st-key-wn_try .stButton > button { height: auto; min-height: 0; padding: 0 !important; border: none !important;
+  background: transparent !important; color: var(--on-dark-muted) !important; font-weight: 500; }
+.st-key-wn_quickrow .st-key-wn_try .stButton > button:hover { color: var(--on-dark) !important; background: transparent !important;
+  text-decoration: underline; }
+.st-key-wn_quickrow [class*="st-key-wn_try_"] + [class*="st-key-wn_try_"]::before { content: "·"; position: absolute;
+  left: -10px; top: 50%; transform: translateY(-50%); color: var(--on-dark-muted); }
+.st-key-wn_quickrow [class*="st-key-wn_try_"] { position: relative; }
+.st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary { padding: 0 !important; font-weight: 500; }
+:is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary,
+:is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary p {
+  color: var(--on-dark-muted) !important; font-size: var(--t-14); }
+:is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary:hover p { color: var(--on-dark) !important; }
+/* Filters and Change offer open as small floating panels, so the row stays one line */
+.st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) details { position: relative; }
+.st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) [data-testid="stExpanderDetails"] {
+  position: absolute; top: calc(100% + var(--s1)); left: 0; width: min(560px, 80vw); z-index: 60;
+  background: var(--navy-2) !important; box-shadow: 0 16px 40px rgba(6, 11, 31, 0.45); }
 /* The hero and band are large rounded panels: 24px of light page on the left, right and top */
 .st-key-wn_hero::before, .st-key-wn_hero::after, .st-key-wn_band::before {
   left: calc(50% - 50vw + var(--panel-gap)); width: calc(100vw - 2 * var(--panel-gap)); border-radius: var(--r-panel); }
@@ -177,7 +242,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   color: var(--on-dark); margin: 12px 0 0; }
 /* Animated "Because…" line: typed in, held, faded; quiet, pure CSS */
 .stApp .wn-hero-desc { font-family: var(--f-body); font-size: var(--t-20); font-weight: 400; line-height: 1.5;
-  color: var(--on-dark); max-width: 880px; margin: 12px 0 0; }   /* about 820px, wide enough for 2 lines */
+  color: var(--on-dark); max-width: 880px; margin: var(--s3) 0 var(--s1); }   /* about 820px, wide enough for 2 lines */
 .wn-typing { display: grid; margin: 12px 0 var(--s1); min-height: 20px; }
 .wn-typing span { grid-area: 1 / 1; white-space: nowrap; font-size: var(--t-14); font-weight: 500; color: var(--on-dark-muted);
   clip-path: inset(0 100% 0 0); animation: wn-type 16s infinite both; }
@@ -203,7 +268,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 [data-testid="stElementContainer"]:has(.wn-anchor) { margin-bottom: calc(-1 * var(--s2)); height: 0; }
 .st-key-wn_search { max-width: 880px; flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: var(--s2) !important; }
 .st-key-wn_search > * { width: auto !important; }
-.st-key-wn_search > :first-child { flex: 1 1 420px; }
+.st-key-wn_search > :first-child { flex: 1 1 380px; }
 .st-key-wn_search [data-testid="stForm"] { background: transparent !important; border: none !important; box-shadow: none; padding: 0 !important; }
 .st-key-wn_search [data-testid="stHorizontalBlock"] { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--r-pill); padding: 6px 6px 6px var(--s3); align-items: center; gap: var(--s1); flex-wrap: nowrap !important;
@@ -227,7 +292,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 .st-key-wn_search [data-testid="stFormSubmitButton"] > button:hover { background: var(--tint) !important; }
 .st-key-wn_hero_sample button, .st-key-wn_hero_sample button[kind="secondary"] {
   background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.6) !important; color: var(--on-dark) !important;
-  min-height: 60px; padding: 0 var(--s3); }
+  min-height: 60px; padding: 0 20px; }
 .st-key-wn_hero_sample button:hover { background: rgba(255, 255, 255, 0.08) !important; border-color: var(--on-dark) !important; }
 
 /* Under the search bar, on the dark hero and band: quiet text, Filters, Try chips and Change offer */
@@ -606,6 +671,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   .st-key-wn_hero { padding: var(--s5) var(--s2) var(--s4); }
   .st-key-wn_band { padding: var(--s3) var(--s2) var(--s2); }
   .stApp .wn-hero-title { font-size: calc(56px * 0.56); }
+  .stApp .wn-hero-headline { font-size: var(--t-40); }
+  .wn-hero-art { height: 240px; margin-top: var(--s2); }
+  .wn-glass { width: min(100%, 280px); border-radius: 28px; }
+  .wn-glass-word { font-size: 56px; }
+  .st-key-wn_quickrow { padding-left: var(--s1); gap: var(--s1) var(--s2) !important; }
+  .st-key-wn_quickrow > * + *::before { content: none; }   /* the row wraps on phones: no dots at the start of a line */
+  .wn-art-grid { inset: 0; }                                /* stays inside the screen (no sideways scrolling) */
+  .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) [data-testid="stExpanderDetails"] { position: static; width: auto; }
   .stApp .wn-hero-desc { font-size: var(--t-16); }
   .stApp .wn-hero-sub { font-size: var(--t-20); }
   .wn-typing span { font-size: var(--t-14); }

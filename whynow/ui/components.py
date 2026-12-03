@@ -212,12 +212,21 @@ def search_anchor():
 
 
 def hero():
-    """The dark hero's text: a huge 'WhyNow', the headline and the quiet animated 'Because…' line (pure CSS)."""
-    typing = "".join(f"<span>{esc(line)}</span>" for line in settings.APP_TYPING_LINES[:4])
-    return (f'<div class="wn-hero-text"><h1 class="wn-hero-title">{esc(settings.APP_NAME)}</h1>'
-            f'<p class="wn-hero-sub">{esc(settings.APP_HEADLINE)}</p>'
-            f'<p class="wn-hero-desc">{esc(settings.HERO_DESCRIPTION)}</p>'
-            f'<div class="wn-typing" aria-label="{esc(settings.APP_TYPING_LINES[0])}">{typing}</div></div>')
+    """The hero's left side: the big headline (one sentence per line) and the two-line product description."""
+    sentences = [x.strip() for x in settings.APP_HEADLINE.replace(". ", ".|").split("|")]
+    headline = "".join(f"<span>{esc(x)}</span>" for x in sentences)
+    return (f'<div class="wn-hero-text"><h1 class="wn-hero-headline">{headline}</h1>'
+            f'<p class="wn-hero-desc">{esc(settings.HERO_DESCRIPTION)}</p></div>')
+
+
+def hero_art():
+    """
+    The hero's right side, CSS only (no images): a large frosted glass tile with a light-catching blue-to-teal edge,
+    in a grid of bigger, softer tiles that fade away, with 'WhyNow' inside in a blue, indigo and teal gradient.
+    """
+    return (f'<div class="wn-hero-art" role="img" aria-label="{esc(settings.APP_NAME)}">'
+            f'<div class="wn-art-glow"></div><div class="wn-art-grid"></div>'
+            f'<div class="wn-glass"><span class="wn-glass-word">{esc(settings.APP_NAME)}</span></div></div>')
 
 
 def section_head(anchor, title, kicker=None):

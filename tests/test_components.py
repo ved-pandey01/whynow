@@ -84,14 +84,12 @@ def test_model_note_is_short_and_never_shows_errors():
                                                   "(backup model; gemini-3.6-flash failed: Gemini is having problems)")
 
 
-def test_hero_has_name_slogan_and_typing_lines():
+def test_hero_has_the_headline_and_description_only():
     from whynow import settings
     out = ui.hero()
-    assert '<h1 class="wn-hero-title">WhyNow</h1>' in out
-    assert '<p class="wn-hero-sub">Know the fit. Know the moment.</p>' in out
-    for line in settings.APP_TYPING_LINES:
-        assert ui.esc(line) in out
-    assert "<script" not in out   # the animation is pure CSS
+    assert '<h1 class="wn-hero-headline"><span>Know the fit.</span><span>Know the moment.</span></h1>' in out
+    assert ui.esc(settings.HERO_DESCRIPTION) in out
+    assert "wn-hero-title" not in out and "wn-typing" not in out    # no separate 'WhyNow' title or typing line
 
 
 def test_nav_has_logo_menus_and_actions():

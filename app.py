@@ -352,14 +352,16 @@ def search_form(sample_button=False):
             open_sample(sample)
     with st.container(key="wn_scroll_hint"):   # hidden box: the short search hint on phones
         st.html(ui.phone_placeholder_script(), unsafe_allow_javascript=True)
-    if not is_owner():
-        visitor = visitor_id()
-        allowed, reason = usage.live_search_allowed(visitor)
-        st.html(ui.searches_left_line(usage.searches_left(visitor), bonus_used=usage.bonus_for(visitor) > 0,
-                                      total_reached=reason == "total"))
-    search_filters()
-    tried = try_chips()
-    offer_box()
+    # One small grey row: '2 free searches left today · Try: Cognism · Darktrace · Paddle · Filters · Change offer'
+    with st.container(key="wn_quickrow", horizontal=True, vertical_alignment="center", gap="small"):
+        if not is_owner():
+            visitor = visitor_id()
+            allowed, reason = usage.live_search_allowed(visitor)
+            st.html(ui.searches_left_line(usage.searches_left(visitor), bonus_used=usage.bonus_for(visitor) > 0,
+                                          total_reached=reason == "total"))
+        tried = try_chips()
+        search_filters()
+        offer_box()
     if tried:
         run_try(tried)
     if submitted and len(typed) > settings.MAX_SEARCH_CHARS:
@@ -541,8 +543,11 @@ def open_sample_from_link():
 def landing():
     """The home page: the dark hero with the search bar, then What you get, the product showcase and results."""
     with st.container(key="wn_hero"):
-        st.html(ui.hero())
-        search_form(sample_button=True)
+        text_side, art_side = st.columns([2, 1], vertical_alignment="center", gap="small")
+        with text_side:
+            st.html(ui.hero())                 # the headline and the product description
+            search_form(sample_button=True)
+        art_side.html(ui.hero_art())           # the glass tile with 'WhyNow' (CSS only)
     limit_card_if_reached()     # e.g. a Try chip when today's searches are used up
     st.html(ui.what_you_get())
     st.html(ui.showcase())

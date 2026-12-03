@@ -153,12 +153,27 @@ def test_lighter_headings_smaller_hero_and_rounded_panels():
     assert "border-radius: var(--r-panel)" in rule(".st-key-wn_hero::before, .st-key-wn_hero::after, .st-key-wn_band::before")
 
 
-def test_hero_has_the_description_above_the_typing_line():
+def test_hero_description_and_glass_artwork():
     out = ui.hero()
-    assert "Research any UK company in under a minute. Get verified company data" in out
-    assert out.index("wn-hero-sub") < out.index("wn-hero-desc") < out.index("wn-typing")
+    assert out.index("wn-hero-headline") < out.index("wn-hero-desc")
     desc = CSS.split(".stApp .wn-hero-desc {")[1].split("}")[0]
-    assert "var(--t-20)" in desc and "font-weight: 400" in desc and "max-width: 880px" in desc
+    assert "var(--t-20)" in desc and "font-weight: 400" in desc
+    art = ui.hero_art()
+    assert 'class="wn-glass"' in art and '<span class="wn-glass-word">WhyNow</span>' in art and "<img" not in art
+    word = CSS.split(".wn-glass-word {")[1].split("}")[0]
+    assert "var(--royal)" in word and "var(--indigo)" in word and "var(--teal)" in word and "background-clip: text" in word
+    assert "--navy-deep: #060B1F" in CSS and "--royal: #3B82F6" in CSS
+
+
+def test_one_compact_row_under_the_search_bar():
+    import re
+    from pathlib import Path
+    app = (Path(__file__).resolve().parent.parent / "app.py").read_text()
+    row = app[app.index('with st.container(key="wn_quickrow"'):]
+    row = row[:row.index("if tried:")]
+    order = [row.index(x) for x in ("searches_left_line", "try_chips()", "search_filters()", "offer_box()")]
+    assert order == sorted(order)
+    assert "content: \"·\"" in CSS
 
 
 def test_the_page_youre_on_is_highlighted_in_the_samples_menu():
