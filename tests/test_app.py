@@ -95,7 +95,8 @@ def research_and_open(at):
 def test_landing_shows_brand_slogan_and_how_it_works(app):
     app.run()
     page = html(app)
-    for text in [settings.APP_LABEL, ">WHYNOW<", "Know the fit. Know the moment.", "What you get",
+    for text in [settings.APP_LABEL, ">WHYNOW<", "Know the fit. Know the moment.", "Inside every report",
+                 "Four things you get from a single search.",
                  "Research an account in under a minute", "Account research", "Fit scoring", "Outreach writing",
                  "Exports and batch", "15 of 15"]:
         assert text in page

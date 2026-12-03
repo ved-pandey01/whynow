@@ -197,8 +197,10 @@ SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scrip
 COPYRIGHT_YEAR = 2026
 ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
 ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
-TEST_COUNT = 582                   # keep in step with the README badge (a test checks they match)
+TEST_COUNT = 583                   # keep in step with the README badge (a test checks they match)
 
+WHAT_YOU_GET_TITLE = "Inside every report"
+WHAT_YOU_GET_SUB = "Four things you get from a single search."
 WHAT_YOU_GET = [
     {"pill": "About 45 seconds", "title": "Account research",
      "line": "A sourced brief on any UK company, from official and public data.",

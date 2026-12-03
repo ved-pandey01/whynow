@@ -219,9 +219,12 @@ def hero():
             f'<p class="wn-hero-desc">{esc(settings.HERO_DESCRIPTION)}</p></div>')
 
 
-def section_head(anchor, title, kicker=None):
+def section_head(anchor, title, kicker=None, sub=None, size=""):
+    """A section's heading, with an optional small line above (kicker) or a grey line below (sub)."""
     kick = f'<div class="wn-kicker">{esc(kicker)}</div>' if kicker else ""
-    return f'<div id="{esc(anchor)}" class="wn-section-head">{kick}<h2>{esc(title)}</h2></div>'
+    below = f'<p class="wn-section-sub">{esc(sub)}</p>' if sub else ""
+    css = f"wn-section-head {size}".strip()
+    return f'<div id="{esc(anchor)}" class="{css}">{kick}<h2>{esc(title)}</h2>{below}</div>'
 
 
 def what_you_get():
@@ -237,7 +240,8 @@ def what_you_get():
             f'<p class="wn-best"><b>Best for:</b> {esc(c["best_for"])}</p>'
             f'<ul>' + "".join(f"<li>{esc(b)}</li>" for b in c["bullets"]) + '</ul>'
             f'<div class="wn-card-btns">{primary}{a(s_href, esc(s_label), "wn-btn wn-btn-outline")}</div></article>')
-    return (f'<section class="wn-section">{section_head("what-you-get", "What you get")}'
+    head = section_head("what-you-get", settings.WHAT_YOU_GET_TITLE, sub=settings.WHAT_YOU_GET_SUB, size="smaller")
+    return (f'<section class="wn-section">{head}'
             f'<div class="wn-offer-grid">{"".join(cards)}</div></section>')
 
 

@@ -344,6 +344,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 /* ---------- Home page sections (light) ---------- */
 .wn-section { margin: var(--s12) 0 0; scroll-margin-top: 96px; }
 .wn-section-head { scroll-margin-top: 96px; margin-bottom: var(--s5); }
+/* 'Inside every report': 30% smaller than the other section headings, with a short grey line under it */
+.stApp .wn-section .wn-section-head.smaller h2 { font-size: calc(var(--t-48) * 0.7); }
+.wn-section-sub { font-size: var(--t-18); color: var(--muted); margin: var(--s1) 0 0; }
 .wn-kicker { font-size: var(--t-14); font-weight: 600; color: var(--muted); margin-bottom: var(--s1); }
 .stApp .wn-section h2 { font-family: var(--f-head) !important; font-size: var(--t-48); font-weight: 600; line-height: 1.15;
   letter-spacing: 0; color: var(--ink); margin: 0; padding: 0; }
@@ -705,6 +708,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   .st-key-wn_offer summary, .st-key-wn_filters summary { padding-left: var(--s1) !important; }
   .wn-section { margin-top: var(--s8); }
   .stApp .wn-section h2 { font-size: 32px; }
+  .stApp .wn-section .wn-section-head.smaller h2 { font-size: calc(32px * 0.7); }
+  .wn-section-sub { font-size: var(--t-16); }
   .wn-offer-grid { grid-template-columns: 1fr; gap: var(--s2); }
   .wn-offer-card { padding: var(--s3); }
   .stApp .wn-offer-card h3 { font-size: 24px; }

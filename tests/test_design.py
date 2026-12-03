@@ -225,3 +225,11 @@ def test_privacy_popup_opens_from_the_consent_line():
 def test_announcement_is_about_a_public_feature():
     """'Research a list' is owner-only on the live demo, so the announcement mustn't promise it to visitors."""
     assert "list" not in settings.ANNOUNCEMENT[0].lower()
+
+
+def test_inside_every_report_heading_is_smaller_with_a_grey_line():
+    out = ui.what_you_get()
+    assert '<h2>Inside every report</h2><p class="wn-section-sub">Four things you get from a single search.</p>' in out
+    assert 'class="wn-section-head smaller"' in out and "What you get</h2>" not in out
+    assert "calc(var(--t-48) * 0.7)" in CSS.split(".stApp .wn-section .wn-section-head.smaller h2 {")[1].split("}")[0]
+    assert "color: var(--muted)" in CSS.split(".wn-section-sub {")[1].split("}")[0]
