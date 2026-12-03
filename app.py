@@ -12,6 +12,7 @@ Run it with:
     .venv/bin/streamlit run app.py
 """
 
+import contextlib
 import hashlib
 import hmac
 import json
@@ -332,11 +333,11 @@ def friendly_error(e):
 # ---------------------------------------------------------------------------
 # Landing page
 # ---------------------------------------------------------------------------
-def search_form(sample_button=False):
+def search_form(sample_button=False, row_box=None):
     """
     One rounded search bar with the button inside (on the dark hero or band), then the free-searches line,
     Filters, Try chips and "Change offer". On the home page, the outlined "See a sample report" button sits
-    beside the bar.
+    beside the bar, and that small row goes into row_box (a container just below the hero).
     """
     st.html(ui.search_anchor())   # where '#search' links ("Try it live", "Research a company") scroll to
     with st.container(key="wn_search"):
@@ -353,7 +354,8 @@ def search_form(sample_button=False):
     with st.container(key="wn_scroll_hint"):   # hidden box: the short search hint on phones
         st.html(ui.phone_placeholder_script(), unsafe_allow_javascript=True)
     # One small grey row: '2 free searches left today · Try: Cognism · Darktrace · Paddle · Filters · Change offer'
-    with st.container(key="wn_quickrow", horizontal=True, vertical_alignment="center", gap="small"):
+    with (row_box if row_box is not None else contextlib.nullcontext()), \
+            st.container(key="wn_quickrow", horizontal=True, vertical_alignment="center", gap="small"):
         if not is_owner():
             visitor = visitor_id()
             allowed, reason = usage.live_search_allowed(visitor)
@@ -542,12 +544,11 @@ def open_sample_from_link():
 
 def landing():
     """The home page: the dark hero with the search bar, then What you get, the product showcase and results."""
-    with st.container(key="wn_hero"):
-        text_side, art_side = st.columns([2, 1], vertical_alignment="center", gap="small")
-        with text_side:
-            st.html(ui.hero())                 # the headline and the product description
-            search_form(sample_button=True)
-        art_side.html(ui.hero_art())           # the glass tile with 'WhyNow' (CSS only)
+    hero = st.container(key="wn_hero")
+    below = st.container(key="wn_below_hero")   # the small grey row sits just below the hero, centred
+    with hero:
+        st.html(ui.hero())                       # the headline and the product description
+        search_form(sample_button=True, row_box=below)
     limit_card_if_reached()     # e.g. a Try chip when today's searches are used up
     st.html(ui.what_you_get())
     st.html(ui.showcase())

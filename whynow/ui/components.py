@@ -219,16 +219,6 @@ def hero():
             f'<p class="wn-hero-desc">{esc(settings.HERO_DESCRIPTION)}</p></div>')
 
 
-def hero_art():
-    """
-    The hero's right side, CSS only (no images): a large frosted glass tile with a light-catching blue-to-teal edge,
-    in a grid of bigger, softer tiles that fade away, with 'WhyNow' inside in a blue, indigo and teal gradient.
-    """
-    return (f'<div class="wn-hero-art" role="img" aria-label="{esc(settings.APP_NAME)}">'
-            f'<div class="wn-art-glow"></div><div class="wn-art-grid"></div>'
-            f'<div class="wn-glass"><span class="wn-glass-word">{esc(settings.APP_NAME)}</span></div></div>')
-
-
 def section_head(anchor, title, kicker=None):
     kick = f'<div class="wn-kicker">{esc(kicker)}</div>' if kicker else ""
     return f'<div id="{esc(anchor)}" class="wn-section-head">{kick}<h2>{esc(title)}</h2></div>'

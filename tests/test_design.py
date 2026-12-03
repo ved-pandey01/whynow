@@ -153,27 +153,29 @@ def test_lighter_headings_smaller_hero_and_rounded_panels():
     assert "border-radius: var(--r-panel)" in rule(".st-key-wn_hero::before, .st-key-wn_hero::after, .st-key-wn_band::before")
 
 
-def test_hero_description_and_glass_artwork():
+def test_simple_hero_headline_description_and_glass_grid():
     out = ui.hero()
     assert out.index("wn-hero-headline") < out.index("wn-hero-desc")
+    headline = CSS.split(".stApp .wn-hero-headline {")[1].split("}")[0]
+    assert "var(--t-56)" in headline and "white-space: nowrap" in headline       # one line on desktop
     desc = CSS.split(".stApp .wn-hero-desc {")[1].split("}")[0]
-    assert "var(--t-20)" in desc and "font-weight: 400" in desc
-    art = ui.hero_art()
-    assert 'class="wn-glass"' in art and '<span class="wn-glass-word">WhyNow</span>' in art and "<img" not in art
-    word = CSS.split(".wn-glass-word {")[1].split("}")[0]
-    assert "var(--royal)" in word and "var(--indigo)" in word and "var(--teal)" in word and "background-clip: text" in word
-    assert "--navy-deep: #060B1F" in CSS and "--royal: #3B82F6" in CSS
+    assert "var(--t-20)" in desc and "font-weight: 400" in desc and "max-width: 1000px" in desc
+    grid = CSS.split(".st-key-wn_hero::after {")[1].split("}")[0]
+    assert "display: block" in grid and "rx='36'" in grid and "stroke-opacity='0.13'" in grid   # faint glass squares
+    assert not hasattr(ui, "hero_art") and "wn-glass" not in CSS                 # no tile, no logo in the hero
 
 
-def test_one_compact_row_under_the_search_bar():
-    import re
+def test_the_small_row_sits_just_below_the_hero():
     from pathlib import Path
     app = (Path(__file__).resolve().parent.parent / "app.py").read_text()
-    row = app[app.index('with st.container(key="wn_quickrow"'):]
+    landing = app[app.index("def landing():"):]
+    landing = landing[:landing.index("\n\n\ndef ")]
+    assert 'below = st.container(key="wn_below_hero")' in landing and "row_box=below" in landing
+    assert "justify-content: center" in CSS.split(".st-key-wn_below_hero .st-key-wn_quickrow {")[1].split("}")[0]
+    row = app[app.index('st.container(key="wn_quickrow"'):]
     row = row[:row.index("if tried:")]
     order = [row.index(x) for x in ("searches_left_line", "try_chips()", "search_filters()", "offer_box()")]
     assert order == sorted(order)
-    assert "content: \"·\"" in CSS
 
 
 def test_the_page_youre_on_is_highlighted_in_the_samples_menu():
