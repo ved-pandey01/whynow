@@ -187,7 +187,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 @keyframes wn-light-pass {
   0% { -webkit-mask-position: 130% 0, 0 0; mask-position: 130% 0, 0 0; }
   100% { -webkit-mask-position: -30% 0, 0 0; mask-position: -30% 0, 0 0; } }
-.stApp .wn-hero-headline { font-family: var(--f-head) !important; font-size: var(--t-56); font-weight: 700; line-height: 1.1;
+.stApp .wn-hero-headline { font-family: var(--f-head) !important; font-size: calc(var(--t-56) * 0.6); font-weight: 700; line-height: 1.1;
   letter-spacing: 0; color: var(--on-dark); margin: 0; padding: 0; white-space: nowrap; }
 .wn-hero-headline span + span { margin-left: 0.28em; }   /* one line on desktop */
 /* Under the search bar: one small grey row (free searches · Try: … · Filters · Change offer) */
@@ -687,7 +687,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   .st-key-wn_hero { padding: var(--s8) var(--s2) var(--s8); }
   .st-key-wn_band { padding: var(--s3) var(--s2) var(--s2); }
   .stApp .wn-hero-title { font-size: calc(56px * 0.56); }
-  .stApp .wn-hero-headline { font-size: 36px; white-space: normal; }
+  .stApp .wn-hero-headline { font-size: 24px; white-space: normal; }
   .wn-hero-headline span { display: block; }
   .wn-hero-headline span + span { margin-left: 0; }
   .st-key-wn_quickrow { padding-left: var(--s1); gap: var(--s1) var(--s2) !important; }
