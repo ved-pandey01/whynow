@@ -142,8 +142,9 @@ APP_TYPING_LINES = [             # the animated amber line on the landing page
 ]
 SEARCH_PLACEHOLDER = "Type a company or website, e.g. cognism.com"
 SEARCH_PLACEHOLDER_PHONE = "Company or website"   # on screens under 600px, so it isn't cut off
-OFFER_LABEL = "Add what you sell"   # the link that opens the offer panel
-OFFER_HINT = "Tell us your product or service, and we'll tailor the fit score and outreach email to it."
+OFFER_LABEL = "Tailor report"   # the link that opens the offer panel (no "sell" in the hero)
+OFFER_BOX_LABEL = "What you do, or why you're researching"
+OFFER_HINT = "Tell us what you do or why you're researching, and we'll tailor the fit score and email to it."
 OFFER_LINE_WORDS = 8               # "Scored against: …" on each report shows the offer's first words
 BRAND_LABEL = "Brand name or website (optional)"
 BRAND_PLACEHOLDER = "e.g. The AA or theaa.com"

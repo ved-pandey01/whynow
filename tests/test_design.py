@@ -173,7 +173,7 @@ def test_the_small_row_sits_just_below_the_hero():
     assert 'below = st.container(key="wn_below_hero")' in landing and "row_box=below" in landing
     assert "justify-content: center" in CSS.split(".st-key-wn_below_hero .st-key-wn_quickrow {")[1].split("}")[0]
     tools = app[app.index('st.container(key="wn_tools")'):]
-    tools = tools[:tools.index('st.container(key="wn_quickrow"')]
+    tools = tools[:tools.index("sample = load_sample()")]
     assert "search_filters()" in tools and "offer_box()" in tools          # inside the hero, under the search bar
     row = app[app.index('st.container(key="wn_quickrow"'):]
     row = row[:row.index("if tried:")]
@@ -185,9 +185,11 @@ def test_panels_open_inside_the_hero_and_the_offer_is_renamed():
     tools = CSS.split(".st-key-wn_tools summary {")[1].split("}")[0]
     assert "position: absolute" in tools                                    # the two links share one row
     assert "position: absolute" not in CSS.split('.st-key-wn_tools [data-testid="stExpanderDetails"] {')[1].split("}")[0]
-    assert settings.OFFER_LABEL == "Add what you sell"
-    assert settings.OFFER_HINT == ("Tell us your product or service, and we'll tailor the fit score and outreach "
-                                   "email to it.")
+    assert settings.OFFER_LABEL == "Tailor report"
+    assert settings.OFFER_HINT == ("Tell us what you do or why you're researching, and we'll tailor the fit score "
+                                   "and email to it.")
+    for text in (settings.OFFER_LABEL, settings.OFFER_BOX_LABEL, settings.OFFER_HINT, ui.hero()):
+        assert "sell" not in text.lower()                                   # no 'sell' anywhere in the hero
 
 
 def test_gentle_hero_motion_that_respects_reduce_motion():

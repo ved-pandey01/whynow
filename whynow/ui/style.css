@@ -214,11 +214,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 :is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary:hover p { color: var(--on-dark) !important; }
 /* 'Filters · Add what you sell': a small light row under the search bar. Each panel opens in place right below the
    row (the summaries sit on one line at the top; the open panel flows underneath, so the hero simply grows) */
-.st-key-wn_tools { position: relative; padding-top: 26px; gap: 0 !important; max-width: 880px; }
+.st-key-wn_search { align-items: flex-start !important; }   /* the sample button stays level with the search box */
+.st-key-wn_search_box { gap: 0 !important; }
+.st-key-wn_tools { position: relative; padding-top: 34px; gap: 0 !important; }   /* 12px gap + the row of links */
 .st-key-wn_tools [data-testid="stExpander"], .st-key-wn_tools details { position: static !important; }
-.st-key-wn_tools summary { position: absolute !important; top: 0; width: auto !important; padding: 0 !important; }
-.st-key-wn_tools .st-key-wn_filters summary { left: var(--s3); }
-.st-key-wn_tools .st-key-wn_offer summary { left: 124px; }
+.st-key-wn_tools summary { position: absolute !important; top: 12px; width: auto !important; padding: 0 !important; }
+.st-key-wn_tools .st-key-wn_offer summary { right: 6px; }      /* ends under the 'Research →' button */
+.st-key-wn_tools .st-key-wn_filters summary { right: 148px; }
 .st-key-wn_tools .st-key-wn_offer summary::before { content: "·"; position: absolute; left: -14px; color: var(--on-dark-muted); }
 :is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_tools summary p { font-size: var(--t-14) !important; font-weight: 500; }
 .st-key-wn_tools [data-testid="stExpanderDetails"] { margin-top: var(--s2) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -279,27 +281,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 .st-key-wn_search { max-width: 880px; flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: var(--s2) !important; }
 .st-key-wn_search > * { width: auto !important; }
 .st-key-wn_search > :first-child { flex: 1 1 380px; }
-.st-key-wn_search [data-testid="stForm"] { background: transparent !important; border: none !important; box-shadow: none; padding: 0 !important; }
-.st-key-wn_search [data-testid="stHorizontalBlock"] { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
+.st-key-wn_search [data-testid="stForm"]:not(.st-key-wn_tools *) { background: transparent !important; border: none !important; box-shadow: none; padding: 0 !important; }
+.st-key-wn_search [data-testid="stHorizontalBlock"]:not(.st-key-wn_tools *) { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--r-pill); padding: 6px 6px 6px var(--s3); align-items: center; gap: var(--s1); flex-wrap: nowrap !important;
   backdrop-filter: blur(6px); transition: border-color .15s, background .15s; }
-.st-key-wn_search [data-testid="stHorizontalBlock"]:focus-within { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.12); }
-.st-key-wn_search [data-testid="stColumn"] { min-width: 0 !important; width: auto !important; }
-.st-key-wn_search [data-testid="stColumn"]:first-child { flex: 1 1 auto !important; }
-.st-key-wn_search [data-testid="stColumn"]:last-child { flex: 0 0 auto !important; }
-.st-key-wn_search [data-testid="stTextInputRootElement"], .st-key-wn_search [data-baseweb="input"],
-.st-key-wn_search [data-baseweb="base-input"] {
+.st-key-wn_search [data-testid="stHorizontalBlock"]:focus-within:not(.st-key-wn_tools *) { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.12); }
+.st-key-wn_search [data-testid="stColumn"]:not(.st-key-wn_tools *) { min-width: 0 !important; width: auto !important; }
+.st-key-wn_search [data-testid="stColumn"]:first-child:not(.st-key-wn_tools *) { flex: 1 1 auto !important; }
+.st-key-wn_search [data-testid="stColumn"]:last-child:not(.st-key-wn_tools *) { flex: 0 0 auto !important; }
+.st-key-wn_search [data-testid="stTextInputRootElement"]:not(.st-key-wn_tools *),
+.st-key-wn_search [data-baseweb="input"]:not(.st-key-wn_tools *),
+.st-key-wn_search [data-baseweb="base-input"]:not(.st-key-wn_tools *) {
   background: transparent !important; border: none !important; box-shadow: none !important; outline: none !important; }
-.st-key-wn_search input { background: transparent !important; color: var(--on-dark) !important; -webkit-text-fill-color: var(--on-dark);
+.st-key-wn_search input:not(.st-key-wn_tools *) { background: transparent !important; color: var(--on-dark) !important; -webkit-text-fill-color: var(--on-dark);
   font-size: var(--t-16); padding-left: 0; text-overflow: ellipsis; caret-color: var(--on-dark); }
-.st-key-wn_search input::placeholder { color: var(--on-dark-muted); -webkit-text-fill-color: var(--on-dark-muted); opacity: 1; }
+.st-key-wn_search input:not(.st-key-wn_tools *)::placeholder { color: var(--on-dark-muted); -webkit-text-fill-color: var(--on-dark-muted); opacity: 1; }
 /* No "0/100" counter or "Press Enter to submit form" hint: the 100-character cap still works quietly */
 .st-key-wn_search [data-testid="InputInstructions"] { display: none !important; }
-.st-key-wn_search [data-testid="stFormSubmitButton"] > button,
-.st-key-wn_search [data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"] {
+.st-key-wn_search [data-testid="stFormSubmitButton"] > button:not(.st-key-wn_tools *),
+.st-key-wn_search [data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"]:not(.st-key-wn_tools *) {
   background: var(--card) !important; color: var(--ink) !important; border: none !important; min-height: 48px; padding: 0 var(--s3);
   white-space: nowrap; }
-.st-key-wn_search [data-testid="stFormSubmitButton"] > button:hover { background: var(--tint) !important; }
+.st-key-wn_search [data-testid="stFormSubmitButton"] > button:hover:not(.st-key-wn_tools *) { background: var(--tint) !important; }
 .st-key-wn_hero_sample button, .st-key-wn_hero_sample button[kind="secondary"] {
   background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.6) !important; color: var(--on-dark) !important;
   min-height: 60px; padding: 0 20px; }
@@ -695,8 +698,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   .wn-typing span { font-size: var(--t-14); }
   .st-key-wn_search { flex-direction: column !important; align-items: stretch; }
   .st-key-wn_search > :first-child { flex: 1 1 auto; }
-  .st-key-wn_search [data-testid="stHorizontalBlock"] { padding-left: var(--s2); }
-  .st-key-wn_search [data-testid="stFormSubmitButton"] > button { padding: 0 var(--s2); }
+  .st-key-wn_search [data-testid="stHorizontalBlock"]:not(.st-key-wn_tools *) { padding-left: var(--s2); }
+  .st-key-wn_search [data-testid="stFormSubmitButton"] > button:not(.st-key-wn_tools *) { padding: 0 var(--s2); }
   .st-key-wn_hero_sample button { width: 100%; min-height: 48px; }
   .wn-searches-left, .st-key-wn_try { padding-left: var(--s1); }
   .st-key-wn_offer summary, .st-key-wn_filters summary { padding-left: var(--s1) !important; }

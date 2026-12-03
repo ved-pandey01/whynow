@@ -55,7 +55,7 @@ def apply(at, text):
     return at
 
 
-# --- 1. Add what you sell (the offer) ---------------------------------------------------------------------------
+# --- 1. Tailor report (the offer) ---------------------------------------------------------------------------
 def test_apply_offer_saves_it_and_says_so(page):
     at = page()
     at.run()
@@ -110,7 +110,7 @@ def test_change_link_opens_the_offer_box(page):
     assert "Scored against: the default offer, <i>An AI tool that helps SDR teams research…</i>" in html(at)
     at.button(key="wn_change_offer").click().run()
     assert not at.exception
-    assert next(e for e in at.expander if e.label == "Add what you sell").proto.expanded is True
+    assert next(e for e in at.expander if e.label == "Tailor report").proto.expanded is True
 
 
 def test_applying_while_a_report_is_open_explains_what_happens(page):

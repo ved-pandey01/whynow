@@ -342,22 +342,24 @@ def search_form(sample_button=False, row_box=None):
     """
     st.html(ui.search_anchor())   # where '#search' links ("Try it live", "Research a company") scroll to
     with st.container(key="wn_search"):
-        with st.form("search", border=False):
-            text, button = st.columns([5, 1.3], vertical_alignment="center")
-            typed = text.text_input("Company name or website", placeholder=settings.SEARCH_PLACEHOLDER,
-                                    label_visibility="collapsed", max_chars=settings.MAX_SEARCH_CHARS,
-                                    key="wn_company")
-            submitted = button.form_submit_button("Research →", type="primary")
+        # The search box, with 'Filters · Tailor report' right under it, aligned to its right edge (their panels
+        # open below, inside the hero, so the hero grows)
+        with st.container(key="wn_search_box"):
+            with st.form("search", border=False):
+                text, button = st.columns([5, 1.3], vertical_alignment="center")
+                typed = text.text_input("Company name or website", placeholder=settings.SEARCH_PLACEHOLDER,
+                                        label_visibility="collapsed", max_chars=settings.MAX_SEARCH_CHARS,
+                                        key="wn_company")
+                submitted = button.form_submit_button("Research →", type="primary")
+            with st.container(key="wn_tools"):
+                search_filters()
+                offer_box()
         sample = load_sample() if sample_button else None
         if sample_button and st.button("See a sample report", key="wn_hero_sample", icon=":material/visibility:",
                                        disabled=sample is None):
             open_sample(sample)
     with st.container(key="wn_scroll_hint"):   # hidden box: the short search hint on phones
         st.html(ui.phone_placeholder_script(), unsafe_allow_javascript=True)
-    # A small light row under the search bar: 'Filters · Add what you sell' (each opens its panel right below)
-    with st.container(key="wn_tools"):
-        search_filters()
-        offer_box()
     # One small grey row: '2 free searches left today · Try: Cognism · Darktrace · Paddle'
     with (row_box if row_box is not None else contextlib.nullcontext()), \
             st.container(key="wn_quickrow", horizontal=True, vertical_alignment="center", gap="small"):
@@ -394,7 +396,7 @@ def offer_box():
     with st.expander(settings.OFFER_LABEL, key="wn_offer", on_change="rerun"):
         # A form sends the text and the click together, so a click straight after typing always applies the new text
         with st.form("wn_offer_form", border=False):
-            st.text_area("What are you selling?", height=80, key="offer_text")
+            st.text_area(settings.OFFER_BOX_LABEL, height=80, key="offer_text")
             st.caption(settings.OFFER_HINT)
             st.form_submit_button("Apply offer", key="wn_apply_offer", icon=":material/check:", on_click=apply_offer)
         note = st.session_state.pop("offer_note", None)
