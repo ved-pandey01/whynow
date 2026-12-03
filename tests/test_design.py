@@ -160,8 +160,8 @@ def test_simple_hero_headline_description_and_glass_grid():
     assert "var(--t-56)" in headline and "white-space: nowrap" in headline       # one line on desktop
     desc = CSS.split(".stApp .wn-hero-desc {")[1].split("}")[0]
     assert "var(--t-20)" in desc and "font-weight: 400" in desc and "max-width: 1000px" in desc
-    grid = CSS.split(".st-key-wn_hero::after {")[1].split("}")[0]
-    assert "display: block" in grid and "rx='36'" in grid and "stroke-opacity='0.13'" in grid   # faint glass squares
+    grid = [r for r in CSS.split(".st-key-wn_hero::after {")[1:] if "background-image" in r.split("}")[0]][0].split("}")[0]
+    assert "display: block" in grid and "rx='36'" in grid and "stroke-opacity='0.24'" in grid   # faint glass squares
     assert not hasattr(ui, "hero_art") and "wn-glass" not in CSS                 # no tile, no logo in the hero
 
 
@@ -172,10 +172,30 @@ def test_the_small_row_sits_just_below_the_hero():
     landing = landing[:landing.index("\n\n\ndef ")]
     assert 'below = st.container(key="wn_below_hero")' in landing and "row_box=below" in landing
     assert "justify-content: center" in CSS.split(".st-key-wn_below_hero .st-key-wn_quickrow {")[1].split("}")[0]
+    tools = app[app.index('st.container(key="wn_tools")'):]
+    tools = tools[:tools.index('st.container(key="wn_quickrow"')]
+    assert "search_filters()" in tools and "offer_box()" in tools          # inside the hero, under the search bar
     row = app[app.index('st.container(key="wn_quickrow"'):]
     row = row[:row.index("if tried:")]
-    order = [row.index(x) for x in ("searches_left_line", "try_chips()", "search_filters()", "offer_box()")]
-    assert order == sorted(order)
+    assert row.index("searches_left_line") < row.index("try_chips()")       # below the hero
+    assert "search_filters()" not in row and "offer_box()" not in row
+
+
+def test_panels_open_inside_the_hero_and_the_offer_is_renamed():
+    tools = CSS.split(".st-key-wn_tools summary {")[1].split("}")[0]
+    assert "position: absolute" in tools                                    # the two links share one row
+    assert "position: absolute" not in CSS.split('.st-key-wn_tools [data-testid="stExpanderDetails"] {')[1].split("}")[0]
+    assert settings.OFFER_LABEL == "Add what you sell"
+    assert settings.OFFER_HINT == ("Tell us your product or service, and we'll tailor the fit score and outreach "
+                                   "email to it.")
+
+
+def test_gentle_hero_motion_that_respects_reduce_motion():
+    assert "animation: wn-glow-drift 20s" in CSS and "animation: wn-light-pass" in CSS
+    reduced = CSS.split("@media (prefers-reduced-motion: reduce) {\n  .st-key-wn_hero::before")[1].split("} }")[0]
+    assert reduced.count("animation: none") == 2                               # the glow and the light both stop
+    grid = [r for r in CSS.split(".st-key-wn_hero::after {")[1:] if "background-image" in r.split("}")[0]][0]
+    assert "mask-composite: add" in grid.split("@keyframes")[0]
 
 
 def test_the_page_youre_on_is_highlighted_in_the_samples_menu():

@@ -336,8 +336,9 @@ def friendly_error(e):
 def search_form(sample_button=False, row_box=None):
     """
     One rounded search bar with the button inside (on the dark hero or band), then the free-searches line,
-    Filters, Try chips and "Change offer". On the home page, the outlined "See a sample report" button sits
-    beside the bar, and that small row goes into row_box (a container just below the hero).
+    'Filters' and 'Add what you sell' just under it (their panels open in place, so the hero grows), then the
+    free-searches line and Try chips. On the home page, the outlined "See a sample report" button sits beside the
+    bar, and the free-searches line and Try chips go into row_box (a container just below the hero).
     """
     st.html(ui.search_anchor())   # where '#search' links ("Try it live", "Research a company") scroll to
     with st.container(key="wn_search"):
@@ -353,7 +354,11 @@ def search_form(sample_button=False, row_box=None):
             open_sample(sample)
     with st.container(key="wn_scroll_hint"):   # hidden box: the short search hint on phones
         st.html(ui.phone_placeholder_script(), unsafe_allow_javascript=True)
-    # One small grey row: '2 free searches left today · Try: Cognism · Darktrace · Paddle · Filters · Change offer'
+    # A small light row under the search bar: 'Filters · Add what you sell' (each opens its panel right below)
+    with st.container(key="wn_tools"):
+        search_filters()
+        offer_box()
+    # One small grey row: '2 free searches left today · Try: Cognism · Darktrace · Paddle'
     with (row_box if row_box is not None else contextlib.nullcontext()), \
             st.container(key="wn_quickrow", horizontal=True, vertical_alignment="center", gap="small"):
         if not is_owner():
@@ -362,8 +367,6 @@ def search_form(sample_button=False, row_box=None):
             st.html(ui.searches_left_line(usage.searches_left(visitor), bonus_used=usage.bonus_for(visitor) > 0,
                                           total_reached=reason == "total"))
         tried = try_chips()
-        search_filters()
-        offer_box()
     if tried:
         run_try(tried)
     if submitted and len(typed) > settings.MAX_SEARCH_CHARS:
@@ -383,12 +386,12 @@ def current_offer():
 
 def offer_box():
     """
-    'Change offer': type what you're selling, then press 'Apply offer'. The applied offer is remembered for the
+    'Add what you sell': type what you're selling, then press 'Apply offer'. The applied offer is remembered for the
     rest of the visit and used for every new search; typing alone changes nothing.
     """
     if "offer_text" not in st.session_state:
         st.session_state["offer_text"] = current_offer()   # the box shows the offer in use
-    with st.expander("Change offer", key="wn_offer", on_change="rerun"):
+    with st.expander(settings.OFFER_LABEL, key="wn_offer", on_change="rerun"):
         # A form sends the text and the click together, so a click straight after typing always applies the new text
         with st.form("wn_offer_form", border=False):
             st.text_area("What are you selling?", height=80, key="offer_text")
@@ -402,7 +405,7 @@ def offer_box():
 
 
 def open_offer_box():
-    """'(change)' on a report: open 'Change offer' and scroll to it (runs before the page is redrawn)."""
+    """'(change)' on a report: open 'Add what you sell' and scroll to it (runs before the page is redrawn)."""
     st.session_state["wn_offer"] = True
     st.session_state["scroll_to_offer"] = True
 

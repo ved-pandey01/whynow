@@ -159,13 +159,34 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 /* Hero: a calm text block on the left, generous space, a subtle glass grid across the whole panel */
 .st-key-wn_hero { padding: var(--s12) 0 var(--s12); margin: var(--s1) 0 0; gap: var(--s3) !important; }
 .st-key-wn_hero::before {
-  background: radial-gradient(560px 380px at 88% 8%, rgba(20, 184, 166, 0.30), transparent 70%),
-              linear-gradient(90deg, var(--navy-deep) 0%, #08112B 34%, #13307F 66%, #1B3C9E 100%) !important; }
+  background-image: radial-gradient(closest-side, rgba(20, 184, 166, 0.32), rgba(20, 184, 166, 0.12) 55%, transparent),
+                    linear-gradient(90deg, var(--navy-deep) 0%, #08112B 34%, #13307F 66%, #1B3C9E 100%);
+  background-repeat: no-repeat; background-size: 760px 540px, 100% 100%;
+  background-position: calc(100% + 140px) -230px, 0 0;
+  animation: wn-glow-drift 20s ease-in-out infinite; }
+/* The teal glow drifts slowly across the top right and back (20s) */
+@keyframes wn-glow-drift {
+  0%, 100% { background-position: calc(100% + 140px) -230px, 0 0; }
+  50% { background-position: calc(100% - 360px) -150px, 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-key-wn_hero::before { animation: none; }
+  .st-key-wn_hero::after { animation: none; } }
 /* Large rounded glass squares with thin light-blue edges, very faint, fading towards the text on the left */
 .st-key-wn_hero::after {
-  display: block; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Crect x='10' y='10' width='200' height='200' rx='36' fill='white' fill-opacity='0.018' stroke='%237DD3FC' stroke-opacity='0.13'/%3E%3C/svg%3E"); background-size: 220px 220px; background-position: right top;
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.55) 45%, #000 100%);
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.55) 45%, #000 100%); }
+  display: block; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Crect x='10' y='10' width='200' height='200' rx='36' fill='white' fill-opacity='0.018' stroke='%237DD3FC' stroke-opacity='0.24'/%3E%3C/svg%3E"); background-size: 220px 220px; background-position: right top;
+  /* two masks added together: a resting fade (fainter on the left, behind the text) and a soft band that
+     sweeps across every 16s, so the squares brighten one after another as the light passes */
+  -webkit-mask-image: linear-gradient(100deg, transparent 40%, rgba(0, 0, 0, 0.45) 50%, transparent 60%),
+                      linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(100deg, transparent 40%, rgba(0, 0, 0, 0.45) 50%, transparent 60%),
+              linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.55) 100%);
+  -webkit-mask-size: 260% 100%, 100% 100%; mask-size: 260% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-over; mask-composite: add;
+  animation: wn-light-pass 16s linear infinite; }
+@keyframes wn-light-pass {
+  0% { -webkit-mask-position: 130% 0, 0 0; mask-position: 130% 0, 0 0; }
+  100% { -webkit-mask-position: -30% 0, 0 0; mask-position: -30% 0, 0 0; } }
 .stApp .wn-hero-headline { font-family: var(--f-head) !important; font-size: var(--t-56); font-weight: 700; line-height: 1.1;
   letter-spacing: 0; color: var(--on-dark); margin: 0; padding: 0; white-space: nowrap; }
 .wn-hero-headline span + span { margin-left: 0.28em; }   /* one line on desktop */
@@ -191,6 +212,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 :is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary p {
   color: var(--on-dark-muted) !important; font-size: var(--t-14); }
 :is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) summary:hover p { color: var(--on-dark) !important; }
+/* 'Filters · Add what you sell': a small light row under the search bar. Each panel opens in place right below the
+   row (the summaries sit on one line at the top; the open panel flows underneath, so the hero simply grows) */
+.st-key-wn_tools { position: relative; padding-top: 26px; gap: 0 !important; max-width: 880px; }
+.st-key-wn_tools [data-testid="stExpander"], .st-key-wn_tools details { position: static !important; }
+.st-key-wn_tools summary { position: absolute !important; top: 0; width: auto !important; padding: 0 !important; }
+.st-key-wn_tools .st-key-wn_filters summary { left: var(--s3); }
+.st-key-wn_tools .st-key-wn_offer summary { left: 124px; }
+.st-key-wn_tools .st-key-wn_offer summary::before { content: "·"; position: absolute; left: -14px; color: var(--on-dark-muted); }
+:is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_tools summary p { font-size: var(--t-14) !important; font-weight: 500; }
+.st-key-wn_tools [data-testid="stExpanderDetails"] { margin-top: var(--s2) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+:is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_tools :is([data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"], input, textarea) {
+  background: var(--card) !important; }
+:is(.st-key-wn_hero, .st-key-wn_band) .st-key-wn_tools :is(input, textarea) { color: var(--ink) !important; -webkit-text-fill-color: var(--ink); }
+
 /* Just below the hero, on the light page: small, centred and grey */
 .st-key-wn_below_hero { margin: var(--s2) 0 0; }
 .st-key-wn_below_hero .st-key-wn_quickrow { justify-content: center; padding-left: 0; }
@@ -200,22 +235,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 .st-key-wn_below_hero .wn-searches-left a { color: var(--link) !important; }
 .st-key-wn_below_hero .st-key-wn_try .stButton > button { color: var(--muted) !important; }
 .st-key-wn_below_hero .st-key-wn_try .stButton > button:hover { color: var(--ink) !important; }
-.st-key-wn_below_hero :is(.st-key-wn_offer, .st-key-wn_filters) details { background: transparent !important; border: none !important; }
-.st-key-wn_below_hero :is(.st-key-wn_offer, .st-key-wn_filters) summary,
-.st-key-wn_below_hero :is(.st-key-wn_offer, .st-key-wn_filters) summary p { color: var(--muted) !important; font-size: var(--t-14); }
-.st-key-wn_below_hero :is(.st-key-wn_offer, .st-key-wn_filters) summary:hover p { color: var(--ink) !important; }
-.st-key-wn_below_hero .st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) [data-testid="stExpanderDetails"] {
-  background: var(--card) !important; border: 1px solid var(--line); left: 50%; transform: translateX(-50%);
-  box-shadow: var(--shadow); }
-/* Filters and Change offer open as small floating panels, so the row stays one line */
-.st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) details { position: relative; }
-.st-key-wn_quickrow :is(.st-key-wn_offer, .st-key-wn_filters) [data-testid="stExpanderDetails"] {
-  position: absolute; top: calc(100% + var(--s1)); left: 0; width: min(560px, 80vw); z-index: 60;
-  background: var(--navy-2) !important; box-shadow: 0 16px 40px rgba(6, 11, 31, 0.45); }
+
+
 /* The hero and band are large rounded panels: 24px of light page on the left, right and top */
 .st-key-wn_hero::before, .st-key-wn_hero::after, .st-key-wn_band::before {
   left: calc(50% - 50vw + var(--panel-gap)); width: calc(100vw - 2 * var(--panel-gap)); border-radius: var(--r-panel); }
-.st-key-wn_hero::before, .st-key-wn_band::before {
+.st-key-wn_band::before {
   background: radial-gradient(640px 420px at 78% 18%, rgba(59, 91, 253, 0.34), transparent 70%),
               radial-gradient(520px 380px at 92% 78%, rgba(20, 184, 166, 0.22), transparent 70%),
               linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); }

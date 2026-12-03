@@ -142,7 +142,8 @@ APP_TYPING_LINES = [             # the animated amber line on the landing page
 ]
 SEARCH_PLACEHOLDER = "Type a company or website, e.g. cognism.com"
 SEARCH_PLACEHOLDER_PHONE = "Company or website"   # on screens under 600px, so it isn't cut off
-OFFER_HINT = "WhyNow uses this to score the fit and write your email."
+OFFER_LABEL = "Add what you sell"   # the link that opens the offer panel
+OFFER_HINT = "Tell us your product or service, and we'll tailor the fit score and outreach email to it."
 OFFER_LINE_WORDS = 8               # "Scored against: …" on each report shows the offer's first words
 BRAND_LABEL = "Brand name or website (optional)"
 BRAND_PLACEHOLDER = "e.g. The AA or theaa.com"
@@ -195,7 +196,7 @@ SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scrip
 COPYRIGHT_YEAR = 2026
 ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
 ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
-TEST_COUNT = 580                   # keep in step with the README badge (a test checks they match)
+TEST_COUNT = 582                   # keep in step with the README badge (a test checks they match)
 
 WHAT_YOU_GET = [
     {"pill": "About 45 seconds", "title": "Account research",
