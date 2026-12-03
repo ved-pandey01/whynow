@@ -193,7 +193,7 @@ SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scrip
 COPYRIGHT_YEAR = 2026
 ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
 ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
-TEST_COUNT = 549                   # keep in step with the README badge (a test checks they match)
+TEST_COUNT = 573                   # keep in step with the README badge (a test checks they match)
 
 WHAT_YOU_GET = [
     {"pill": "About 45 seconds", "title": "Account research",
@@ -238,6 +238,24 @@ SHOWCASE = {
                ("Email", "showcase-email.jpg", "The outreach email, LinkedIn note and call opener for Paddle"),
                ("PDF", "showcase-pdf.jpg", "Page 1 of the printable PDF report for Paddle")],
 }
+# "Get 3 more searches today": a sign-up that unlocks extra searches for that visitor, today only
+SIGNUP_BONUS_SEARCHES = 3
+SIGNUP_TITLE = f"Get {SIGNUP_BONUS_SEARCHES} more searches today"
+SIGNUP_CONSENT = "I agree to be contacted by Ved Prakash Pandey about WhyNow. See the privacy note."
+SIGNUP_DONE = f"Done, you have {SIGNUP_BONUS_SEARCHES} more searches today"
+UPSELL_TEXT = "Need more? Book a 15-minute call and I'll set you up."
+PRIVACY_NOTE = f"""**What's collected:** your first name, last name and work email, when you sign up for extra searches.
+
+**Why:** to unlock {SIGNUP_BONUS_SEARCHES} extra searches for you today and, as you agreed, so Ved Prakash Pandey can \
+contact you about WhyNow.
+
+**Where it's kept:** a private Google Sheet that only Ved can open. WhyNow's server keeps only a scrambled \
+code (a hash) of your email, to allow one sign-up per email per day.
+
+**Never sold or shared** with anyone.
+
+**To have your details deleted,** email [{AUTHOR_EMAIL}](mailto:{AUTHOR_EMAIL})."""
+
 PROOF = [   # from the live test on 19 Nov 2026 (README "Results") and the test suite
     ("About 45s", "per report, on average"),
     ("15 of 15", "companies matched in a live test"),
@@ -259,3 +277,43 @@ USAGE_FOLDER = ".usage"             # git-ignored: the call log and daily search
 TAVILY_CREDITS_PER_SEARCH = 1       # Tavily's price for a basic search
 TAVILY_PAGES_PER_CREDIT = 5         # Tavily's price for reading pages: 1 credit per 5 pages
 MAX_SEARCH_CHARS = 100              # longest company name or website accepted
+
+
+# ---------------------------------------------------------------------------
+# FAQ on the home page: real answers only (README and the code). (question, answer, links)
+# ---------------------------------------------------------------------------
+FAQ = [
+    ("What does WhyNow do?",
+     "It researches any UK company from official and public sources, scores its fit from 1 to 10 against what "
+     "you sell, finds a reason to reach out now, and writes a short email, LinkedIn note and call opener. "
+     "A report takes about 45 seconds.", []),
+    ("Where does the data come from?",
+     "Companies House, the official UK register, for status, directors, owners and filings. Public web sources, "
+     "found with Tavily, for the company's profile, website, recent news, buying signals and job ads. Google "
+     "Gemini then writes the report from those sources only.", []),
+    ("How do I know the facts are right?",
+     "Every fact links to its source (S1, S2 and so on), so you can check it in one click. Code checks the AI's "
+     "answer before you see it and removes any claim without a valid source, and every change is listed under "
+     f"\"Behind the scenes\". Events older than {EVENT_WINDOW_MONTHS} months never count as a reason to reach out.", []),
+    ("How is the fit score worked out?",
+     "Against your ideal customer profile and the offer you set. Company-size bands are applied in code, not left "
+     f"to the AI: {BEST_FIT_MIN_EMPLOYEES:,} to {BEST_FIT_MAX_EMPLOYEES:,} employees is the ideal range. Each score comes with 2 to 3 "
+     "sourced reasons.", []),
+    (f"Why only {VISITOR_LIVE_SEARCHES_PER_DAY} free searches a day?",
+     f"Each live report costs real API credits (about {TAVILY_CREDITS_PER_REPORT} Tavily credits and 1 Gemini "
+     f"request), so limits keep WhyNow free to try: {VISITOR_LIVE_SEARCHES_PER_DAY} per visitor and "
+     f"{TOTAL_LIVE_SEARCHES_PER_DAY} in total each day. Sign up below for {SIGNUP_BONUS_SEARCHES} more today. "
+     "The sample reports are always free.", []),
+    ("Does it work outside the UK?",
+     "UK only for now. WhyNow relies on Companies House, the official UK company register.", []),
+    ("Is my search data stored?",
+     "Your searches aren't logged: the call log records only which service was used, when, and the cost. To keep "
+     f"costs down, results are cached on the server: reports for {REPORT_CACHE_HOURS} hours, web searches for "
+     f"{TAVILY_CACHE_HOURS} hours and "
+     f"Companies House data for {COMPANIES_HOUSE_CACHE_DAYS} days. The caches clear when the app restarts. The daily "
+     "limit stores only a scrambled code (a hash) of your IP address and browser, never the IP address itself.", []),
+    ("Who built it?",
+     f"{AUTHOR_NAME}, a Business Development professional moving into GTM Engineering. WhyNow is the outbound "
+     "partner to his n8n Inbound Lead Engine.",
+     [("Portfolio", PORTFOLIO_URL), ("LinkedIn", AUTHOR_LINKEDIN), ("GitHub", AUTHOR_GITHUB)]),
+]

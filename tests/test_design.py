@@ -50,7 +50,7 @@ def test_stylesheet_has_no_angle_bracket():
 
 
 def test_one_type_scale_and_8px_spacing():
-    assert "--f-head: 'Inter Tight'" in CSS and "--f-body: 'Inter'" in CSS
+    assert "--f-head: 'Inter'" in CSS and "--f-body: 'Inter'" in CSS and "--f-display: 'Inter Tight'" in CSS
     spaces = re.findall(r"--s\d+:\s*(\d+)px", CSS)
     assert spaces and all(int(x) % 8 == 0 for x in spaces)
 
@@ -131,6 +131,18 @@ def test_sample_menu_lists_all_three_samples():
 def test_start_research_focuses_the_search_bar():
     script = ui.nav_script()
     assert "'#search'" in script and ".st-key-wn_company input" in script and "focus(" in script
+
+
+def test_calmer_headings_and_rounded_panels():
+    """Section headings and card titles: Inter semi-bold, normal letter spacing; the hero and band are rounded panels."""
+    def rule(selector):
+        return CSS.split(selector + " {")[1].split("}")[0]
+    for selector, size in ((".stApp .wn-section h2", "--t-48"), (".stApp .wn-offer-card h3", "--t-28")):
+        body = rule(selector)
+        assert "font-weight: 600" in body and "letter-spacing: 0" in body and size in body
+    assert "font-weight: 800" in rule(".stApp .wn-hero-title") and "letter-spacing: -0.03em" in rule(".stApp .wn-hero-title")
+    assert "--panel-gap: 24px" in CSS and "--r-panel: 28px" in CSS
+    assert "border-radius: var(--r-panel)" in rule(".st-key-wn_hero::before, .st-key-wn_hero::after, .st-key-wn_band::before")
 
 
 def test_announcement_is_about_a_public_feature():

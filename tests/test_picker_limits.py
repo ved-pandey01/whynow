@@ -61,7 +61,8 @@ def test_free_searches_line_is_hidden_in_owner_mode(page, monkeypatch):
     at = page()
     at.session_state["owner"] = True
     at.run()
-    assert "free search" not in html(at)
+    assert 'class="wn-searches-left"' not in html(at)              # the grey line under the search bar
+    assert not [t for t in at.text_input if (t.key or "").startswith("wn_email_")]   # owners don't need the sign-up
 
 
 # --- 3. When a search counts ---------------------------------------------------------------

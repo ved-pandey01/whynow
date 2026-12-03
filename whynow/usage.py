@@ -100,10 +100,61 @@ def undo_live_search(visitor):
         pass
 
 
+# ---------------------------------------------------------------------------
+# "Get 3 more searches today": sign-up bonuses (hashes only: never an email address)
+# ---------------------------------------------------------------------------
+def _signups_file():
+    return _folder() / f"signups-{date.today().isoformat()}.json"
+
+
+def _signups_today():
+    try:
+        return json.loads(_signups_file().read_text())
+    except (OSError, ValueError):
+        return {"visitors": {}, "emails": []}
+
+
+def email_hash(email):
+    """A one-way scrambled code for an email address, so one email can sign up once a day without storing it."""
+    return hashlib.sha256((email or "").strip().lower().encode()).hexdigest()[:24]
+
+
+def bonus_for(visitor):
+    """Extra searches this visitor unlocked today (0 if they haven't signed up today)."""
+    return _signups_today()["visitors"].get(visitor, 0)
+
+
+def signup_refused(visitor, email):
+    """None if this sign-up can unlock extra searches today, else 'visitor' or 'email' (one of each per day)."""
+    today = _signups_today()
+    if visitor in today["visitors"]:
+        return "visitor"
+    if email_hash(email) in today["emails"]:
+        return "email"
+    return None
+
+
+def add_bonus(visitor, email, extra=None):
+    """Give this visitor extra searches for today (the total daily cap for everyone still applies)."""
+    today = _signups_today()
+    today["visitors"][visitor] = extra if extra is not None else settings.SIGNUP_BONUS_SEARCHES
+    today["emails"].append(email_hash(email))
+    try:
+        _folder().mkdir(parents=True, exist_ok=True)
+        _signups_file().write_text(json.dumps(today))
+    except OSError:
+        pass
+
+
+def allowance(visitor):
+    """This visitor's live searches for today: the free ones plus any unlocked by signing up."""
+    return settings.VISITOR_LIVE_SEARCHES_PER_DAY + bonus_for(visitor)
+
+
 def searches_left(visitor):
     """How many free live searches this visitor has left today (their own limit or everyone's, whichever is lower)."""
     counts = searches_today()
-    mine = settings.VISITOR_LIVE_SEARCHES_PER_DAY - counts["visitors"].get(visitor, 0)
+    mine = allowance(visitor) - counts["visitors"].get(visitor, 0)
     everyone = settings.TOTAL_LIVE_SEARCHES_PER_DAY - counts["total"]
     return max(0, min(mine, everyone))
 
@@ -113,7 +164,7 @@ def live_search_allowed(visitor, owner=False):
     if owner:
         return True, None
     counts = searches_today()
-    if counts["visitors"].get(visitor, 0) >= settings.VISITOR_LIVE_SEARCHES_PER_DAY:
+    if counts["visitors"].get(visitor, 0) >= allowance(visitor):
         return False, "visitor"
     if counts["total"] >= settings.TOTAL_LIVE_SEARCHES_PER_DAY:
         return False, "total"

@@ -255,7 +255,7 @@ def test_css_hides_streamlits_toolbar_and_leaves_room_on_phones():
     css = ui.CSS_FILE.read_text()
     assert '[data-testid="stToolbar"], [data-testid="stHeader"], [data-testid="stDecoration"] { display: none !important; }' in css
     phones = css[css.index("/* ---------- Phones ---------- */"):]
-    assert ".wn-footer { padding-bottom: 90px; }" in phones          # Streamlit Cloud's badge never covers content
+    assert ".st-key-wn_footer { padding-bottom: 90px; }" in phones          # Streamlit Cloud's badge never covers content
 
 
 def test_toolbar_is_minimal_in_the_config():

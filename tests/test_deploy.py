@@ -102,13 +102,14 @@ def test_owner_login_works_with_the_password_from_cloud_secrets(monkeypatch):
 def test_secrets_example_has_placeholder_names_only():
     example = ROOT / ".streamlit" / "secrets.toml.example"
     values = tomllib.loads(example.read_text())
-    assert set(values) == set(config.SECRET_NAMES)
-    assert all(v == "" for v in values.values())                     # names only, never real values
+    account = values.pop("google_service_account")                  # the sign-up Sheet's service account (a table)
+    assert set(values) == set(config.SECRET_NAMES) | {"GOOGLE_SHEET_ID"}
+    assert all(v == "" for v in values.values()) and all(v == "" for v in account.values())   # never real values
 
 
 def test_real_secrets_and_local_data_are_git_ignored():
     ignored = (ROOT / ".gitignore").read_text().split()
-    for entry in [".env", ".streamlit/secrets.toml", ".cache/", ".usage/"]:
+    for entry in [".env", ".streamlit/secrets.toml", ".cache/", ".usage/", "secrets/"]:
         assert entry in ignored, entry
 
 

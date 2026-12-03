@@ -25,6 +25,7 @@ from whynow import cache
 from whynow import exports
 from whynow import report
 from whynow import config
+from whynow import leads
 from whynow import settings
 from whynow import usage
 from whynow.ai.provider import AIError, AllModelsBusy
@@ -180,21 +181,108 @@ def owner_login():
             st.error("That password isn't right.")
 
 
+@st.dialog("Privacy note")
+def privacy_note():
+    """What the sign-up collects, why, and how to have it deleted."""
+    st.markdown(settings.PRIVACY_NOTE)
+
+
+def signup_box(where):
+    """
+    'Get 3 more searches today': first name, last name, work email and consent. On a valid sign-up, this visitor
+    gets 3 more live searches today (one sign-up per email and per visitor a day; the total cap still applies).
+    The details go to the private Google Sheet if it's set up; if not, saving is skipped and the searches still work.
+    """
+    visitor = visitor_id()
+    with st.container(key=f"wn_signup_{where}"):
+        if usage.bonus_for(visitor) > 0:
+            note = st.session_state.pop("signup_note", None)
+            if note:
+                st.success(note, icon=":material/check_circle:")
+            if usage.searches_left(visitor) > 0:
+                st.caption(f"You've unlocked {settings.SIGNUP_BONUS_SEARCHES} more searches today.")
+            else:
+                st.html(ui.upsell())
+            return
+        st.markdown(f"**{settings.SIGNUP_TITLE}**")
+        with st.form(f"wn_signup_form_{where}", border=False, clear_on_submit=False):
+            first_col, last_col = st.columns(2)
+            first = first_col.text_input("First name", max_chars=leads.MAX_NAME, key=f"wn_first_{where}")
+            last = last_col.text_input("Last name", max_chars=leads.MAX_NAME, key=f"wn_last_{where}")
+            email = st.text_input("Work email", max_chars=leads.MAX_EMAIL, key=f"wn_email_{where}",
+                                  placeholder="name@company.com")
+            consent = st.checkbox(settings.SIGNUP_CONSENT, key=f"wn_consent_{where}")
+            sent = st.form_submit_button("Unlock searches", type="primary")
+        if st.button("Privacy note", key=f"wn_privacy_{where}", type="tertiary"):
+            privacy_note()
+        if sent:
+            unlock_searches(visitor, first, last, email, consent, where)
+
+
+def unlock_searches(visitor, first, last, email, consent, where):
+    """Check the sign-up, give the extra searches, then try to save the details (never blocks the visitor)."""
+    problems = leads.check(first, last, email, consent)
+    refused = None if problems else usage.signup_refused(visitor, email)
+    if problems:
+        for problem in problems:
+            st.error(problem, icon=":material/error:")
+        return
+    if refused:
+        st.info("You've already unlocked extra searches today. Come back tomorrow for more.", icon=":material/info:")
+        return
+    usage.add_bonus(visitor, email)
+    leads.save(first, last, email, where)          # skipped quietly if the Sheet isn't set up
+    if st.session_state.get("limit_reason") == "visitor":
+        st.session_state.pop("limit_reason")       # they have searches again: the limit card can go
+    st.session_state["signup_note"] = settings.SIGNUP_DONE
+    st.toast(settings.SIGNUP_DONE, icon=":material/check_circle:")
+    st.rerun()
+
+
+def site_footer():
+    """The light footer: logo, the sign-up box and icons on the left; the link columns on the right."""
+    with st.container(key="wn_footer"):
+        left, right = st.columns([2, 3], gap="large")
+        with left:
+            st.html(ui.footer_brand())
+            if not is_owner():
+                st.html('<div id="signup" class="wn-anchor"></div>')
+                signup_box("footer")
+            st.html(ui.footer_icons())
+        right.html(ui.footer_links())
+        st.html(ui.footer_bottom())
+
+
+def limit_card_if_reached():
+    """The limit card, while the visitor's last attempt was stopped by today's limit (see run_report)."""
+    reason = st.session_state.get("limit_reason")
+    if reason:
+        with st.container(key="wn_limit"):
+            show_limit_card(reason)
+
+
 def show_limit_card(reason):
-    """Friendly message when today's free live searches are used up, with a way to the sample."""
+    """
+    Friendly message when today's free live searches are used up, with a way to the sample. A visitor who
+    hasn't signed up today sees the 'Get 3 more searches' box; once those are used too, the offer of a call.
+    """
+    signed_up = usage.bonus_for(visitor_id()) > 0
     if reason == "visitor":
-        text = (f"You've used today's free live searches ({settings.VISITOR_LIVE_SEARCHES_PER_DAY} per day). "
-                f"You can still open the sample report, or any company researched in the last "
-                f"{settings.REPORT_CACHE_HOURS} hours. Come back tomorrow for more.")
+        used = (f"including your {settings.SIGNUP_BONUS_SEARCHES} extra ones" if signed_up
+                else f"{settings.VISITOR_LIVE_SEARCHES_PER_DAY} per day")
+        text = (f"You've used today's free live searches ({used}). You can still open the sample report, or any "
+                f"company researched in the last {settings.REPORT_CACHE_HOURS} hours.")
     else:
         text = ("WhyNow has reached today's limit of live searches for everyone. You can still open the sample "
                 f"report, or any company researched in the last {settings.REPORT_CACHE_HOURS} hours. Try again tomorrow.")
     st.info(text, icon=":material/hourglass_top:")
+    if reason == "visitor":
+        if signed_up:
+            st.html(ui.upsell())
+        else:
+            signup_box("limit")
     if load_sample() and st.button("See sample report", type="primary", icon=":material/visibility:", key="wn_limit_sample"):
-        st.session_state.update(report=load_sample(), sample=True, matches=None)
-        st.session_state.pop("email", None)
-        st.session_state.pop("emails", None)
-        st.rerun()
+        open_sample(load_sample())
 
 
 def live_progress(company_name, box=None):
@@ -268,7 +356,10 @@ def search_form(sample_button=False):
     with st.container(key="wn_scroll_hint"):   # hidden box: the short search hint on phones
         st.html(ui.phone_placeholder_script(), unsafe_allow_javascript=True)
     if not is_owner():
-        st.html(ui.searches_left_line(usage.searches_left(visitor_id())))
+        visitor = visitor_id()
+        allowed, reason = usage.live_search_allowed(visitor)
+        st.html(ui.searches_left_line(usage.searches_left(visitor), bonus_used=usage.bonus_for(visitor) > 0,
+                                      total_reached=reason == "total"))
     search_filters()
     tried = try_chips()
     offer_box()
@@ -336,7 +427,7 @@ def start_search(typed, paid_lookup=True):
     Free: a visitor's free search is only used when research starts. paid_lookup=False skips the public-sources
     lookup for brand names (about 2 Tavily credits), so a link alone can never spend credits.
     """
-    for key in ("report", "email", "emails", "sample"):
+    for key in ("report", "email", "emails", "sample", "limit_reason"):
         st.session_state.pop(key, None)
     st.session_state["offer"] = current_offer()
     st.session_state["typed"] = typed
@@ -388,7 +479,7 @@ def try_chips():
 def run_try(chip):
     """Research a 'Try' company straight away, using its fixed Companies House number (no search, no guessing)."""
     name, website, number = chip
-    for key in ("report", "email", "emails", "sample", "matches", "last_matches", "chosen"):
+    for key in ("report", "email", "emails", "sample", "matches", "last_matches", "chosen", "limit_reason"):
         st.session_state.pop(key, None)
     st.session_state["offer"] = current_offer()
     st.session_state.pop("brand", None)   # a Try company has its own website
@@ -446,16 +537,18 @@ def landing():
     with st.container(key="wn_hero"):
         st.html(ui.hero())
         search_form(sample_button=True)
+    limit_card_if_reached()     # e.g. a Try chip when today's searches are used up
     st.html(ui.what_you_get())
     st.html(ui.showcase())
     st.html(ui.proof())
+    st.html(ui.faq())
 
 
 def open_sample(sample, show_email=False):
     """Open the saved Paddle report (free: no API calls). show_email also shows its saved email and scrolls to it."""
     st.session_state.update(report=sample, sample=True, matches=None)
-    st.session_state.pop("email", None)
-    st.session_state.pop("emails", None)
+    for key in ("email", "emails", "limit_reason"):
+        st.session_state.pop(key, None)
     if show_email and sample.get("saved_email"):
         persona = sample["saved_email"].get("persona", settings.DEFAULT_PERSONA)
         st.session_state["emails"] = {persona: sample["saved_email"]}
@@ -592,8 +685,9 @@ def run_report(choice):
     if fresh:
         allowed, reason = usage.live_search_allowed(visitor_id(), owner=is_owner())
         if not allowed:
-            show_limit_card(reason)
-            return False
+            # Remembered, so the card (and its sign-up form) stays on the page until the visitor signs up or moves on
+            st.session_state["limit_reason"] = reason
+            st.rerun()
         usage.record_live_search(visitor_id())     # counted now, as the research starts (the owner adds to the total)
     with st.container(key="wn_progress"):
         on_step = live_progress(choice["name"])
@@ -901,11 +995,12 @@ def main():
     elif "report" in st.session_state or st.session_state.get("matches") is not None:
         with st.container(key="wn_band"):   # the same search bar on a slim dark band, above the picker or report
             search_form()
+        limit_card_if_reached()
         pick_company()
         if "report" in st.session_state:
             show_report(st.session_state["report"])
     else:
         landing()
-    st.html(ui.footer())
+    site_footer()
 
 main()

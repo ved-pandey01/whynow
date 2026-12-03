@@ -61,6 +61,25 @@ def get_secret(name):
     return _from_streamlit_secrets(name) or (os.getenv(name) or "").strip() or None
 
 
+def get_secret_table(name, file_setting=None):
+    """
+    A group of secret values as a dict, e.g. the Google service account: the [name] table in Streamlit secrets
+    (deployed), or else the JSON file whose path is in the file_setting entry of .env (local). None if neither.
+    """
+    for key, value in _streamlit_secrets().items():
+        if str(key).lower() == name.lower() and hasattr(value, "keys"):
+            return {k: value[k] for k in value.keys()}
+    path = (os.getenv(file_setting) or "").strip() if file_setting else ""
+    if path:
+        try:
+            import json
+            full = Path(path) if Path(path).is_absolute() else ROOT / path
+            return json.loads(full.read_text())
+        except (OSError, ValueError):
+            print(f"WhyNow setup: couldn't read the file named in {file_setting}.", file=sys.stderr)
+    return None
+
+
 def log_setup_problem(problem, name=None):
     """
     Explain a missing or rejected key in the server log (Streamlit Cloud: Manage app → logs), never on the page.

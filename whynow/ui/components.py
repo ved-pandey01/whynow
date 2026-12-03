@@ -127,6 +127,7 @@ MENU_ICON = ico("menu")
 LINKEDIN_ICON = ico("linkedin")
 GITHUB_ICON = ico("github")
 MAIL_ICON = ico("mail")
+CALENDAR_ICON = ico("calendar")
 
 
 def nav_menus(home=True):
@@ -252,36 +253,83 @@ def proof():
     return f'<section class="wn-section wn-proof" id="proof">{blocks}</section>'
 
 
-def footer():
-    """Light, multi-column footer: Product, Builder, Resources, Contact, social icons and the copyright line."""
-    cols = [
-        ("Product", [("Live app", settings.LIVE_APP_URL), ("Sample report", settings.SAMPLE_LINK),
-                     ("How it works", settings.DOCS_URL)]),
-        ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
-                     ("GitHub", settings.AUTHOR_GITHUB)]),
-        ("Resources", [("GitHub repo", settings.REPO_URL), ("README", settings.README_URL)]),
-        ("Contact", [("Email", f"mailto:{settings.AUTHOR_EMAIL}"), ("Book a call", settings.BOOK_CALL_URL)]),
-    ]
+FOOTER_COLUMNS = [
+    ("Product", [("Live app", settings.LIVE_APP_URL), ("Sample report", settings.SAMPLE_LINK),
+                 ("How it works", settings.DOCS_URL)]),
+    ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
+                 ("GitHub", settings.AUTHOR_GITHUB)]),
+    ("Resources", [("GitHub repo", settings.REPO_URL), ("README", settings.README_URL)]),
+    ("Contact", [("Email", f"mailto:{settings.AUTHOR_EMAIL}"), ("Book a call", settings.BOOK_CALL_URL)]),
+]
+
+
+def footer_brand():
+    """The footer's left column, top: the logo and one line about WhyNow."""
+    return (f'<div class="wn-foot-brand">{logo_mark()}<p>{esc(settings.APP_HEADLINE)} Account research for '
+            f'SDRs, built by {esc(settings.AUTHOR_NAME)}.</p></div>')
+
+
+def footer_links():
+    """The footer's four link columns: Product, Builder, Resources and Contact."""
     columns = "".join(f'<div class="wn-foot-col"><h4>{esc(title)}</h4>'
-                      + "".join(a(href, esc(label)) for label, href in links) + "</div>" for title, links in cols)
-    social = (a(settings.AUTHOR_LINKEDIN, LINKEDIN_ICON, "wn-social").replace("<a ", '<a aria-label="LinkedIn" ', 1)
-              + a(settings.AUTHOR_GITHUB, GITHUB_ICON, "wn-social").replace("<a ", '<a aria-label="GitHub" ', 1)
-              + a(f"mailto:{settings.AUTHOR_EMAIL}", MAIL_ICON, "wn-social").replace("<a ", '<a aria-label="Email" ', 1))
-    return (f'<footer class="wn-footer"><div class="wn-foot-top">'
-            f'<div class="wn-foot-brand">{logo_mark()}<p>{esc(settings.APP_HEADLINE)} Account research for '
-            f'SDRs, built by {esc(settings.AUTHOR_NAME)}.</p><div class="wn-socials">{social}</div></div>'
-            f'<div class="wn-foot-cols">{columns}</div></div>'
-            f'<div class="wn-foot-bottom"><span>{esc(settings.APP_NAME)} · {esc(settings.APP_LABEL)}</span>'
-            f'<span>© {settings.COPYRIGHT_YEAR} {esc(settings.AUTHOR_NAME)}</span></div></footer>')
+                      + "".join(a(href, esc(label)) for label, href in links) + "</div>" for title, links in FOOTER_COLUMNS)
+    return f'<div class="wn-foot-cols">{columns}</div>'
 
 
-def searches_left_line(left):
-    """The small grey line under the search bar for normal visitors: '2 free searches left today'."""
-    if left <= 0:
-        text = "No free searches left today. The sample and recently researched companies are still free."
+def footer_icons():
+    """Four solid round icons: LinkedIn, GitHub, Email (opens the mail app) and Book a call (calendar)."""
+    icons = [("LinkedIn", settings.AUTHOR_LINKEDIN, LINKEDIN_ICON), ("GitHub", settings.AUTHOR_GITHUB, GITHUB_ICON),
+             ("Email", f"mailto:{settings.AUTHOR_EMAIL}", MAIL_ICON), ("Book a call", settings.BOOK_CALL_URL, CALENDAR_ICON)]
+    links = "".join(a(href, icon_html, "wn-social").replace("<a ", f'<a aria-label="{esc(label)}" title="{esc(label)}" ', 1)
+                    for label, href, icon_html in icons)
+    return f'<div class="wn-socials">{links}</div>'
+
+
+def footer_bottom():
+    return (f'<div class="wn-foot-bottom"><span>{esc(settings.APP_NAME)} · {esc(settings.APP_LABEL)}</span>'
+            f'<span>© {settings.COPYRIGHT_YEAR} {esc(settings.AUTHOR_NAME)}</span></div>')
+
+
+def footer():
+    """The whole footer as one piece of HTML (the page builds it in parts, with the sign-up form in between)."""
+    return (f'<footer class="wn-footer"><div class="wn-foot-top"><div>{footer_brand()}{footer_icons()}</div>'
+            f'{footer_links()}</div>{footer_bottom()}</footer>')
+
+
+def faq():
+    """'Frequently asked questions': heading on the left, an accordion on the right (plain HTML, first one open)."""
+    items = []
+    for i, (question, answer, links) in enumerate(settings.FAQ):
+        extra = ""
+        if links:
+            extra = '<p class="wn-faq-links">' + " · ".join(a(url, esc(label)) for label, url in links) + "</p>"
+        items.append(f'<details class="wn-faq-item"{" open" if i == 0 else ""}><summary>{esc(question)}{CHEVRON}'
+                     f'</summary><div class="wn-faq-answer"><p>{esc(answer)}</p>{extra}</div></details>')
+    return (f'<section class="wn-section wn-faq" id="faq"><div class="wn-faq-head"><h2>Frequently asked questions</h2>'
+            f'</div><div class="wn-faq-list">{"".join(items)}</div></section>')
+
+
+def upsell():
+    """Shown once a visitor has used every search, including the extra ones from signing up."""
+    return (f'<div class="wn-upsell"><p>{esc(settings.UPSELL_TEXT)}</p>'
+            f'{a(settings.BOOK_CALL_URL, "Book a call", "wn-btn wn-btn-navy")}</div>')
+
+
+def searches_left_line(left, bonus_used=False, total_reached=False):
+    """
+    The small grey line under the search bar for normal visitors: '2 free searches left today'. With none left:
+    a link to the sign-up for 3 more, or (once those are used too) the offer of a call.
+    """
+    if left > 0:
+        text = esc(f"{left} free search{'' if left == 1 else 'es'} left today")
+    elif total_reached:
+        text = esc("No free searches left today. The sample and recently researched companies are still free.")
+    elif not bonus_used:
+        text = (esc("No free searches left today. ")
+                + a("#signup", esc(f"Get {settings.SIGNUP_BONUS_SEARCHES} more")) + esc(", or open a sample report."))
     else:
-        text = f"{left} free search{'' if left == 1 else 'es'} left today"
-    return f'<div class="wn-searches-left">{esc(text)}</div>'
+        text = esc(settings.UPSELL_TEXT) + " " + a(settings.BOOK_CALL_URL, "Book a call")
+    return f'<div class="wn-searches-left">{text}</div>'
 
 
 def scroll_script(selector):

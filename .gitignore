@@ -1,6 +1,8 @@
 # Secrets — API keys live here and must NEVER be uploaded
 .env
 .streamlit/secrets.toml
+# The Google service account key for the sign-up Sheet (local only)
+secrets/
 
 # Python's private copy of installed packages (rebuilt from requirements.txt)
 .venv/
