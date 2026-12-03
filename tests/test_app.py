@@ -120,7 +120,7 @@ def test_sample_report_loads_with_no_api_calls(app, monkeypatch, tmp_path):
     sample = dict(REPORT, saved_on="17 Nov 2026", saved_email=EMAIL)
     sample_file = tmp_path / "sample.json"
     sample_file.write_text(json.dumps(sample))
-    monkeypatch.setattr(settings, "SAMPLE_REPORT_FILE", str(sample_file))
+    monkeypatch.setitem(settings.SAMPLE_COMPANIES, "paddle", ("Paddle", "paddle.com", "08172165", str(sample_file)))
 
     app.run()
     button(app, "See a sample report").click().run()
@@ -437,3 +437,35 @@ def test_search_bar_has_the_phone_hint_script():
     at.run()
     assert not at.exception
     assert any("Company or website" in (h.proto.body or "") for h in at.get("html"))
+
+
+# --- Sample reports for all three Try companies (free, never counted) ----------------------------
+@pytest.mark.parametrize("value, key", [("paddle", "paddle"), ("Cognism", "cognism"), ("darktrace", "darktrace"),
+                                        ("1", "paddle")])
+def test_each_sample_link_opens_its_own_saved_report_for_free(app, monkeypatch, tmp_path, value, key):
+    from whynow import usage
+    def no_calls(*a, **k):
+        raise AssertionError("a sample must not call any API")
+    for target, name in ((ch, "search_companies"), (report, "research_company"), (report, "build_report"),
+                         (report, "write_email")):
+        monkeypatch.setattr(target, name, no_calls)
+    for k, (name, site, number, _) in list(settings.SAMPLE_COMPANIES.items()):
+        f = tmp_path / f"{k}.json"
+        f.write_text(json.dumps(dict(REPORT, company=dict(REPORT["company"], name=f"{name.upper()} LTD"), saved_on="1 Dec 2026")))
+        monkeypatch.setitem(settings.SAMPLE_COMPANIES, k, (name, site, number, str(f)))
+    app.query_params["sample"] = value
+    app.run()
+    assert not app.exception
+    assert app.session_state["sample"] is True and app.session_state["report"]["company"]["name"] == \
+        f"{settings.SAMPLE_COMPANIES[key][0].upper()} LTD"
+    assert usage.searches_today()["total"] == 0                       # never counted towards any limit
+
+
+def test_saved_samples_exist_for_all_three_try_companies():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    try_numbers = {number for _, _, number in settings.TRY_COMPANIES}
+    for key, (name, site, number, file) in settings.SAMPLE_COMPANIES.items():
+        saved = json.loads((root / file).read_text())
+        assert saved["company"]["number"] == number and number in try_numbers
+        assert saved["saved_email"]["body"] and saved["fit_score"]

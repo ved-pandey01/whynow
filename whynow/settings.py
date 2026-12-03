@@ -169,6 +169,13 @@ AUTHOR_INITIALS = "VP"
 AUTHOR_LINKEDIN = "https://www.linkedin.com/in/vedprakashpandey01"
 AUTHOR_GITHUB = "https://github.com/ved-pandey01"
 SAMPLE_REPORT_FILE = "data/sample_report_paddle.json"   # the saved example behind "See a sample report"
+# Saved sample reports, one per Try company: ?sample=<key> opens it (free: no API calls, never counted)
+SAMPLE_COMPANIES = {   # key → (name shown, website researched, Companies House number, saved file)
+    "paddle": ("Paddle", "paddle.com", "08172165", "data/sample_report_paddle.json"),
+    "cognism": ("Cognism", "cognism.com", "09392705", "data/sample_report_cognism.json"),
+    "darktrace": ("Darktrace", "darktrace.com", "08562035", "data/sample_report_darktrace.json"),
+}
+AUTHOR_EMAIL = "vedpandey0108@gmail.com"   # the footer's Email link (opens the visitor's email app)
 
 # ---------------------------------------------------------------------------
 # Site: links, navigation and the home page sections (real content only: every number is measured,
@@ -186,7 +193,7 @@ SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scrip
 COPYRIGHT_YEAR = 2026
 ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
 ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
-TEST_COUNT = 541                   # keep in step with the README badge (a test checks they match)
+TEST_COUNT = 549                   # keep in step with the README badge (a test checks they match)
 
 WHAT_YOU_GET = [
     {"pill": "About 45 seconds", "title": "Account research",

@@ -126,6 +126,7 @@ SEARCH_ICON = ico("search")
 MENU_ICON = ico("menu")
 LINKEDIN_ICON = ico("linkedin")
 GITHUB_ICON = ico("github")
+MAIL_ICON = ico("mail")
 
 
 def nav_menus(home=True):
@@ -135,8 +136,9 @@ def nav_menus(home=True):
         ("Product", [("What you get", section("#what-you-get")), ("See it in action", section("#showcase")),
                      ("Results", section("#proof"))]),
         ("How it works", [("Step-by-step guide", settings.DOCS_URL), ("README", settings.README_URL)]),
-        ("Sample report", [("Full report: Paddle", settings.SAMPLE_LINK), ("Sample email", settings.SAMPLE_EMAIL_LINK),
-                           ("Sample PDF", settings.SAMPLE_PDF_LINK)]),
+        ("Sample report", [(f"Full report: {name}", f"./?sample={key}")
+                           for key, (name, *_rest) in settings.SAMPLE_COMPANIES.items()]
+                          + [("Sample email", settings.SAMPLE_EMAIL_LINK), ("Sample PDF", settings.SAMPLE_PDF_LINK)]),
         ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
                      ("GitHub", settings.AUTHOR_GITHUB), ("Book a call", settings.BOOK_CALL_URL)]),
     ]
@@ -160,7 +162,7 @@ def nav(home=True):
             f'<div class="wn-nav-actions">'
             f'<a class="wn-icon-btn" href="#search" target="_self" aria-label="Search for a company">{SEARCH_ICON}</a>'
             f'{a(settings.BOOK_CALL_URL, "Book a call", "wn-btn wn-btn-outline wn-hide-sm")}'
-            f'{a("#search", "Try it live", "wn-btn wn-btn-navy")}'
+            f'{a("#search", "Start research", "wn-btn wn-btn-navy")}'
             f'<details class="wn-burger"><summary aria-label="Menu">{MENU_ICON}</summary>'
             f'<div class="wn-burger-panel">{burger}</div></details>'
             f'</div></nav>')
@@ -181,6 +183,8 @@ def nav_script():
             "if((/^https?:/.test(h)&&link.host!==w.location.host)||/[.]pdf$/.test(h)){e.preventDefault();"
             "w.open(link.href,'_blank','noopener');}}"
             "var mine=t.closest?t.closest('details.wn-menu,details.wn-burger'):null;"
+            "if(link&&link.getAttribute('href')==='#search'){setTimeout(function(){var box=d.querySelector('.st-key-wn_company input');"
+            "if(box){box.focus({preventScroll:true});}},350);}"
             "if(t.closest&&t.closest('.wn-drop a,.wn-burger-panel a')){close(null);return;}close(mine);},true);"
             "d.addEventListener('keydown',function(e){if(e.key==='Escape'){close(null);}});})();</script>")
 
@@ -256,12 +260,13 @@ def footer():
         ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
                      ("GitHub", settings.AUTHOR_GITHUB)]),
         ("Resources", [("GitHub repo", settings.REPO_URL), ("README", settings.README_URL)]),
-        ("Contact", [("Book a call", settings.BOOK_CALL_URL)]),
+        ("Contact", [("Email", f"mailto:{settings.AUTHOR_EMAIL}"), ("Book a call", settings.BOOK_CALL_URL)]),
     ]
     columns = "".join(f'<div class="wn-foot-col"><h4>{esc(title)}</h4>'
                       + "".join(a(href, esc(label)) for label, href in links) + "</div>" for title, links in cols)
     social = (a(settings.AUTHOR_LINKEDIN, LINKEDIN_ICON, "wn-social").replace("<a ", '<a aria-label="LinkedIn" ', 1)
-              + a(settings.AUTHOR_GITHUB, GITHUB_ICON, "wn-social").replace("<a ", '<a aria-label="GitHub" ', 1))
+              + a(settings.AUTHOR_GITHUB, GITHUB_ICON, "wn-social").replace("<a ", '<a aria-label="GitHub" ', 1)
+              + a(f"mailto:{settings.AUTHOR_EMAIL}", MAIL_ICON, "wn-social").replace("<a ", '<a aria-label="Email" ', 1))
     return (f'<footer class="wn-footer"><div class="wn-foot-top">'
             f'<div class="wn-foot-brand">{logo_mark()}<p>{esc(settings.APP_HEADLINE)} Account research for '
             f'SDRs, built by {esc(settings.AUTHOR_NAME)}.</p><div class="wn-socials">{social}</div></div>'

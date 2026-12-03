@@ -101,7 +101,7 @@ def test_nav_has_logo_menus_and_actions():
     for menu in ("Product", "How it works", "Sample report", "Builder"):
         assert f"<summary>{menu}" in out
     assert f'href="{settings.BOOK_CALL_URL}"' in out and ">Book a call<" in out
-    assert '>Try it live<' in out and 'href="#search"' in out
+    assert '>Start research<' in out and 'href="#search"' in out and "Try it live" not in out
     assert 'class="wn-burger"' in out                              # the phone menu
 
 

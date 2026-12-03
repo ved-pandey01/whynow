@@ -33,7 +33,6 @@ from whynow.sources import news_tavily as tavily
 from whynow.sources.news_tavily import domain_of
 from whynow.ui import components as ui
 
-SAMPLE_FILE = Path(__file__).parent / settings.SAMPLE_REPORT_FILE
 
 
 # ---------------------------------------------------------------------------
@@ -216,12 +215,19 @@ def make_email(r, persona):
     return report.write_email(r, persona=persona)
 
 
-def load_sample():
-    """The saved real report behind "See a sample report" (no API calls, no keys needed)."""
+def load_sample(key="paddle"):
+    """A saved real report (Paddle by default; also Cognism and Darktrace). No API calls, no keys needed, never counted."""
+    company = settings.SAMPLE_COMPANIES.get(key)
     try:
-        return json.loads(SAMPLE_FILE.read_text())
+        return json.loads((Path(__file__).parent / company[3]).read_text()) if company else None
     except (OSError, ValueError):
         return None
+
+
+def sample_key_from_link():
+    """?sample=paddle / cognism / darktrace (any case); ?sample=1, true or yes mean Paddle. Anything else: None."""
+    value = (st.query_params.get("sample") or "").strip().lower()
+    return "paddle" if value in SAMPLE_LINK_VALUES else value if value in settings.SAMPLE_COMPANIES else None
 
 
 def safe(text):
@@ -390,7 +396,7 @@ def run_try(chip):
     run_report({"company_number": number, "name": name})
 
 
-SAMPLE_LINK_VALUES = {"1", "paddle", "true", "yes"}   # ?sample=paddle (or ?sample=1) opens the saved Paddle report
+SAMPLE_LINK_VALUES = {"1", "true", "yes"}   # ?sample=1 also opens the Paddle sample (?sample=<key>: see settings)
 
 
 def search_from_link():
@@ -407,7 +413,7 @@ def search_from_link():
     if not company:
         return
     st.session_state["wn_company"] = company
-    sample_link = (st.query_params.get("sample") or "").strip().lower() in SAMPLE_LINK_VALUES
+    sample_link = sample_key_from_link() is not None
     if not sample_link and not st.query_params.get("report"):
         start_search(company, paid_lookup=False)
 
@@ -417,8 +423,8 @@ def open_sample_from_link():
     from the 24-hour cache (the links in the batch results table)."""
     if "report" in st.session_state:
         return
-    if (st.query_params.get("sample") or "").strip().lower() in SAMPLE_LINK_VALUES:
-        sample = load_sample()
+    if sample_key_from_link():
+        sample = load_sample(sample_key_from_link())
         if sample:
             st.session_state.update(report=sample, sample=True, matches=None)
             if st.query_params.get("show") == "email" and sample.get("saved_email") and not st.session_state.get("wn_email_link"):

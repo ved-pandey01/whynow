@@ -1,0 +1,621 @@
+{
+  "company": {
+    "name": "DARKTRACE HOLDINGS LIMITED",
+    "number": "08562035",
+    "status": "active",
+    "source": "https://find-and-update.company-information.service.gov.uk/company/08562035"
+  },
+  "not_worth_contacting": false,
+  "offer": "An AI tool that helps SDR teams research accounts and personalise outreach, so reps book more meetings.",
+  "profile": {
+    "brand": {
+      "value": "Darktrace",
+      "source": null
+    },
+    "legal_name": {
+      "value": "DARKTRACE HOLDINGS LIMITED",
+      "source": "S1"
+    },
+    "status": {
+      "value": "active",
+      "source": "S1"
+    },
+    "website": {
+      "value": "https://darktrace.com",
+      "source": "S5"
+    },
+    "domain": "darktrace.com",
+    "headquarters": {
+      "value": "Cambridge, Cambridgeshire, United Kingdom",
+      "source": "S4"
+    },
+    "industry": {
+      "value": "Computer and Network Security",
+      "source": "S4"
+    },
+    "founded": {
+      "value": "2013",
+      "source": "S4"
+    },
+    "founded_note": null,
+    "headcount": {
+      "value": 2604,
+      "source": "S4"
+    },
+    "headcount_change": null,
+    "total_raised": {
+      "value": "230.50M USD",
+      "source": "S4"
+    },
+    "revenue": {
+      "value": "691.42M USD",
+      "source": "S4"
+    },
+    "linkedin_followers": {
+      "value": 260590,
+      "source": "S4"
+    },
+    "business_model": {
+      "value": "B2B",
+      "source": "S4"
+    },
+    "saas": {
+      "value": "yes",
+      "source": "S4"
+    }
+  },
+  "what_they_do": {
+    "text": "Darktrace Holdings Limited is a UK-based cybersecurity provider that offers an AI-powered behavioural defense platform.",
+    "sources": [
+      "S1",
+      "S4",
+      "S5"
+    ]
+  },
+  "overview": [
+    {
+      "text": "Darktrace Holdings Limited is a UK-based cybersecurity provider that offers an AI-powered behavioural defense platform.",
+      "sources": [
+        "S1",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "text": "The company serves over 10,000 corporate customers across global markets with threat detection software.",
+      "sources": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "text": "It employs 2,604 people and generates over 691 million US dollars in annual revenue.",
+      "sources": [
+        "S4"
+      ]
+    }
+  ],
+  "overview_more": [
+    {
+      "text": "The business operates as a B2B SaaS platform providing email, network, and cloud security solutions.",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "text": "Darktrace was founded in June 2013 and has its registered head office in Cambridge, United Kingdom.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    }
+  ],
+  "about_link": {
+    "url": "https://darktrace.com",
+    "label": "Visit website"
+  },
+  "more_about": {
+    "directors": {
+      "people": [
+        {
+          "name": "Terence David Doyle",
+          "role": "Director",
+          "appointed_on": "2026-06-18",
+          "occupation": null
+        },
+        {
+          "name": "David Eric Morris",
+          "role": "Director",
+          "appointed_on": "2026-06-18",
+          "occupation": null
+        },
+        {
+          "name": "David James Smith",
+          "role": "Director",
+          "appointed_on": "2025-11-03",
+          "occupation": null
+        }
+      ],
+      "total": 3,
+      "source": "S2"
+    },
+    "owners": {
+      "owners": [
+        {
+          "name": "Darktrace Limited",
+          "kind": "Company",
+          "control": [
+            "owns 75–100% of shares",
+            "holds 75–100% of voting rights",
+            "can appoint or remove directors"
+          ],
+          "since": "2021-05-04"
+        }
+      ],
+      "source": "S13"
+    },
+    "competitors": {
+      "names": [
+        "eset",
+        "mandiant",
+        "predictive tensor control plane",
+        "crowdstrike"
+      ],
+      "source": "S4"
+    },
+    "hiring": {
+      "open_roles": 102,
+      "open_roles_source": "S4",
+      "roles": [
+        {
+          "title": "Senior Sales Development Representative",
+          "sales": true,
+          "source": "S6"
+        },
+        {
+          "title": "Account Executive",
+          "sales": true,
+          "source": "S12"
+        },
+        {
+          "title": "Cyber Security Analyst",
+          "sales": false,
+          "source": "S10"
+        },
+        {
+          "title": "Director of Procurement",
+          "sales": false,
+          "source": "S11"
+        }
+      ]
+    },
+    "filings": {
+      "filings": [
+        {
+          "date": "2026-06-23",
+          "what": "Termination director company with name termination date"
+        },
+        {
+          "date": "2026-06-23",
+          "what": "Termination director company with name termination date"
+        },
+        {
+          "date": "2026-06-23",
+          "what": "Appoint person director company with name date"
+        },
+        {
+          "date": "2026-06-23",
+          "what": "Appoint person director company with name date"
+        },
+        {
+          "date": "2026-06-23",
+          "what": "Capital statement capital company with date currency figure"
+        }
+      ],
+      "total": 209,
+      "source": "S3",
+      "last_accounts": "2025-06-30",
+      "next_accounts_due": "2027-03-31",
+      "accounts_overdue": false,
+      "profile_source": "S1"
+    }
+  },
+  "snapshot": [
+    {
+      "text": "Industry: 62,012: Business and domestic software development.",
+      "sources": [
+        "S1"
+      ]
+    },
+    {
+      "text": "Size: 2,604 employees with 691.42 million USD annual revenue.",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "text": "Location: Headquartered in Cambridge, United Kingdom.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "text": "Founded: Established in June 2013.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "source": "S8",
+      "why_it_matters": "A new Chief Revenue Officer was appointed in November 2026 to drive commercial execution."
+    },
+    {
+      "source": "S9",
+      "why_it_matters": "Darktrace launched Darktrace / SECURE AI in September 2026 to support secure AI adoption."
+    },
+    {
+      "source": "S2",
+      "why_it_matters": "Terence David Doyle and David Eric Morris were appointed as directors in June 2026."
+    }
+  ],
+  "signals": [
+    {
+      "type": "new_sales_leader",
+      "text": "Mike McGuinness was appointed as Chief Revenue Officer in November 2026.",
+      "sources": [
+        "S8"
+      ]
+    },
+    {
+      "type": "hiring_sales",
+      "text": "Darktrace is actively recruiting Senior Sales Development Representatives and AI SDRs.",
+      "sources": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "type": "expansion",
+      "text": "Darktrace announced general availability of Darktrace / SECURE AI in September 2026.",
+      "sources": [
+        "S9"
+      ]
+    },
+    {
+      "type": "new_director",
+      "text": "Terence David Doyle and David Eric Morris were appointed as directors in June 2026.",
+      "sources": [
+        "S2"
+      ]
+    }
+  ],
+  "fit_score": 8,
+  "fit_reasons": [
+    {
+      "text": "About 2,604 employees: a good fit, but larger than the best-fit 200–2,000 range, so the score is slightly lower.",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "text": "Darktrace is a UK-based B2B SaaS enterprise matching the ideal customer profile.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "text": "The business appointed a new CRO and is hiring SDRs, indicating investment in outbound sales.",
+      "sources": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "suggested_role": "Head of Sales",
+  "role_reason": "A Head of Sales would benefit from AI research tools to increase SDR productivity and meeting conversion rates.",
+  "not_found": [
+    "No funding round in the last 6 months."
+  ],
+  "ownership_note": null,
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "companies_house",
+      "title": "Companies House: DARKTRACE HOLDINGS LIMITED",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035",
+      "date": null,
+      "content": "Legal name: DARKTRACE HOLDINGS LIMITED\nCompany number: 08562035\nStatus: active\nFounded: 2013-06-10\nRegistered address: Maurice Wilkes Building St John's Innovation Park, Cowley Road, Cambridge, CB4 0DS, United Kingdom\nIndustry codes (SIC): 62012: Business and domestic software development\nLast accounts type: full\nLast accounts made up to: 2025-06-30\nNext accounts due: 2027-03-31\nLast confirmation statement: 2026-05-31"
+    },
+    {
+      "id": "S2",
+      "kind": "signal",
+      "title": "Companies House: directors",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035/officers",
+      "date": "2026-06-18",
+      "content": "DOYLE, Terence David (director, occupation not listed), appointed 2026-06-18\nMORRIS, David Eric (director, occupation not listed), appointed 2026-06-18"
+    },
+    {
+      "id": "S3",
+      "kind": "companies_house",
+      "title": "Companies House: filing history",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035/filing-history",
+      "date": "2026-06-23",
+      "content": "2026-06-23: Termination director company with name termination date\n2026-06-23: Termination director company with name termination date\n2026-06-23: Appoint person director company with name date\n2026-06-23: Appoint person director company with name date\n2026-06-23: Capital statement capital company with date currency figure"
+    },
+    {
+      "id": "S4",
+      "kind": "company_card",
+      "title": "Company profile: Darktrace",
+      "url": "https://tavily.com/knowledge/company/41fMUf5NCQlz",
+      "date": null,
+      "content": "Website: www.darktrace.com\nHeadquarters: Cambridge, Cambridgeshire, United Kingdom\nIndustry: Computer and Network Security\nBusiness areas: AI Cybersecurity, Network Detection and Response, Threat Detection and Prevention, Cloud Security, Endpoint Security\nBusiness model: B2B\nSaaS: yes\nFounded: 2013\nEmployees (headcount): 2604\nFunding rounds: 11\nTotal raised: 230.50M USD\nAnnual revenue: 691.42M USD\nLast funding round: Post-IPO Secondary 2020-03-25 Post-IPO Secondary 2020-03-25\nProducts: Behavioral Defense Platform, Network Detection and Response Software, Email Security Software, Cloud Security Software, Operational Technology Security Software, Identity Protection Software, Endpoint Protection Software, Attack Surface Management Software, Forensic Investigation Tools, Incident Readiness and Recovery Services\nInvestors: Summit Partners, Ten Eleven Ventures, Hoxton Ventures, Sweetwater Capital Partners, Kohlberg Kravis Roberts & Co., Vitruvian Partners, Brighton Park Capital, Future Fifty, University of Cambridge, Balderton Capital, Talis Capital, Invoke Capital\nOpen roles listed: 102\nSimilar companies: eset, mandiant, predictive tensor control plane, crowdstrike\nLinkedIn followers: 260590\nDescription: Darktrace is an AI cybersecurity platform that interrupts in-progress cyberattacks in seconds, including ransomware, email phishing, and threats to cloud environments and critical infrastructure.\nConfirmed as the same company because: website matches"
+    },
+    {
+      "id": "S5",
+      "kind": "website",
+      "title": "Darktrace website",
+      "url": "https://darktrace.com",
+      "date": null,
+      "content": "Why the AI Era Requires Behavioral Security | Save your seat today Darktrace LIVE: Global Roadshow | Secure AI, Unlock Innovation | Register Now Platform Platform™Adaptive AI Darktrace Behavioral Defense Platform™ Secure AI Secure People Secure Infrastructure / SECURE AI/ EMAIL/ HYBRID NETWORK Adaptive AI Solutions Use cases RansomwareAccount TakeoverAPTsInsider ThreatsPhishingSupply Chain AttacksData LossBusiness Email Compromise Inside the SOC Technical deep dives of cyber incidents and the latest threat trends Why Darktrace The Darktrace Difference Our AIOur CustomersIndustry RecognitionAbout Us Company EventsNewsLeadershipCareersContact UsFederalTrust Center Darktrace LIVE Coming to a city near you | Register now → Partners Darktrace Partners OverviewTechnology PartnersPartner Portal Further Partners MicrosoftAWS Darktrace Partner Portal Stronger Together: Defend, Disrupt, Deliver Resources Blogs The Darktrace BlogInside the SOC Further Resources Resource LibraryCustomer StoriesCyber AI GlossaryDarktrace Defenders Community Securing AI in the Enterprise Take the next step Get a demo Platform Platform™Adaptive AI Darktrace Behavioral Defense Platform™ Secure AI Secure People Secure Infrastructure / SECURE AI/ EMAIL/ HYBRID NETWORK Adaptive AI Solutions Use Cases Discover how Darktrace defends the full range of attack vectors RansomwareAPTsPhishingData LossAccount TakeoverInsider ThreatsSupply Chain AttacksBusiness Email Compromise Customer stories See how we solve problems for our 10,000+ customersInside the SOC Technical deep dives of cyber incidents and the latest threat trends Why Darktrace The Darktrace Difference Company Inside Darktrace Our AIOur CustomersIndustry RecognitionAbout Us EventsNewsLeadershipCareersContact UsFederalTrust Center Darktrace named a Leader in the 2026 Gartner® Magic Quadrant™ for NDR Darktrace LIVE: Secure AI, Unlock Innovation Coming to a city near you | Register now → Partners Darktrace Partners Cloud Partnerships Inside Darktrace"
+    },
+    {
+      "id": "S6",
+      "kind": "signal",
+      "title": "[hiring_sales] Senior Sales Development Representative at Darktrace",
+      "url": "https://jobs.frontdoordefense.com/organizations/darktrace/jobs/senior-sales-development-J82229d9e536b4a8992108d8cc1d51536_ODefenseTechJobsfMgO449pvH",
+      "date": null,
+      "content": "Title: Senior Sales Development Representative at Darktrace\n# Senior Sales Development Representative. ### Darktrace. ## Inside Sales Representative (SDR). Darktrace is a global leader in AI for cybersecurity that keeps organizations ahead of the changing threat landscape every day. Founded in 2013, Darktrace provides the essential cybersecurity platform protecting nearly 10,000 organizations from"
+    },
+    {
+      "id": "S7",
+      "kind": "signal",
+      "title": "[hiring_sales] Expression of Interest - Sales Development Representative, Charlotte at Darktrace — Charlotte Metro | LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/view/expression-of-interest-sales-development-representative-charlotte-at-darktrace-4414686145",
+      "date": null,
+      "content": "- Sales Executive - Remote\n  \n  ### Sales Executive - Remote\n- Business Development Representative\n  \n  ### Business Development Representative\n- Associate Sales Representative\n  \n  ### Associate Sales Representative\n- AI Sales Development Representative (SDR)\n  \n  ### AI Sales Development Representative (SDR)\n- Remote Sales Development Representative (SDR)\n  \n  ### Remote Sales Development Repres"
+    },
+    {
+      "id": "S8",
+      "kind": "signal",
+      "title": "[new_sales_leader] Ed Jennings - President and CEO, Darktrace | YesPress",
+      "url": "https://yespress.io/ed-jennings",
+      "date": "2026-11-12",
+      "content": "Adam Towns became chief financial and operating officer, Mike McGuinness chief revenue officer, and Beth Shea chief customer officer. Issy Richards and Stephen Pickman joined the executive leadership team as chief product officer and chief technology officer. Richards and Pickman were based in Cambridge, where Darktrace was founded. Finance, customer experience, commercial execution, product and r"
+    },
+    {
+      "id": "S9",
+      "kind": "signal",
+      "title": "[expansion] Endpoint Security and Network Monitoring News for the Week of September 25th: Bitdefender, HackerOne, Darktrace, and More",
+      "url": "https://solutionsreview.com/endpoint-security/endpoint-security-and-network-monitoring-news-for-the-week-of-september-25th-bitdefender-hackerone-darktrace-and-more",
+      "date": "2026-09-25",
+      "content": "Darktrace, a global behavioral security provider, has announced the general availability of Darktrace / SECURE AI, which gives enterprises the visibility, contextual understanding, governance, and response capabilities companies need to securely scale AI adoption. The company developed this solution so it could be deployed easily and quickly, enabling organizations to get a head start on discoveri"
+    },
+    {
+      "id": "S10",
+      "kind": "job",
+      "title": "[jobs] Cyber Security Analyst at Darktrace — California, United States | LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/view/cyber-security-analyst-at-darktrace-4486785091",
+      "date": null,
+      "content": "Are you detail-oriented, curious, and ready to make an impact? Darktrace is hiring entry-level Cyber Security Analysts to join our team of experts protecting businesses from cyber threats. You’ll receive full training, work with cutting-edge AI technology, and gain hands-on experience in a fast-paced environment.\n\nAbout The Role [...] - Investigate alerts and network traffic using the Darktrace pl"
+    },
+    {
+      "id": "S11",
+      "kind": "job",
+      "title": "[jobs] Director of Procurement at Darktrace - United States Remote",
+      "url": "https://www.remoterocketship.com/us/company/darktrace-2/jobs/director-of-procurement-united-states-remote",
+      "date": null,
+      "content": "Darktrace is hiring remotely in United States. Apply now. Darktrace is an AI-native cybersecurity company. Lead and develop the Company's"
+    },
+    {
+      "id": "S12",
+      "kind": "job",
+      "title": "[jobs] Account Executive - New England | Darktrace Limited | Handshake",
+      "url": "https://app.joinhandshake.com/public/jobs/11615813",
+      "date": null,
+      "content": "Skip to content &lt;iframe height='0' src=' style='display:none;visibility:hidden' width='0'&gt;&lt;/iframe&gt; &lt;img alt='' height='1' src=' style='display:none' width='1'&gt; &lt;img alt='' height='1' src=' style='display:none;' width='1'&gt;"
+    },
+    {
+      "id": "S13",
+      "kind": "companies_house",
+      "title": "Companies House: people with significant control",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035/persons-with-significant-control",
+      "date": null,
+      "content": "Darktrace Limited: owns 75–100% of shares; holds 75–100% of voting rights; can appoint or remove directors"
+    }
+  ],
+  "all_sources": [
+    {
+      "id": "S1",
+      "kind": "companies_house",
+      "title": "Companies House: DARKTRACE HOLDINGS LIMITED",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035",
+      "date": null,
+      "content": "Legal name: DARKTRACE HOLDINGS LIMITED\nCompany number: 08562035\nStatus: active\nFounded: 2013-06-10\nRegistered address: Maurice Wilkes Building St John's Innovation Park, Cowley Road, Cambridge, CB4 0DS, United Kingdom\nIndustry codes (SIC): 62012: Business and domestic software development\nLast accounts type: full\nLast accounts made up to: 2025-06-30\nNext accounts due: 2027-03-31\nLast confirmation statement: 2026-05-31"
+    },
+    {
+      "id": "S2",
+      "kind": "signal",
+      "title": "Companies House: directors",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035/officers",
+      "date": "2026-06-18",
+      "content": "DOYLE, Terence David (director, occupation not listed), appointed 2026-06-18\nMORRIS, David Eric (director, occupation not listed), appointed 2026-06-18"
+    },
+    {
+      "id": "S3",
+      "kind": "companies_house",
+      "title": "Companies House: filing history",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035/filing-history",
+      "date": "2026-06-23",
+      "content": "2026-06-23: Termination director company with name termination date\n2026-06-23: Termination director company with name termination date\n2026-06-23: Appoint person director company with name date\n2026-06-23: Appoint person director company with name date\n2026-06-23: Capital statement capital company with date currency figure"
+    },
+    {
+      "id": "S4",
+      "kind": "company_card",
+      "title": "Company profile: Darktrace",
+      "url": "https://tavily.com/knowledge/company/41fMUf5NCQlz",
+      "date": null,
+      "content": "Website: www.darktrace.com\nHeadquarters: Cambridge, Cambridgeshire, United Kingdom\nIndustry: Computer and Network Security\nBusiness areas: AI Cybersecurity, Network Detection and Response, Threat Detection and Prevention, Cloud Security, Endpoint Security\nBusiness model: B2B\nSaaS: yes\nFounded: 2013\nEmployees (headcount): 2604\nFunding rounds: 11\nTotal raised: 230.50M USD\nAnnual revenue: 691.42M USD\nLast funding round: Post-IPO Secondary 2020-03-25 Post-IPO Secondary 2020-03-25\nProducts: Behavioral Defense Platform, Network Detection and Response Software, Email Security Software, Cloud Security Software, Operational Technology Security Software, Identity Protection Software, Endpoint Protection Software, Attack Surface Management Software, Forensic Investigation Tools, Incident Readiness and Recovery Services\nInvestors: Summit Partners, Ten Eleven Ventures, Hoxton Ventures, Sweetwater Capital Partners, Kohlberg Kravis Roberts & Co., Vitruvian Partners, Brighton Park Capital, Future Fifty, University of Cambridge, Balderton Capital, Talis Capital, Invoke Capital\nOpen roles listed: 102\nSimilar companies: eset, mandiant, predictive tensor control plane, crowdstrike\nLinkedIn followers: 260590\nDescription: Darktrace is an AI cybersecurity platform that interrupts in-progress cyberattacks in seconds, including ransomware, email phishing, and threats to cloud environments and critical infrastructure.\nConfirmed as the same company because: website matches"
+    },
+    {
+      "id": "S5",
+      "kind": "website",
+      "title": "Darktrace website",
+      "url": "https://darktrace.com",
+      "date": null,
+      "content": "Why the AI Era Requires Behavioral Security | Save your seat today Darktrace LIVE: Global Roadshow | Secure AI, Unlock Innovation | Register Now Platform Platform™Adaptive AI Darktrace Behavioral Defense Platform™ Secure AI Secure People Secure Infrastructure / SECURE AI/ EMAIL/ HYBRID NETWORK Adaptive AI Solutions Use cases RansomwareAccount TakeoverAPTsInsider ThreatsPhishingSupply Chain AttacksData LossBusiness Email Compromise Inside the SOC Technical deep dives of cyber incidents and the latest threat trends Why Darktrace The Darktrace Difference Our AIOur CustomersIndustry RecognitionAbout Us Company EventsNewsLeadershipCareersContact UsFederalTrust Center Darktrace LIVE Coming to a city near you | Register now → Partners Darktrace Partners OverviewTechnology PartnersPartner Portal Further Partners MicrosoftAWS Darktrace Partner Portal Stronger Together: Defend, Disrupt, Deliver Resources Blogs The Darktrace BlogInside the SOC Further Resources Resource LibraryCustomer StoriesCyber AI GlossaryDarktrace Defenders Community Securing AI in the Enterprise Take the next step Get a demo Platform Platform™Adaptive AI Darktrace Behavioral Defense Platform™ Secure AI Secure People Secure Infrastructure / SECURE AI/ EMAIL/ HYBRID NETWORK Adaptive AI Solutions Use Cases Discover how Darktrace defends the full range of attack vectors RansomwareAPTsPhishingData LossAccount TakeoverInsider ThreatsSupply Chain AttacksBusiness Email Compromise Customer stories See how we solve problems for our 10,000+ customersInside the SOC Technical deep dives of cyber incidents and the latest threat trends Why Darktrace The Darktrace Difference Company Inside Darktrace Our AIOur CustomersIndustry RecognitionAbout Us EventsNewsLeadershipCareersContact UsFederalTrust Center Darktrace named a Leader in the 2026 Gartner® Magic Quadrant™ for NDR Darktrace LIVE: Secure AI, Unlock Innovation Coming to a city near you | Register now → Partners Darktrace Partners Cloud Partnerships Inside Darktrace"
+    },
+    {
+      "id": "S6",
+      "kind": "signal",
+      "title": "[hiring_sales] Senior Sales Development Representative at Darktrace",
+      "url": "https://jobs.frontdoordefense.com/organizations/darktrace/jobs/senior-sales-development-J82229d9e536b4a8992108d8cc1d51536_ODefenseTechJobsfMgO449pvH",
+      "date": null,
+      "content": "Title: Senior Sales Development Representative at Darktrace\n# Senior Sales Development Representative. ### Darktrace. ## Inside Sales Representative (SDR). Darktrace is a global leader in AI for cybersecurity that keeps organizations ahead of the changing threat landscape every day. Founded in 2013, Darktrace provides the essential cybersecurity platform protecting nearly 10,000 organizations from"
+    },
+    {
+      "id": "S7",
+      "kind": "signal",
+      "title": "[hiring_sales] Expression of Interest - Sales Development Representative, Charlotte at Darktrace — Charlotte Metro | LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/view/expression-of-interest-sales-development-representative-charlotte-at-darktrace-4414686145",
+      "date": null,
+      "content": "- Sales Executive - Remote\n  \n  ### Sales Executive - Remote\n- Business Development Representative\n  \n  ### Business Development Representative\n- Associate Sales Representative\n  \n  ### Associate Sales Representative\n- AI Sales Development Representative (SDR)\n  \n  ### AI Sales Development Representative (SDR)\n- Remote Sales Development Representative (SDR)\n  \n  ### Remote Sales Development Repres"
+    },
+    {
+      "id": "S8",
+      "kind": "signal",
+      "title": "[new_sales_leader] Ed Jennings - President and CEO, Darktrace | YesPress",
+      "url": "https://yespress.io/ed-jennings",
+      "date": "2026-11-12",
+      "content": "Adam Towns became chief financial and operating officer, Mike McGuinness chief revenue officer, and Beth Shea chief customer officer. Issy Richards and Stephen Pickman joined the executive leadership team as chief product officer and chief technology officer. Richards and Pickman were based in Cambridge, where Darktrace was founded. Finance, customer experience, commercial execution, product and r"
+    },
+    {
+      "id": "S9",
+      "kind": "signal",
+      "title": "[expansion] Endpoint Security and Network Monitoring News for the Week of September 25th: Bitdefender, HackerOne, Darktrace, and More",
+      "url": "https://solutionsreview.com/endpoint-security/endpoint-security-and-network-monitoring-news-for-the-week-of-september-25th-bitdefender-hackerone-darktrace-and-more",
+      "date": "2026-09-25",
+      "content": "Darktrace, a global behavioral security provider, has announced the general availability of Darktrace / SECURE AI, which gives enterprises the visibility, contextual understanding, governance, and response capabilities companies need to securely scale AI adoption. The company developed this solution so it could be deployed easily and quickly, enabling organizations to get a head start on discoveri"
+    },
+    {
+      "id": "S10",
+      "kind": "job",
+      "title": "[jobs] Cyber Security Analyst at Darktrace — California, United States | LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/view/cyber-security-analyst-at-darktrace-4486785091",
+      "date": null,
+      "content": "Are you detail-oriented, curious, and ready to make an impact? Darktrace is hiring entry-level Cyber Security Analysts to join our team of experts protecting businesses from cyber threats. You’ll receive full training, work with cutting-edge AI technology, and gain hands-on experience in a fast-paced environment.\n\nAbout The Role [...] - Investigate alerts and network traffic using the Darktrace pl"
+    },
+    {
+      "id": "S11",
+      "kind": "job",
+      "title": "[jobs] Director of Procurement at Darktrace - United States Remote",
+      "url": "https://www.remoterocketship.com/us/company/darktrace-2/jobs/director-of-procurement-united-states-remote",
+      "date": null,
+      "content": "Darktrace is hiring remotely in United States. Apply now. Darktrace is an AI-native cybersecurity company. Lead and develop the Company's"
+    },
+    {
+      "id": "S12",
+      "kind": "job",
+      "title": "[jobs] Account Executive - New England | Darktrace Limited | Handshake",
+      "url": "https://app.joinhandshake.com/public/jobs/11615813",
+      "date": null,
+      "content": "Skip to content &lt;iframe height='0' src=' style='display:none;visibility:hidden' width='0'&gt;&lt;/iframe&gt; &lt;img alt='' height='1' src=' style='display:none' width='1'&gt; &lt;img alt='' height='1' src=' style='display:none;' width='1'&gt;"
+    },
+    {
+      "id": "S13",
+      "kind": "companies_house",
+      "title": "Companies House: people with significant control",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08562035/persons-with-significant-control",
+      "date": null,
+      "content": "Darktrace Limited: owns 75–100% of shares; holds 75–100% of voting rights; can appoint or remove directors"
+    },
+    {
+      "id": "S14",
+      "kind": "news",
+      "title": "Microsoft Perception & Behavioral Security | Darktrace",
+      "url": "https://www.darktrace.com/blog/microsoft-perception-agentic-insiders-and-the-role-of-behavioral-security",
+      "date": "2026-11-18",
+      "content": "The difference shows up in the numbers. A large enterprise generates billions of signals. Darktrace turns them into thousands of incidents, narrows those to hundreds of AI-led investigations, and surfaces as few as 20 that merit a human’s attention. For an agentic SOC, that kind of evaluated, prioritized input makes agents faster, not busier. [...] In the AI era, detection and investigation only m"
+    },
+    {
+      "id": "S15",
+      "kind": "news",
+      "title": "State of AI Cybersecurity 2026: Executive Summary | Resources | Darktrace",
+      "url": "https://www.darktrace.com/resources/state-of-ai-cybersecurity-2026-executive-summary",
+      "date": "2026-10-19",
+      "content": "CISOs feel the impact of AI threats more acutely than SecOps teams, 78% to 68%. See what that perception gap could mean for your response.\n\n‍\n\nWe asked 1500+ cyber professionals about the shifting role of AI in cyber defense\n\nDrawing on a survey of cybersecurity leaders and practitioners across 14 countries, this executive summary reveals how AI threats, autonomy limits, and security priorities ar"
+    },
+    {
+      "id": "S16",
+      "kind": "job",
+      "title": "[jobs] Careers in Cybersecurity: Product Management at Darktrace",
+      "url": "https://www.youtube.com/watch?v=tg_a5fUOWI8",
+      "date": null,
+      "content": "# Careers in Cybersecurity: Product Management at Darktrace\n\nThis video is part of the \"Careers in Cybersecurity\" series, made in partnership with Darktrace. This series intends to present a range of roles and careers in cybersecurity; including entry-points and skill development.\n\nThis video features a conversation with Darktrace Product Manager Charlotte Slocombe. [...] Created by Raj Sidhu and "
+    },
+    {
+      "id": "S17",
+      "kind": "job",
+      "title": "[jobs] Darktrace at Microsoft Ignite",
+      "url": "https://www.darktrace.com/events/darktrace-at-microsoft-ignite",
+      "date": null,
+      "content": "San Francisco, CA | November 17-20 | Booth 5322L\n\n‍\n\nDarktrace is a sponsor at Microsoft Ignite this year.\n\n‍\n\nSee how Darktrace brings real-time behavioral security across AI, people and infrastructure in your Microsoft environment, helping you understand how users, agents and systems behave as adoption scales.\n\n‍\n\nJoin us in San Francisco !"
+    },
+    {
+      "id": "S18",
+      "kind": "job",
+      "title": "[jobs] Chicago 2026 | Darktrace LIVE | 2026",
+      "url": "https://www.darktrace.com/live-locations/chicago-2026",
+      "date": null,
+      "content": "## Agenda Highlights:\n\n‍\n\n- Why the AI Era Demands Behavioral Security\n- Securing AI Adoption across the Enterprise\n- Securing People Through Behavioral Email Security and Adaptive Training\n- Detecting Novel, Cross-Domain Attacks Across Hybrid Infrastructure\n\n‍ [...] ‍\n\nExperience how leading organizations are securing their transformation in the age of AI – live at the Museum of Science and Indus"
+    }
+  ],
+  "checks": [
+    "Added S2 to news because it's a recent story used as a signal",
+    "Removed a repeated company-size reason (the size reason above comes from code)"
+  ],
+  "warnings": [],
+  "timings": {
+    "Companies House": 0.6,
+    "Company profile": 1.8,
+    "Website": 0.5,
+    "News": 2.9,
+    "Signals": 12.7,
+    "Jobs": 1.5,
+    "AI report": 17.4
+  },
+  "ai_model": {
+    "name": "gemini-3.6-flash",
+    "backup": false,
+    "reason": null
+  },
+  "created_on": "3 Dec 2026",
+  "seconds": 17.4,
+  "saved_email": {
+    "subject": "Helping your SDRs book more meetings",
+    "body": "Hi [First name],\n\nI saw that Mike McGuinness was appointed as Chief Revenue Officer in November 2026. As you focus on driving commercial execution, we provide an AI tool that helps SDR teams research accounts and personalise outreach so your reps book more meetings and build pipeline.\n\nWorth a quick chat?\n\n[Your name]",
+    "word_count": 53,
+    "trigger_sources": [
+      "S8"
+    ],
+    "warnings": [],
+    "linkedin_note": "Hi [First name], I saw that Mike McGuinness was appointed as Chief Revenue Officer in November 2026. I'd love to connect as we help SDR teams research accounts and personalise outreach to book more meetings.",
+    "call_opener": "[Your name] here, from [Your company] – I saw Mike McGuinness was appointed as Chief Revenue Officer in November 2026.\nHow are you currently helping your reps research accounts and personalise outreach to book more meetings?",
+    "checks": [],
+    "timings": {
+      "Email": 11.0
+    },
+    "ai_model": {
+      "name": "gemini-3.6-flash",
+      "backup": false,
+      "reason": null
+    },
+    "persona": "Head of Sales"
+  },
+  "saved_on": "3 Dec 2026"
+}

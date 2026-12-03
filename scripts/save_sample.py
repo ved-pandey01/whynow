@@ -1,8 +1,10 @@
 """
-Save one real report (and its outreach) as the "See a sample report" example on the landing page.
+Save one real report (and its outreach) as a free sample: Paddle (the "See a sample report" example),
+Cognism or Darktrace (the other Try companies). ?sample=<company> opens it in the app.
 
 Fresh research (about 11 Tavily credits + 2 Gemini requests):
-    .venv/bin/python -m scripts.save_sample
+    .venv/bin/python -m scripts.save_sample                       # Paddle
+    .venv/bin/python -m scripts.save_sample --company cognism     # or darktrace
 The research is kept in .cache/ (git-ignored), so running it again only redoes the AI part.
 
 Rebuild from the saved sample, with NO Tavily calls at all (2 Gemini requests):
@@ -28,10 +30,20 @@ from whynow import settings
 from whynow.sources import news_tavily as tavily
 from whynow.sources import uk_companies_house as ch
 
-COMPANY = "paddle.com"
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = ROOT / settings.SAMPLE_REPORT_FILE
-RESEARCH_CACHE = ROOT / ".cache" / "sample_research.pkl"   # kept, so a rerun costs no Tavily credits
+COMPANY, NUMBER, SAMPLE, RESEARCH_CACHE = None, None, None, None
+
+
+def choose(key="paddle"):
+    """Point the script at one sample company from settings.SAMPLE_COMPANIES (website, fixed number, file)."""
+    global COMPANY, NUMBER, SAMPLE, RESEARCH_CACHE
+    _, COMPANY, NUMBER, file = settings.SAMPLE_COMPANIES[key]
+    SAMPLE = ROOT / file
+    # Kept in .cache/ (git-ignored), so a rerun costs no Tavily credits; Paddle keeps its original name
+    RESEARCH_CACHE = ROOT / ".cache" / ("sample_research.pkl" if key == "paddle" else f"sample_research_{key}.pkl")
+
+
+choose("paddle")
 
 
 class _OldNamesUnpickler(pickle.Unpickler):
@@ -46,9 +58,8 @@ def load_or_run_research():
     if RESEARCH_CACHE.exists():
         print("Using the saved research (no Tavily credits used).")
         return _OldNamesUnpickler(io.BytesIO(RESEARCH_CACHE.read_bytes())).load()
-    match = ch.search_companies(COMPANY)[0]
-    print(f"Researching {match['name']}…")
-    research = report.research_company(match["company_number"], COMPANY)   # the credits are spent here
+    print(f"Researching {COMPANY} (Companies House {NUMBER})…")
+    research = report.research_company(NUMBER, COMPANY)   # the credits are spent here (fixed number: no guessing)
     RESEARCH_CACHE.parent.mkdir(exist_ok=True)
     RESEARCH_CACHE.write_bytes(pickle.dumps(research))
     return research
@@ -140,6 +151,8 @@ def refresh_outreach():
 
 if __name__ == "__main__":
     import sys
+    if "--company" in sys.argv:
+        choose(sys.argv[sys.argv.index("--company") + 1].lower())
     if "--outreach-only" in sys.argv:
         refresh_outreach()
     elif "--from-saved" in sys.argv:

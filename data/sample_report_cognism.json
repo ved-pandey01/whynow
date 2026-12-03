@@ -1,0 +1,584 @@
+{
+  "company": {
+    "name": "COGNISM LIMITED",
+    "number": "09392705",
+    "status": "active",
+    "source": "https://find-and-update.company-information.service.gov.uk/company/09392705"
+  },
+  "not_worth_contacting": false,
+  "offer": "An AI tool that helps SDR teams research accounts and personalise outreach, so reps book more meetings.",
+  "profile": {
+    "brand": {
+      "value": "Cognism",
+      "source": null
+    },
+    "legal_name": {
+      "value": "COGNISM LIMITED",
+      "source": "S1"
+    },
+    "status": {
+      "value": "active",
+      "source": "S1"
+    },
+    "website": {
+      "value": "https://cognism.com",
+      "source": "S5"
+    },
+    "domain": "cognism.com",
+    "headquarters": {
+      "value": "London, England, United Kingdom",
+      "source": "S4"
+    },
+    "industry": {
+      "value": "Software Development",
+      "source": "S4"
+    },
+    "founded": {
+      "value": "2015",
+      "source": "S4"
+    },
+    "founded_note": null,
+    "headcount": {
+      "value": 450,
+      "source": "S4"
+    },
+    "headcount_change": {
+      "value": "-84 yearly (-15.7%)",
+      "source": "S4"
+    },
+    "total_raised": {
+      "value": "126.66M USD, 4.80M GBP",
+      "source": "S4"
+    },
+    "revenue": {
+      "value": "32.93M GBP",
+      "source": "S4"
+    },
+    "linkedin_followers": {
+      "value": 131651,
+      "source": "S4"
+    },
+    "business_model": {
+      "value": "B2B",
+      "source": "S4"
+    },
+    "saas": {
+      "value": "yes",
+      "source": "S4"
+    }
+  },
+  "what_they_do": {
+    "text": "Cognism Limited is a B2B SaaS provider offering sales intelligence, phone-verified contact data, and intent signals.",
+    "sources": [
+      "S4",
+      "S5",
+      "S7"
+    ]
+  },
+  "overview": [
+    {
+      "text": "Cognism Limited is a B2B SaaS provider offering sales intelligence, phone-verified contact data, and intent signals.",
+      "sources": [
+        "S4",
+        "S5",
+        "S7"
+      ]
+    },
+    {
+      "text": "Its solutions target sales, marketing, and revenue operations teams across SMB, mid-market, and enterprise organisations.",
+      "sources": [
+        "S5"
+      ]
+    },
+    {
+      "text": "The company was founded in 2015, generates £32.93M in annual revenue, and serves over 4,000 customers worldwide.",
+      "sources": [
+        "S1",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "text": "It currently employs 450 people following a 15.7% annual decline in total headcount.",
+      "sources": [
+        "S4"
+      ]
+    }
+  ],
+  "overview_more": [
+    {
+      "text": "Total funding raised stands at $126.66M USD and £4.80M GBP across 11 rounds.",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "text": "Its official Companies House classification is 63,110: Data processing, hosting and related activities.",
+      "sources": [
+        "S1"
+      ]
+    },
+    {
+      "text": "In 2026, Cognism released Model Context Protocol (MCP) and API access to integrate data into AI assistants.",
+      "sources": [
+        "S8",
+        "S9"
+      ]
+    }
+  ],
+  "about_link": {
+    "url": "https://cognism.com",
+    "label": "Visit website"
+  },
+  "more_about": {
+    "directors": {
+      "people": [
+        {
+          "name": "Marc Lewden",
+          "role": "Director",
+          "appointed_on": "2026-11-14",
+          "occupation": null
+        },
+        {
+          "name": "James Robert Codling",
+          "role": "Director",
+          "appointed_on": "2026-04-10",
+          "occupation": null
+        },
+        {
+          "name": "Adrienne Moorefield Hahn",
+          "role": "Director",
+          "appointed_on": "2025-12-16",
+          "occupation": null
+        },
+        {
+          "name": "Emily Catherine Nolop",
+          "role": "Director",
+          "appointed_on": "2025-12-16",
+          "occupation": null
+        },
+        {
+          "name": "Maria Dramalioti-Taylor",
+          "role": "Director",
+          "appointed_on": "2025-03-11",
+          "occupation": null
+        },
+        {
+          "name": "Matthew William Melymuka",
+          "role": "Director",
+          "appointed_on": "2019-07-09",
+          "occupation": null
+        }
+      ],
+      "total": 6,
+      "source": "S2"
+    },
+    "owners": {
+      "owners": [],
+      "source": null
+    },
+    "competitors": {
+      "names": [
+        "lusha",
+        "leadiq",
+        "clearbit",
+        "zoominfo"
+      ],
+      "source": "S4"
+    },
+    "hiring": {
+      "open_roles": 14,
+      "open_roles_source": "S4",
+      "roles": []
+    },
+    "filings": {
+      "filings": [
+        {
+          "date": "2026-11-17",
+          "what": "Appoint person director company with name date"
+        },
+        {
+          "date": "2026-11-17",
+          "what": "Termination director company with name termination date"
+        },
+        {
+          "date": "2026-11-17",
+          "what": "Termination director company with name termination date"
+        },
+        {
+          "date": "2026-11-12",
+          "what": "Resolution"
+        },
+        {
+          "date": "2026-10-05",
+          "what": "Accounts: group"
+        }
+      ],
+      "total": 169,
+      "source": "S3",
+      "last_accounts": "2025-12-31",
+      "next_accounts_due": "2027-09-30",
+      "accounts_overdue": false,
+      "profile_source": "S1"
+    }
+  },
+  "snapshot": [
+    {
+      "text": "Industry: Software Development; SIC 63110: Data processing, hosting and related activities.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "text": "Size: 450 employees (headcount declined by 84 or 15.7% over the past year).",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "text": "Location: Registered and headquartered in London, England.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "text": "Founded: 16 January 2015.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "source": "S2",
+      "why_it_matters": "Marc Lewden was appointed as a company director on 14 November 2026."
+    },
+    {
+      "source": "S9",
+      "why_it_matters": "Shows Cognism's focus on AI workflows, creating an opening to pitch your SDR personalisation tool."
+    },
+    {
+      "source": "S6",
+      "why_it_matters": "Demonstrates market positioning against alternative tools, helping frame how your product enhances SDR outreach."
+    }
+  ],
+  "signals": [
+    {
+      "type": "new_director",
+      "text": "Marc Lewden was appointed as a company director on 14 November 2026.",
+      "sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "headcount_decline",
+      "text": "Cognism experienced a 15.7% annual headcount reduction (-84 employees) recorded in 2026.",
+      "sources": [
+        "S4"
+      ]
+    }
+  ],
+  "fit_score": 7,
+  "fit_reasons": [
+    {
+      "text": "Cognism is a UK-based B2B SaaS company with 450 employees, fitting the ideal 200–2,000 employee band.",
+      "sources": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "text": "A 15.7% annual headcount drop reduces the fit score slightly due to potential budget or efficiency pressures.",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "text": "As a revenue platform provider, its SDR teams directly benefit from tools that automate account research.",
+      "sources": [
+        "S4",
+        "S5"
+      ]
+    }
+  ],
+  "suggested_role": "Head of RevOps",
+  "role_reason": "RevOps leaders manage sales enablement tools and workflows to boost SDR productivity and meeting volume.",
+  "not_found": [
+    "No funding rounds raised in the last 6 months (last round Series C in January 2022).",
+    "No sales leadership changes in the last 6 months (CEO and CRO joined in 2025)."
+  ],
+  "ownership_note": null,
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "companies_house",
+      "title": "Companies House: COGNISM LIMITED",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09392705",
+      "date": null,
+      "content": "Legal name: COGNISM LIMITED\nCompany number: 09392705\nStatus: active\nFounded: 2015-01-16\nRegistered address: C/O Worldwide Corporate Advisors, 30-34 New Bridge Street, London, EC4V 6BJ, England\nIndustry codes (SIC): 63110: Data processing, hosting and related activities\nLast accounts type: group\nLast accounts made up to: 2025-12-31\nNext accounts due: 2027-09-30\nLast confirmation statement: 2025-10-15\nConfirmation statement overdue: yes"
+    },
+    {
+      "id": "S2",
+      "kind": "signal",
+      "title": "Companies House: directors",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09392705/officers",
+      "date": "2026-11-14",
+      "content": "LEWDEN, Marc (director, occupation not listed), appointed 2026-11-14"
+    },
+    {
+      "id": "S3",
+      "kind": "companies_house",
+      "title": "Companies House: filing history",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09392705/filing-history",
+      "date": "2026-11-17",
+      "content": "2026-11-17: Appoint person director company with name date\n2026-11-17: Termination director company with name termination date\n2026-11-17: Termination director company with name termination date\n2026-11-12: Resolution\n2026-10-05: Accounts: group"
+    },
+    {
+      "id": "S4",
+      "kind": "company_card",
+      "title": "Company profile: Cognism",
+      "url": "https://tavily.com/knowledge/company/xsNl49uxcjRU",
+      "date": null,
+      "content": "Website: www.cognism.com\nHeadquarters: London, England, United Kingdom\nIndustry: Software Development\nBusiness areas: B2B Data Intelligence, Sales Intelligence, Data Enrichment Services, Data-as-a-Service\nBusiness model: B2B\nSaaS: yes\nFounded: 2015\nEmployees (headcount): 450\nHeadcount change: -84 yearly (-15.7%)\nFunding rounds: 11\nTotal raised: 126.66M USD, 4.80M GBP\nAnnual revenue: 32.93M GBP\nLast funding round: Series C 2022-01-13 87.77M USD\nProducts: B2B Contact Data, Company Data, Phone-Verified Contact Data, Decision-Maker Data, Account Context Data, Intent Signals Data, Hiring Signals Data, Job Join Signals Data, Funding Announcements Signals Data, CRM Enrichment Service, Data-as-a-Service API Access\nInvestors: AVP, Volution Capital Management LLC, Swisscom Ventures, Viking Global Investors, Volution, Blue Cloud Ventures, FinTech Sandbox, London Co-Investment Fund, South Central Ventures, Oliver Wyman, Newable Private Investing, PeakSpan Capital\nOpen roles listed: 14\nSimilar companies: lusha, leadiq, clearbit, zoominfo, market makers incorporated limited, intelling, lead forensics, communigator\nLinkedIn followers: 131651\nDescription: Cognism is a leader in premium sales intelligence, setting a new standard for data quality and compliance, trusted by over +4000 customers worldwide.\nConfirmed as the same company because: legal name matches Companies House"
+    },
+    {
+      "id": "S5",
+      "kind": "website",
+      "title": "Cognism website",
+      "url": "https://cognism.com",
+      "date": null,
+      "content": "Skip to content cognism-logo-2026 What we offer Products Sales Intelligence MCP & API New CRM Enrichment Integrations Why Cognism? About our data Compliance Success stories What customers say Pricing Who we help By Teams Sales Marketing RevOps By Company Size Enterprise Mid-Market SMBs Compare Cognism vs ZoomInfo Cognism vs Lusha Cognism vs Apollo Cognism vs alternatives Choose a data vendor Calculate ROI Resources Education All resources Blog Reports Podcasts GTM cheat codes Product & Customers Product tour Pricing FAQ Case studies Help centre Trust centre Company About us Careers Newsroom Login Book a Demo Europe's most trusted B2B data for growing pipeline. Become fluent in your market with precise, compliant data for the companies and decision-makers that matter. See it in Action Calculate ROI Join 4000+ revenue teams exceeding targets daily Rippling Logo IBM Logo Asana Logo Aveva Logo Mollie Logo Xero Logo Cognism data quality was 30% better than other providers. — Managing Director @ Mollie See the results Cognism drove 4x ARR growth in just six months. — VP Sales @ DinMo See the results We achieved 800% more demos and doubled daily call volume. — CEO @ Zick Learn See the results 60% of sales leads come directly from Cognism. — Head of Sales @ BearingPoint See the results Our platform The Cognism experience Sales Intelligence Find the right people and turn insight into action. Connect with the right contacts quicker through recommended contact suggestions and phone-verified data Phone-verified data Premium contact data verified through additional manual and automated checks to improve accuracy and increase your chances of reaching the right decision-maker. . Act on actionable signals like intent, hiring, job join and funding announcements. Filter, segment and perfect your target accounts and assign them in seconds. Help your team prospect with more precision using accurate contact data, account context and timely signals. Prospect with precision Sales Intellig"
+    },
+    {
+      "id": "S6",
+      "kind": "news",
+      "title": "10 Best Cognism Alternatives 2026: How to find compliant B2B data - Clay",
+      "url": "https://www.clay.com/guides/best/cognism-alternatives",
+      "date": "2026-06-17",
+      "content": "Cognism is a single compliant database you query for verified EU and UK contacts. Clay is a data orchestration platform: it builds each record from 200+ providers across regions in a waterfall, adds AI research and signals, then syncs the result to your CRM. One sells you data; the other assembles and acts on it. [...] Cognism is strong on phone-verified, compliant EU and UK data, but it's a premi"
+    },
+    {
+      "id": "S7",
+      "kind": "signal",
+      "title": "[hiring_sales] Cognism (cognism.com): Employees, Founded & Overview",
+      "url": "https://heynet.ai/companies/profiles/cognism/88998",
+      "date": null,
+      "content": "Heynet\n\nThis profile gives Heynet AI Employees company context they can use to create more relevant emails, content ideas, and sales messaging.\n\nCognism is a London-based B2B sales intelligence company. It provides verified contact data, company information, and intent signals that help revenue teams find and reach prospects. Cognism is known for its phone-verified mobile numbers and strong Europe"
+    },
+    {
+      "id": "S8",
+      "kind": "signal",
+      "title": "[funding] What Is Cognism? How It Works, Pricing and Use Cases",
+      "url": "https://pipeline.zoominfo.com/sales/cognism",
+      "date": "2026-10-08",
+      "content": "|  |  |\n---|\n| Year | Milestone |\n| 2015 | James Isilay and Stjepan Buljat found Cognism in London |\n| 2022 | Cognism raises $87.5M in a Series C round led by Viking Global Investors |\n| 2022 | Cognism acquires Kaspr, a French prospecting data provider |\n| 2025 | Dominic Allon becomes CEO and Chris Evans becomes CRO |\n| 2026 | MCP and API access listed as new on both of Cognism's packages | [...] "
+    },
+    {
+      "id": "S9",
+      "kind": "signal",
+      "title": "[new_sales_leader] GTM's technical turn: what hiring data shows | Cognism",
+      "url": "https://www.cognism.com/reports/gtm-technical-hiring",
+      "date": "2026-09-29",
+      "content": "> As Dominic Allon, CEO at Cognism, puts it:\n> \n> \"When a revenue organisation starts hiring engineers, the CRO's job changes. You're no longer just scaling through people and managing a stack of SaaS tools; you're building a revenue system.\n> [...] Cognism's MCP is built for that person. It brings verified, EU-compliant B2B data directly into the AI assistants your team already uses, so the syste"
+    }
+  ],
+  "all_sources": [
+    {
+      "id": "S1",
+      "kind": "companies_house",
+      "title": "Companies House: COGNISM LIMITED",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09392705",
+      "date": null,
+      "content": "Legal name: COGNISM LIMITED\nCompany number: 09392705\nStatus: active\nFounded: 2015-01-16\nRegistered address: C/O Worldwide Corporate Advisors, 30-34 New Bridge Street, London, EC4V 6BJ, England\nIndustry codes (SIC): 63110: Data processing, hosting and related activities\nLast accounts type: group\nLast accounts made up to: 2025-12-31\nNext accounts due: 2027-09-30\nLast confirmation statement: 2025-10-15\nConfirmation statement overdue: yes"
+    },
+    {
+      "id": "S2",
+      "kind": "signal",
+      "title": "Companies House: directors",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09392705/officers",
+      "date": "2026-11-14",
+      "content": "LEWDEN, Marc (director, occupation not listed), appointed 2026-11-14"
+    },
+    {
+      "id": "S3",
+      "kind": "companies_house",
+      "title": "Companies House: filing history",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09392705/filing-history",
+      "date": "2026-11-17",
+      "content": "2026-11-17: Appoint person director company with name date\n2026-11-17: Termination director company with name termination date\n2026-11-17: Termination director company with name termination date\n2026-11-12: Resolution\n2026-10-05: Accounts: group"
+    },
+    {
+      "id": "S4",
+      "kind": "company_card",
+      "title": "Company profile: Cognism",
+      "url": "https://tavily.com/knowledge/company/xsNl49uxcjRU",
+      "date": null,
+      "content": "Website: www.cognism.com\nHeadquarters: London, England, United Kingdom\nIndustry: Software Development\nBusiness areas: B2B Data Intelligence, Sales Intelligence, Data Enrichment Services, Data-as-a-Service\nBusiness model: B2B\nSaaS: yes\nFounded: 2015\nEmployees (headcount): 450\nHeadcount change: -84 yearly (-15.7%)\nFunding rounds: 11\nTotal raised: 126.66M USD, 4.80M GBP\nAnnual revenue: 32.93M GBP\nLast funding round: Series C 2022-01-13 87.77M USD\nProducts: B2B Contact Data, Company Data, Phone-Verified Contact Data, Decision-Maker Data, Account Context Data, Intent Signals Data, Hiring Signals Data, Job Join Signals Data, Funding Announcements Signals Data, CRM Enrichment Service, Data-as-a-Service API Access\nInvestors: AVP, Volution Capital Management LLC, Swisscom Ventures, Viking Global Investors, Volution, Blue Cloud Ventures, FinTech Sandbox, London Co-Investment Fund, South Central Ventures, Oliver Wyman, Newable Private Investing, PeakSpan Capital\nOpen roles listed: 14\nSimilar companies: lusha, leadiq, clearbit, zoominfo, market makers incorporated limited, intelling, lead forensics, communigator\nLinkedIn followers: 131651\nDescription: Cognism is a leader in premium sales intelligence, setting a new standard for data quality and compliance, trusted by over +4000 customers worldwide.\nConfirmed as the same company because: legal name matches Companies House"
+    },
+    {
+      "id": "S5",
+      "kind": "website",
+      "title": "Cognism website",
+      "url": "https://cognism.com",
+      "date": null,
+      "content": "Skip to content cognism-logo-2026 What we offer Products Sales Intelligence MCP & API New CRM Enrichment Integrations Why Cognism? About our data Compliance Success stories What customers say Pricing Who we help By Teams Sales Marketing RevOps By Company Size Enterprise Mid-Market SMBs Compare Cognism vs ZoomInfo Cognism vs Lusha Cognism vs Apollo Cognism vs alternatives Choose a data vendor Calculate ROI Resources Education All resources Blog Reports Podcasts GTM cheat codes Product & Customers Product tour Pricing FAQ Case studies Help centre Trust centre Company About us Careers Newsroom Login Book a Demo Europe's most trusted B2B data for growing pipeline. Become fluent in your market with precise, compliant data for the companies and decision-makers that matter. See it in Action Calculate ROI Join 4000+ revenue teams exceeding targets daily Rippling Logo IBM Logo Asana Logo Aveva Logo Mollie Logo Xero Logo Cognism data quality was 30% better than other providers. — Managing Director @ Mollie See the results Cognism drove 4x ARR growth in just six months. — VP Sales @ DinMo See the results We achieved 800% more demos and doubled daily call volume. — CEO @ Zick Learn See the results 60% of sales leads come directly from Cognism. — Head of Sales @ BearingPoint See the results Our platform The Cognism experience Sales Intelligence Find the right people and turn insight into action. Connect with the right contacts quicker through recommended contact suggestions and phone-verified data Phone-verified data Premium contact data verified through additional manual and automated checks to improve accuracy and increase your chances of reaching the right decision-maker. . Act on actionable signals like intent, hiring, job join and funding announcements. Filter, segment and perfect your target accounts and assign them in seconds. Help your team prospect with more precision using accurate contact data, account context and timely signals. Prospect with precision Sales Intellig"
+    },
+    {
+      "id": "S6",
+      "kind": "news",
+      "title": "10 Best Cognism Alternatives 2026: How to find compliant B2B data - Clay",
+      "url": "https://www.clay.com/guides/best/cognism-alternatives",
+      "date": "2026-06-17",
+      "content": "Cognism is a single compliant database you query for verified EU and UK contacts. Clay is a data orchestration platform: it builds each record from 200+ providers across regions in a waterfall, adds AI research and signals, then syncs the result to your CRM. One sells you data; the other assembles and acts on it. [...] Cognism is strong on phone-verified, compliant EU and UK data, but it's a premi"
+    },
+    {
+      "id": "S7",
+      "kind": "signal",
+      "title": "[hiring_sales] Cognism (cognism.com): Employees, Founded & Overview",
+      "url": "https://heynet.ai/companies/profiles/cognism/88998",
+      "date": null,
+      "content": "Heynet\n\nThis profile gives Heynet AI Employees company context they can use to create more relevant emails, content ideas, and sales messaging.\n\nCognism is a London-based B2B sales intelligence company. It provides verified contact data, company information, and intent signals that help revenue teams find and reach prospects. Cognism is known for its phone-verified mobile numbers and strong Europe"
+    },
+    {
+      "id": "S8",
+      "kind": "signal",
+      "title": "[funding] What Is Cognism? How It Works, Pricing and Use Cases",
+      "url": "https://pipeline.zoominfo.com/sales/cognism",
+      "date": "2026-10-08",
+      "content": "|  |  |\n---|\n| Year | Milestone |\n| 2015 | James Isilay and Stjepan Buljat found Cognism in London |\n| 2022 | Cognism raises $87.5M in a Series C round led by Viking Global Investors |\n| 2022 | Cognism acquires Kaspr, a French prospecting data provider |\n| 2025 | Dominic Allon becomes CEO and Chris Evans becomes CRO |\n| 2026 | MCP and API access listed as new on both of Cognism's packages | [...] "
+    },
+    {
+      "id": "S9",
+      "kind": "signal",
+      "title": "[new_sales_leader] GTM's technical turn: what hiring data shows | Cognism",
+      "url": "https://www.cognism.com/reports/gtm-technical-hiring",
+      "date": "2026-09-29",
+      "content": "> As Dominic Allon, CEO at Cognism, puts it:\n> \n> \"When a revenue organisation starts hiring engineers, the CRO's job changes. You're no longer just scaling through people and managing a stack of SaaS tools; you're building a revenue system.\n> [...] Cognism's MCP is built for that person. It brings verified, EU-compliant B2B data directly into the AI assistants your team already uses, so the syste"
+    },
+    {
+      "id": "S10",
+      "kind": "signal",
+      "title": "[hiring_sales] Cognism Alternatives in Sales Intelligence Tools (Nov 2026)",
+      "url": "https://www.gotcatalyst.com/ai-visibility/best-sales-intelligence-tools/cognism",
+      "date": null,
+      "content": "Best Sales Intelligence Tools· cognism.com\n\n# How often AI recommends Cognismfor sales intelligence tools.\n\nAI named Cognism in 83.2% of answers to sales intelligence tools buyer questions in the week of Nov 23, 2026. That ranks it 3 of 66 companies, measured across ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews.\n\n## Cognismalternatives AI recommends for sales intelligence tools.\n\n###"
+    },
+    {
+      "id": "S11",
+      "kind": "signal",
+      "title": "[funding] Cognism - 2026 Company Profile, Team, Funding, Competitors & Financials - Tracxn",
+      "url": "https://tracxn.com/d/companies/cognism/__5swYX1rauQnak8SvENBTqDB-svnEvGB_V6rEl9Qgcx4",
+      "date": "2026-10-10",
+      "content": "| 2nd | Logo for Apollo  Apollo 2015, San Francisco  (United States), Series D | Provider of AI-driven B2B sales intelligence and engagement platform | $250M | Nexus Venture Partners, Tribe Capital  & 25 others | 76/100 |\n| 3rd | Logo for 6sense  6sense 2013, San Francisco  (United States), Series E | AI based account-based marketing platform | $426M | Salesforce Ventures, Sapphire Ventures  & 29 "
+    },
+    {
+      "id": "S12",
+      "kind": "signal",
+      "title": "[expansion] Cognism - B2B Data That Connects | YesPress",
+      "url": "https://yespress.io/cognism",
+      "date": "2026-11-12",
+      "content": "Expansion has required capital and local knowledge. A January 2022 Series C brought $87.5 million, led by Viking Global Investors with Blue Cloud Ventures and returning investors participating. That April, Cognism acquired Paris-based Kaspr, adding French-market expertise and a self-serve prospecting business. In September 2025, former Pipedrive chief Dominic Allon became CEO.\n\nCognism CEO Dominic"
+    },
+    {
+      "id": "S13",
+      "kind": "job",
+      "title": "[jobs] Jobs at Cognism | See Our Open Positions | George Bruce",
+      "url": "https://www.linkedin.com/posts/georgebruce93_jobs-at-cognism-see-our-open-positions-activity-7505592037178687488-HdsO",
+      "date": null,
+      "content": "🚀 Exciting new role here and a first of it's kind at Cognism - we're hiring for a Senior Deal Desk Analyst! You will own the day to day process of our deal desk process, within our growing RevOps team. This role is reporting into the brilliant Benjamin Dyson, who has grown with the business over 5 years into Senior Sales Ops Manager - apply now! #dealdesk #revenueoperations #salesforce #saas"
+    },
+    {
+      "id": "S14",
+      "kind": "job",
+      "title": "[jobs] Jobs at Cognism | See Our Open Positions | James Bradbury",
+      "url": "https://www.linkedin.com/posts/jpjbradbury_jobs-at-cognism-see-our-open-positions-activity-7480251165016969216-H7vE",
+      "date": null,
+      "content": "I’m hiring for an SEO & AEO Manager at Cognism. This is a really interesting role for someone who loves SEO, understands the value of great content, and is curious about how search is changing with AI, LLMs and answer engines. We still need to create content that is useful, credible and genuinely helps our buyers. We also have a big opportunity to build on that foundation and improve how Cognism s"
+    },
+    {
+      "id": "S15",
+      "kind": "job",
+      "title": "[jobs] Cognism Interview Experience & Questions (2026)",
+      "url": "https://www.glassdoor.com/Interview/Cognism-Interview-Questions-E1940341.htm",
+      "date": null,
+      "content": "The hiring process at Cognism takes an average of 21 days when considering 57 user submitted interviews across all job titles."
+    },
+    {
+      "id": "S16",
+      "kind": "job",
+      "title": "[jobs] What's It Like to Work at Cognism 2026? | Built In",
+      "url": "https://builtin.com/company/cognism/faq/workplace-perception",
+      "date": null,
+      "content": "- Learning & Development: Roles in sales/SDR and adjacent GTM functions offer steep learning curves, coaching, and quick feedback loops that accelerate skill building. The high‑velocity environment creates meaningful opportunities to ship work and gain marketable experience quickly. [...] Strengths in peer support, accelerated development, and a credible market position coexist with ongoing change"
+    },
+    {
+      "id": "S17",
+      "kind": "job",
+      "title": "[jobs] Cognism Salaries in 2026 | Levels.fyi",
+      "url": "https://www.levels.fyi/companies/cognism/salaries",
+      "date": null,
+      "content": "# Cognism Salaries\n\nAccording to Levels.fyi, the median pay across Cognism's job families is $89,086 per year in total compensation (2026). Cognism's salary ranges from $46,541 in total compensation per year for Software Engineer roles in Croatia at the low-end to $166,505 for Human Resources roles in United Kingdom at the high-end. Levels.fyi collects anonymous and verified salaries from current "
+    },
+    {
+      "id": "S18",
+      "kind": "job",
+      "title": "[jobs] US State-Specific Privacy Policy | Cognism",
+      "url": "https://www.cognism.com/en/us-privacy-policy",
+      "date": null,
+      "content": "Professional and Employment-Related Information, such as information about your current employment, salary, professional degrees and certifications, and education background. We collect this information to manage your employment application and, if you are successful, your employment engagement with us. [...] Blog\n\nReports\n\nPodcasts\n\nGTM cheat codes\n\nProduct & Customers\n\nProduct tour\n\nPricing\n\nFAQ"
+    },
+    {
+      "id": "S19",
+      "kind": "job",
+      "title": "[jobs] See it, fix it, keep it fixed: H1 '26 at Cognism",
+      "url": "https://www.cognism.com/newsroom/product-marketing-update-h1-26",
+      "date": null,
+      "content": "- View job change signals directly within the platform\n- Reveal updated contact information when a contact moves roles or organisations\n- Trigger enrichment workflows automatically based on job change events\n- Keep CRM records updated without manual monitoring\n- Re-engage known contacts who’ve joined new target accounts [...] Job Change Detection provides customers with a structured signal when a "
+    }
+  ],
+  "checks": [
+    "Added S2 to news because it's a recent story used as a signal"
+  ],
+  "warnings": [],
+  "timings": {
+    "Companies House": 0.7,
+    "Company profile": 1.9,
+    "Website": 0.4,
+    "News": 2.2,
+    "Signals": 15.0,
+    "Jobs": 1.1,
+    "AI report": 21.4
+  },
+  "ai_model": {
+    "name": "gemini-3.6-flash",
+    "backup": false,
+    "reason": null
+  },
+  "created_on": "3 Dec 2026",
+  "seconds": 21.4,
+  "saved_email": {
+    "subject": "Marc Lewden's appointment and SDR pipeline",
+    "body": "Hi [First name],\n\nI noticed Marc Lewden was appointed as a company director on 14 November 2026.\n\nFollowing board updates, revenue teams often review how efficiently reps build pipeline. We provide an AI tool that helps SDR teams research accounts and personalise outreach so reps book more meetings.\n\nWith 450 people at Cognism, automating account research allows your reps to spend less time on manual admin and more time booking meetings.\n\nWorth a quick chat?\n\n[Your name]",
+    "word_count": 77,
+    "trigger_sources": [
+      "S2"
+    ],
+    "warnings": [],
+    "linkedin_note": "Hi [First name], I saw Marc Lewden was appointed as a director on 14 November 2026. I wanted to connect as we help SDR teams automate account research and personalise outreach to book more meetings.",
+    "call_opener": "Hi [First name], [Your name] here, from [Your company] – I saw Marc Lewden was appointed as a company director on 14 November 2026.\nHow are your reps currently automating account research to help book more meetings?",
+    "checks": [],
+    "timings": {
+      "Email": 12.1
+    },
+    "ai_model": {
+      "name": "gemini-3.6-flash",
+      "backup": false,
+      "reason": null
+    },
+    "persona": "Head of Sales"
+  },
+  "saved_on": "3 Dec 2026"
+}

@@ -81,7 +81,7 @@ def test_every_home_page_button_goes_somewhere_real():
         if href.startswith("app/static/"):
             assert (ROOT / "static" / href.split("/")[-1]).exists(), href
         else:
-            assert href.startswith(("https://", "./", "#search", "#what-you-get", "#showcase", "#proof")), href
+            assert href.startswith(("https://", "./", "#search", "#what-you-get", "#showcase", "#proof", "mailto:")), href
     for anchor in ("what-you-get", "showcase", "proof"):
         assert f'id="{anchor}"' in ui.what_you_get() + ui.showcase() + ui.proof()
 
@@ -111,6 +111,26 @@ def test_nav_script_has_no_angle_bracket_and_opens_outside_links_in_a_new_tab():
     script = ui.nav_script()
     inside = script[script.index("<script>") + len("<script>"):-len("</script>")]
     assert "<" not in inside and "w.open(" in inside
+
+
+def test_footer_has_email_above_book_a_call_and_an_email_icon():
+    out = ui.footer()
+    contact = out[out.index("<h4>Contact</h4>"):]
+    assert contact.index('href="mailto:vedpandey0108@gmail.com"') < contact.index(">Book a call<")
+    assert 'aria-label="Email"' in out and "wn-ico-mail" in out
+    assert "target=\"_blank\"" not in contact.split(">Book a call<")[0].split("mailto:")[1][:80]   # opens the email app
+
+
+def test_sample_menu_lists_all_three_samples():
+    out = ui.nav()
+    for name, key in (("Paddle", "paddle"), ("Cognism", "cognism"), ("Darktrace", "darktrace")):
+        assert f'href="./?sample={key}" target="_self">Full report: {name}<' in out
+    assert ">Sample email<" in out and ">Sample PDF<" in out
+
+
+def test_start_research_focuses_the_search_bar():
+    script = ui.nav_script()
+    assert "'#search'" in script and ".st-key-wn_company input" in script and "focus(" in script
 
 
 def test_announcement_is_about_a_public_feature():
