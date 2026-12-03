@@ -256,3 +256,12 @@ def test_sample_email_page_has_its_own_heading_and_the_email_first(page):
     assert 'class="wn-name"' not in body                                      # not the whole report
     next(b for b in page.button if b.key == "wn_full_report").click().run()
     assert 'class="wn-name"' in " ".join(h.proto.body for h in page.get("html"))
+
+
+def test_menu_highlights_the_sample_youre_viewing(page):
+    page.query_params["sample"] = "cognism"
+    page.run()
+    body = " ".join(h.proto.body for h in page.get("html"))
+    assert 'class="is-current" href="./?sample=cognism"' in body
+    page.query_params["sample"] = "paddle"
+    page.query_params["show"] = "email"

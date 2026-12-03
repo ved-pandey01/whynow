@@ -98,7 +98,7 @@ def test_nav_has_logo_menus_and_actions():
     from whynow import settings
     out = ui.nav()
     assert '<span class="wn-logo-mark" aria-label="WhyNow">WHYNOW</span>' in out
-    for menu in ("Product", "How it works", "Sample report", "Builder"):
+    for menu in ("Product", "How it works", "Samples", "Builder"):
         assert f"<summary>{menu}" in out
     assert f'href="{settings.BOOK_CALL_URL}"' in out and ">Book a call<" in out
     assert '>Start research<' in out and 'href="#search"' in out and "Try it live" not in out

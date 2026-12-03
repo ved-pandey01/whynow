@@ -138,7 +138,7 @@ def nav_menus(home=True):
                      ("Results", section("#proof"))]),
         ("How it works", [("Step-by-step guide", settings.DOCS_URL), ("README", settings.README_URL)]),
         # (label, None) is a small heading; ("", None) is a divider
-        ("Sample report", [("Sample reports", None)]
+        ("Samples", [("Sample reports", None)]
                           + [(name, f"./?sample={key}") for key, (name, *_rest) in settings.SAMPLE_COMPANIES.items()]
                           + [("", None), ("Sample email", settings.SAMPLE_EMAIL_LINK), ("Sample PDF", settings.SAMPLE_PDF_LINK)]),
         ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
@@ -146,7 +146,7 @@ def nav_menus(home=True):
     ]
 
 
-def nav(home=True):
+def nav(home=True, active=None):
     """
     The light top bar (sticky): logo, four menus with small dropdowns, then search, 'Book a call' and
     'Try it live'. On phones the menus fold into one menu button. Plain HTML details elements, so no scripts.
@@ -154,16 +154,21 @@ def nav(home=True):
     menus = nav_menus(home)
 
     def entry(label, href):
+        if href and href == active:   # the page the visitor is on
+            return a(href, esc(label), "is-current").replace("<a ", '<a aria-current="page" ', 1)
         if href:
             return a(href, esc(label))
         return f'<div class="wn-drop-head">{esc(label)}</div>' if label else '<div class="wn-drop-divider"></div>'
 
+    def menu_class(items):
+        return "wn-menu is-active" if active and any(href == active for _, href in items) else "wn-menu"
+
     drops = "".join(
-        f'<details class="wn-menu"><summary>{esc(title)}{CHEVRON}</summary><div class="wn-drop">'
+        f'<details class="{menu_class(items)}"><summary>{esc(title)}{CHEVRON}</summary><div class="wn-drop">'
         + "".join(entry(label, href) for label, href in items) + "</div></details>"
         for title, items in menus)
     burger = "".join(f'<div class="wn-burger-group"><div class="wn-burger-title">{esc(title)}</div>'
-                     + "".join(a(href, esc(label)) for label, href in items if href) + "</div>" for title, items in menus)
+                     + "".join(entry(label, href) for label, href in items if href) + "</div>" for title, items in menus)
     return (f'<nav class="wn-nav" aria-label="Main">'
             f'<a class="wn-nav-logo" href="{HOME_URL}" target="_self" title="WhyNow home">{logo_mark()}</a>'
             f'<div class="wn-menus">{drops}</div>'
@@ -211,6 +216,7 @@ def hero():
     typing = "".join(f"<span>{esc(line)}</span>" for line in settings.APP_TYPING_LINES[:4])
     return (f'<div class="wn-hero-text"><h1 class="wn-hero-title">{esc(settings.APP_NAME)}</h1>'
             f'<p class="wn-hero-sub">{esc(settings.APP_HEADLINE)}</p>'
+            f'<p class="wn-hero-desc">{esc(settings.HERO_DESCRIPTION)}</p>'
             f'<div class="wn-typing" aria-label="{esc(settings.APP_TYPING_LINES[0])}">{typing}</div></div>')
 
 

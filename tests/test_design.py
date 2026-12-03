@@ -50,7 +50,7 @@ def test_stylesheet_has_no_angle_bracket():
 
 
 def test_one_type_scale_and_8px_spacing():
-    assert "--f-head: 'Inter Tight'" in CSS and "--f-body: 'Inter'" in CSS
+    assert "--f-head: 'Inter'" in CSS and "--f-body: 'Inter'" in CSS and "--f-display: 'Inter Tight'" in CSS
     spaces = re.findall(r"--s\d+:\s*(\d+)px", CSS)
     assert spaces and all(int(x) % 8 == 0 for x in spaces)
 
@@ -123,7 +123,7 @@ def test_footer_has_email_above_book_a_call_and_an_email_icon():
 
 def test_sample_menu_lists_all_three_samples():
     out = ui.nav()
-    menu = out[out.index("<summary>Sample report"):]
+    menu = out[out.index("<summary>Samples"):]
     menu = menu[:menu.index("</details>")]
     assert '<div class="wn-drop-head">Sample reports</div>' in menu
     for name, key in (("Paddle", "paddle"), ("Cognism", "cognism"), ("Darktrace", "darktrace")):
@@ -137,19 +137,36 @@ def test_start_research_focuses_the_search_bar():
     assert "'#search'" in script and ".st-key-wn_company input" in script and "focus(" in script
 
 
-def test_original_headings_smaller_hero_and_rounded_panels():
-    """Headings keep the original style (Inter Tight, extra-bold, tight); the hero title is 20% smaller."""
+def test_lighter_headings_smaller_hero_and_rounded_panels():
+    """Headings: Inter semi-bold, normal spacing, navy (section 48px, page titles 44px, cards 28px). The hero 'WhyNow'
+    stays Inter Tight extra-bold, 30% smaller than the 77px before."""
     def rule(selector):
         return CSS.split(selector + " {")[1].split("}")[0]
-    for selector, size, spacing in ((".stApp .wn-section h2", "--t-40", "-0.03em"),
-                                    (".stApp .wn-offer-card h3", "--t-28", "-0.02em")):
+    for selector, size in ((".stApp .wn-section h2", "--t-48"), (".stApp .wn-page-head h1", "--t-44"),
+                           (".wn-name", "--t-44"), (".stApp .wn-offer-card h3", "--t-28")):
         body = rule(selector)
-        assert "font-weight: 800" in body and f"letter-spacing: {spacing}" in body and size in body
+        assert "font-weight: 600" in body and "letter-spacing: 0" in body and size in body, selector
+    assert "font-weight: 600" in CSS.split(".wn-faq-item > summary {")[1].split("}")[0]
     hero = rule(".stApp .wn-hero-title")
-    assert "calc(var(--t-96) * 0.8)" in hero and "font-weight: 800" in hero and "letter-spacing: -0.045em" in hero
-    assert "font-weight: 800" in CSS.split(".wn-faq-item > summary {")[1].split("}")[0]      # FAQ questions too
+    assert "var(--f-display)" in hero and "calc(var(--t-96) * 0.56)" in hero and "font-weight: 800" in hero
     assert "--panel-gap: 24px" in CSS and "--r-panel: 28px" in CSS
     assert "border-radius: var(--r-panel)" in rule(".st-key-wn_hero::before, .st-key-wn_hero::after, .st-key-wn_band::before")
+
+
+def test_hero_has_the_description_above_the_typing_line():
+    out = ui.hero()
+    assert "Research any UK company in under a minute. Get verified company data" in out
+    assert out.index("wn-hero-sub") < out.index("wn-hero-desc") < out.index("wn-typing")
+    desc = CSS.split(".stApp .wn-hero-desc {")[1].split("}")[0]
+    assert "var(--t-20)" in desc and "font-weight: 400" in desc and "max-width: 880px" in desc
+
+
+def test_the_page_youre_on_is_highlighted_in_the_samples_menu():
+    out = ui.nav(active="./?sample=cognism")
+    assert '<details class="wn-menu is-active"><summary>Samples' in out
+    assert '<a aria-current="page" class="is-current" href="./?sample=cognism"' in out
+    assert out.count('aria-current="page"') == 2          # the dropdown and the phone menu
+    assert "is-active" not in ui.nav()
 
 
 def test_wording_is_for_everyone_not_only_sdrs():

@@ -131,6 +131,8 @@ GEMINI_FALLBACK_MODELS = [          # tried in order, once each, if the main mod
 APP_NAME = "WhyNow"
 APP_LABEL = "AI account research agent"
 APP_HEADLINE = "Know the fit. Know the moment."
+HERO_DESCRIPTION = ("Research any UK company in under a minute. Get verified company data, recent buying signals, "
+                    "a fit score and a ready outreach email, with every fact linked to its source.")
 SIGNALS_TITLE = "Why reach out now"   # the heading for "why now" signals, in the report and the landing preview
 APP_TYPING_LINES = [             # the animated amber line on the landing page
     "Because they're hiring a sales team…",
@@ -193,7 +195,7 @@ SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scrip
 COPYRIGHT_YEAR = 2026
 ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
 ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
-TEST_COUNT = 576                   # keep in step with the README badge (a test checks they match)
+TEST_COUNT = 579                   # keep in step with the README badge (a test checks they match)
 
 WHAT_YOU_GET = [
     {"pill": "About 45 seconds", "title": "Account research",

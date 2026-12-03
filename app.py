@@ -487,6 +487,15 @@ def run_try(chip):
 SAMPLE_LINK_VALUES = {"1", "true", "yes"}   # ?sample=1 also opens the Paddle sample (?sample=<key>: see settings)
 
 
+def current_menu_page():
+    """The menu link for the page being shown (a sample report or the sample email), so the menu can highlight it."""
+    if not st.session_state.get("sample") or "report" not in st.session_state:
+        return None
+    if st.session_state.get("email_page"):
+        return settings.SAMPLE_EMAIL_LINK
+    return f"./?sample={st.session_state.get('sample_key') or 'paddle'}"
+
+
 def search_from_link():
     """
     A link ending in ?company=<name> (e.g. ?company=Monzo, from the portfolio's "Research my company") puts the
@@ -514,7 +523,7 @@ def open_sample_from_link():
     if sample_key_from_link():
         sample = load_sample(sample_key_from_link())
         if sample:
-            st.session_state.update(report=sample, sample=True, matches=None)
+            st.session_state.update(report=sample, sample=True, matches=None, sample_key=sample_key_from_link())
             if st.query_params.get("show") == "email" and sample.get("saved_email") and not st.session_state.get("wn_email_link"):
                 st.session_state["wn_email_link"] = True   # once per visit
                 persona = sample["saved_email"].get("persona", settings.DEFAULT_PERSONA)
@@ -541,9 +550,9 @@ def landing():
     st.html(ui.faq())
 
 
-def open_sample(sample, show_email=False):
-    """Open the saved Paddle report (free: no API calls). show_email also shows its saved email and scrolls to it."""
-    st.session_state.update(report=sample, sample=True, matches=None)
+def open_sample(sample, show_email=False, key="paddle"):
+    """Open a saved sample report (free: no API calls). show_email opens its 'Sample email' page instead."""
+    st.session_state.update(report=sample, sample=True, matches=None, sample_key=key)
     for key in ("email", "emails", "limit_reason", "email_page"):
         st.session_state.pop(key, None)
     if show_email and sample.get("saved_email"):
@@ -999,7 +1008,7 @@ def main():
     page_is_home = not (st.session_state.get("batch_mode") and is_owner()) and "report" not in st.session_state \
         and st.session_state.get("matches") is None
     st.html(ui.announcement())
-    st.html(ui.nav(home=page_is_home))
+    st.html(ui.nav(home=page_is_home, active=current_menu_page()))
     st.html(ui.nav_script(), unsafe_allow_javascript=True)
     if owner_link_opened():
         owner_login()            # near the top, so it's easy to find
