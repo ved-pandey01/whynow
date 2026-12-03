@@ -84,50 +84,25 @@ def test_model_note_is_short_and_never_shows_errors():
                                                   "(backup model; gemini-3.6-flash failed: Gemini is having problems)")
 
 
-def test_header_has_slogan_and_typing_lines():
+def test_hero_has_name_slogan_and_typing_lines():
     from whynow import settings
     out = ui.hero()
-    assert "Before you reach out" not in out                       # the old tagline is gone
-    assert '<h2 class="wn-headline"><span>Know the fit.</span> <span>Know the moment.</span></h2>' in out
-    assert "Know the company" not in out
+    assert '<h1 class="wn-hero-title">WhyNow</h1>' in out
+    assert '<p class="wn-hero-sub">Know the fit. Know the moment.</p>' in out
     for line in settings.APP_TYPING_LINES:
         assert ui.esc(line) in out
     assert "<script" not in out   # the animation is pure CSS
 
 
-def test_top_bar_has_label_and_author_pill():
+def test_nav_has_logo_menus_and_actions():
     from whynow import settings
-    out = ui.topbar()
-    assert "AI account research agent" in out
-    assert f'class="wn-built" href="{settings.AUTHOR_LINKEDIN}" target="_blank"' in out
-    assert '<span class="wn-vp">VP</span>' in out
-    assert "Built by Ved Prakash Pandey" in out and "Built by Ved<" in out and "↗" in out
-
-
-def test_landing_background_is_a_safe_embedded_picture():
-    out = ui.landing_background()
-    assert "data:image/svg+xml;base64," in out and "<script" not in out
-
-
-def test_preview_card_without_sample_shows_no_company_facts():
-    out = ui.preview_card(None)
-    assert "Your target company" in out and "Example layout" in out
-    assert "<a " not in out              # nothing to open without a saved sample
-
-
-def test_preview_card_uses_the_saved_sample():
-    sample = {"profile": {"brand": {"value": "Paddle"}, "industry": {"value": "Software Development"},
-                          "headquarters": {"value": "London"}, "domain": "paddle.com"},
-              "company": {"name": "PADDLE.COM MARKET LIMITED"}, "fit_score": 9, "saved_on": "17 Nov 2026",
-              "signals": [{"type": "funding"}], "sources": [1, 2, 3]}
-    out = ui.preview_card(sample)
-    assert "Paddle" in out and "Software Development · London" in out
-    assert "Why reach out now" in out
-    assert "EXAMPLE REPORT" in out and "WHAT YOU GET" not in out
-    assert out.startswith('<a class="wn-preview wn-preview-link" href="./?sample=1"')   # whole card opens the sample
-    assert "View full report →" in out and "From the saved" not in out
-    assert "Real result for Paddle, saved 17 Nov 2026" in out
-    assert 'wn-badge strong' in out and ">9<" in out and ">3<" in out
+    out = ui.nav()
+    assert '<span class="wn-logo-mark" aria-label="WhyNow">WHYNOW</span>' in out
+    for menu in ("Product", "How it works", "Sample report", "Builder"):
+        assert f"<summary>{menu}" in out
+    assert f'href="{settings.BOOK_CALL_URL}"' in out and ">Book a call<" in out
+    assert '>Try it live<' in out and 'href="#search"' in out
+    assert 'class="wn-burger"' in out                              # the phone menu
 
 
 def test_closed_company_card_is_greyed_out():
@@ -137,13 +112,14 @@ def test_closed_company_card_is_greyed_out():
 
 
 def test_logo_and_back_link_return_home():
-    assert 'class="wn-home" href="./" target="_self"' in ui.topbar()
+    assert 'class="wn-nav-logo" href="./" target="_self"' in ui.nav()
     assert ui.back_link() == '<a class="wn-back" href="./" target="_self">← Back to home</a>'
 
 
-def test_headline_is_one_line_on_desktop():
-    css = ui.CSS_FILE.read_text()
-    assert "white-space: nowrap" in css.split(".wn-headline {")[1].split("}")[0]
+def test_section_links_go_home_from_other_pages():
+    """'What you get', 'See it in action' and 'Results' only exist on the home page."""
+    assert 'href="#what-you-get"' in ui.nav(home=True)
+    assert 'href="#what-you-get"' not in ui.nav(home=False)
 
 
 @pytest.mark.parametrize("value, main, note", [
@@ -278,10 +254,8 @@ def test_phone_placeholder_script_swaps_to_the_short_hint_under_600px():
 def test_css_hides_streamlits_toolbar_and_leaves_room_on_phones():
     css = ui.CSS_FILE.read_text()
     assert '[data-testid="stToolbar"], [data-testid="stHeader"], [data-testid="stDecoration"] { display: none !important; }' in css
-    phones = css[css.index("@media (max-width: 760px) {\n  .stApp .wn-headline"):]
-    phones = phones[:phones.index("\n}")]
-    assert "padding-bottom: 90px" in phones                    # Streamlit Cloud's badge never covers content
-    assert ':has(.wn-preview) { row-gap: 1rem' in phones       # small gap above the Example report
+    phones = css[css.index("/* ---------- Phones ---------- */"):]
+    assert ".wn-footer { padding-bottom: 90px; }" in phones          # Streamlit Cloud's badge never covers content
 
 
 def test_toolbar_is_minimal_in_the_config():

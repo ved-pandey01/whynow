@@ -170,6 +170,74 @@ AUTHOR_LINKEDIN = "https://www.linkedin.com/in/vedprakashpandey01"
 AUTHOR_GITHUB = "https://github.com/ved-pandey01"
 SAMPLE_REPORT_FILE = "data/sample_report_paddle.json"   # the saved example behind "See a sample report"
 
+# ---------------------------------------------------------------------------
+# Site: links, navigation and the home page sections (real content only: every number is measured,
+# every bullet is a feature that exists; see README "Results")
+# ---------------------------------------------------------------------------
+PORTFOLIO_URL = "https://vedpandey.vercel.app"
+BOOK_CALL_URL = "https://cal.com/vedpandey/15min"
+LIVE_APP_URL = "https://whynow.streamlit.app"
+REPO_URL = "https://github.com/ved-pandey01/whynow"
+README_URL = REPO_URL + "#readme"
+DOCS_URL = REPO_URL + "/blob/main/docs/how-it-works.md"
+SAMPLE_LINK = "./?sample=paddle"
+SAMPLE_EMAIL_LINK = "./?sample=paddle&show=email"
+SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scripts/make_showcase.py
+COPYRIGHT_YEAR = 2026
+ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
+ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
+TEST_COUNT = 541                   # keep in step with the README badge (a test checks they match)
+
+WHAT_YOU_GET = [
+    {"pill": "About 45 seconds", "title": "Account research",
+     "line": "A sourced brief on any UK company, from official and public data.",
+     "best_for": "SDRs preparing a first touch.",
+     "bullets": ["Companies House status, directors, owners and filings",
+                 "News and buying signals from the last 6 months",
+                 "Brands found under their registered name",
+                 "Every fact linked to its source"],
+     "primary": ("Research a company", "#search"), "secondary": ("See a sample report", SAMPLE_LINK)},
+    {"pill": "Scored 1 to 10", "title": "Fit scoring",
+     "line": "An ICP fit score against what you sell, with the reasons behind it.",
+     "best_for": "Deciding who to contact first.",
+     "bullets": ["2 to 3 sourced reasons for every score",
+                 "Company-size rules checked in code, not left to the AI",
+                 "Scored against your own offer",
+                 "A suggested role to contact, with a LinkedIn search"],
+     "primary": ("See a scored report", SAMPLE_LINK), "secondary": ("How scoring works", DOCS_URL)},
+    {"pill": "Under 120 words", "title": "Outreach writing",
+     "line": "A short email that opens with a real, recent trigger.",
+     "best_for": "Personal first emails at speed.",
+     "bullets": ["Opens with a cited trigger, never generic flattery",
+                 "Written for a Head of Sales, Head of RevOps or Founder / CEO",
+                 "A LinkedIn connection note from the same request",
+                 "A two-line call opener"],
+     "primary": ("See a sample email", SAMPLE_EMAIL_LINK), "secondary": ("How it works", DOCS_URL)},
+    {"pill": "PDF and CSV", "title": "Exports and batch",
+     "line": "Take the research into your CRM, or share it with your team.",
+     "best_for": "Account planning and handovers.",
+     "bullets": ["A printable PDF with clickable sources",
+                 "A CRM-ready CSV row",
+                 "Research a list of up to 10 companies, ranked by fit (owner mode on this demo)",
+                 "Reports kept for 24 hours, so opening one again is free"],
+     "primary": ("Download a sample PDF", SAMPLE_PDF_LINK), "secondary": ("How it works", DOCS_URL)},
+]
+SHOWCASE = {
+    "heading": "Research an account in under a minute",
+    "text": ("WhyNow checks Companies House, the company's website, recent news, buying signals and job ads, "
+             "then writes a brief where every fact links to its source. In a live test of 15 UK companies it "
+             "took about 45 seconds per report."),
+    "slides": [("Report", "showcase-report.jpg", "The WhyNow report for Paddle: overview, key numbers and fit score"),
+               ("Email", "showcase-email.jpg", "The outreach email, LinkedIn note and call opener for Paddle"),
+               ("PDF", "showcase-pdf.jpg", "Page 1 of the printable PDF report for Paddle")],
+}
+PROOF = [   # from the live test on 19 Nov 2026 (README "Results") and the test suite
+    ("About 45s", "per report, on average"),
+    ("15 of 15", "companies matched in a live test"),
+    ("0", "unsourced claims reached a report"),
+    (f"{TEST_COUNT}", "automated tests"),
+]
+
 
 # ---------------------------------------------------------------------------
 # Running costs: limits and caches (keep WhyNow cheap to run)

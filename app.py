@@ -241,8 +241,13 @@ def friendly_error(e):
 # ---------------------------------------------------------------------------
 # Landing page
 # ---------------------------------------------------------------------------
-def search_form():
-    """One rounded search bar with the button inside, and a tiny "Change offer" link under it."""
+def search_form(sample_button=False):
+    """
+    One rounded search bar with the button inside (on the dark hero or band), then the free-searches line,
+    Filters, Try chips and "Change offer". On the home page, the outlined "See a sample report" button sits
+    beside the bar.
+    """
+    st.html(ui.search_anchor())   # where '#search' links ("Try it live", "Research a company") scroll to
     with st.container(key="wn_search"):
         with st.form("search", border=False):
             text, button = st.columns([5, 1.3], vertical_alignment="center")
@@ -250,6 +255,10 @@ def search_form():
                                     label_visibility="collapsed", max_chars=settings.MAX_SEARCH_CHARS,
                                     key="wn_company")
             submitted = button.form_submit_button("Research →", type="primary")
+        sample = load_sample() if sample_button else None
+        if sample_button and st.button("See a sample report", key="wn_hero_sample", icon=":material/visibility:",
+                                       disabled=sample is None):
+            open_sample(sample)
     with st.container(key="wn_scroll_hint"):   # hidden box: the short search hint on phones
         st.html(ui.phone_placeholder_script(), unsafe_allow_javascript=True)
     if not is_owner():
@@ -412,6 +421,11 @@ def open_sample_from_link():
         sample = load_sample()
         if sample:
             st.session_state.update(report=sample, sample=True, matches=None)
+            if st.query_params.get("show") == "email" and sample.get("saved_email") and not st.session_state.get("wn_email_link"):
+                st.session_state["wn_email_link"] = True   # once per visit
+                persona = sample["saved_email"].get("persona", settings.DEFAULT_PERSONA)
+                st.session_state["emails"] = {persona: sample["saved_email"]}
+                st.session_state["scroll_to_email"] = True
     elif st.query_params.get("report"):
         r = cached_report(st.query_params["report"])
         if r:
@@ -422,23 +436,25 @@ def open_sample_from_link():
 
 
 def landing():
-    """Two columns: wordmark, lines and search on the left; the report preview on the right.
-    Then the three step cards and the sample button."""
-    sample = load_sample()
-    st.html(ui.landing_background())
-    left, right = st.columns([1.5, 1], gap="large", vertical_alignment="center")
-    with left:
+    """The home page: the dark hero with the search bar, then What you get, the product showcase and results."""
+    with st.container(key="wn_hero"):
         st.html(ui.hero())
-        search_form()
-    right.html(ui.preview_card(sample))
-    st.html(ui.how_it_works())
-    _, middle, _ = st.columns([1, 1, 1])
-    if middle.button("See a sample report", type="primary", icon=":material/visibility:",
-                     disabled=sample is None, use_container_width=True):
-        st.session_state.update(report=sample, sample=True, matches=None)
-        st.session_state.pop("email", None)
-        st.session_state.pop("emails", None)
-        st.rerun()
+        search_form(sample_button=True)
+    st.html(ui.what_you_get())
+    st.html(ui.showcase())
+    st.html(ui.proof())
+
+
+def open_sample(sample, show_email=False):
+    """Open the saved Paddle report (free: no API calls). show_email also shows its saved email and scrolls to it."""
+    st.session_state.update(report=sample, sample=True, matches=None)
+    st.session_state.pop("email", None)
+    st.session_state.pop("emails", None)
+    if show_email and sample.get("saved_email"):
+        persona = sample["saved_email"].get("persona", settings.DEFAULT_PERSONA)
+        st.session_state["emails"] = {persona: sample["saved_email"]}
+        st.session_state["scroll_to_email"] = True
+    st.rerun()
 
 
 # ---------------------------------------------------------------------------
@@ -620,6 +636,8 @@ def show_contact(r):
 
 def show_email(r, by_id):
     """The email is written only when asked, so we don't spend AI time on companies we skip."""
+    if st.session_state.pop("scroll_to_email", False):
+        scroll_to(".st-key-wn_box_email", "email")
     with st.container(border=True, key="wn_box_email"):
         st.html(f'<div class="wn-card wn-card-head">'
                 f'<h4>{ui.icon("mail")}Outreach email</h4></div>')
@@ -865,13 +883,18 @@ def main():
     st.html(ui.css())
     search_from_link()
     open_sample_from_link()
-    st.html(ui.topbar())
+    page_is_home = not (st.session_state.get("batch_mode") and is_owner()) and "report" not in st.session_state \
+        and st.session_state.get("matches") is None
+    st.html(ui.announcement())
+    st.html(ui.nav(home=page_is_home))
+    st.html(ui.nav_script(), unsafe_allow_javascript=True)
     if owner_link_opened():
         owner_login()            # near the top, so it's easy to find
     if st.session_state.get("batch_mode") and is_owner() and "report" not in st.session_state:
         batch_page()
     elif "report" in st.session_state or st.session_state.get("matches") is not None:
-        search_form()          # the same search bar, above the picker or report
+        with st.container(key="wn_band"):   # the same search bar on a slim dark band, above the picker or report
+            search_form()
         pick_company()
         if "report" in st.session_state:
             show_report(st.session_state["report"])

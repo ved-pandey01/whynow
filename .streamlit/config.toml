@@ -1,10 +1,10 @@
-# Look of the web page: premium dark theme, royal blue and emerald accents (see ui/style.css).
+# Look of the web page: a light page with a dark navy hero (see whynow/ui/style.css for the full design).
 [theme]
-base = "dark"
-primaryColor = "#3B82F6"
-backgroundColor = "#0B1120"
-secondaryBackgroundColor = "#111827"
-textColor = "#CBD5E1"
+base = "light"
+primaryColor = "#3B5BFD"
+backgroundColor = "#F7F8FC"
+secondaryBackgroundColor = "#EEF0FA"
+textColor = "#0B1430"
 font = "sans serif"
 
 [client]
@@ -18,3 +18,5 @@ gatherUsageStats = false
 # Revisit in Stage 3 when the app is hosted.
 [server]
 address = "localhost"
+# Serves the static/ folder (showcase pictures and the sample PDF) at app/static/…, locally and on Streamlit Cloud
+enableStaticServing = true

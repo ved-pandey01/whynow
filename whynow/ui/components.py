@@ -87,35 +87,187 @@ def css():
 
 
 # ---------------------------------------------------------------------------
-# Landing page and footer
+# Site: announcement bar, navigation, hero, home page sections and footer
 # ---------------------------------------------------------------------------
-def wordmark(css_class="wn-wordmark"):
-    """'WhyNow' with 'Now' in teal (works for any name ending in 'Now')."""
-    name = settings.APP_NAME
-    if name.endswith("Now"):
-        return f'<div class="{css_class}">{esc(name[:-3])}<span>Now</span></div>'
-    return f'<div class="{css_class}">{esc(name)}</div>'
+HOME_URL = "./"   # the home page without "?sample=…"; loading it starts fresh, so the report is cleared
+SAMPLE_URL = settings.SAMPLE_LINK   # opens the saved sample report
 
 
-def topbar():
-    """Slim top bar: brand and label on the left, author on the right."""
-    return (f'<div class="wn-topbar"><div class="wn-topbar-brand">'
-            f'<a class="wn-home" href="{HOME_URL}" target="_self" title="Back to home">{wordmark("wn-mini")}</a>'
-            f'<span class="wn-topbar-label">· {esc(settings.APP_LABEL)}</span></div>'
-            f'{author_pill()}</div>')
+def a(href, text, cls=None, new_tab=None):
+    """A link. Outside links open in a new tab; links within WhyNow stay in this tab."""
+    outside = href.startswith("http")
+    tab = new_tab if new_tab is not None else outside
+    target = ' target="_blank" rel="noopener noreferrer"' if tab else ' target="_self"'
+    url = safe_url(href) if outside else esc(href)
+    css_class = f' class="{cls}"' if cls else ""
+    return f'<a{css_class} href="{url}"{target}>{text}</a>'
 
 
-def author_pill():
-    """Top-right pill: 'VP' badge, 'Built by …' and ↗, linking to LinkedIn in a new tab."""
-    return (f'<a class="wn-built" href="{safe_url(settings.AUTHOR_LINKEDIN)}" target="_blank" rel="noopener noreferrer">'
-            f'<span class="wn-vp">{esc(settings.AUTHOR_INITIALS)}</span>'
-            f'<span class="wn-built-full">Built by {esc(settings.AUTHOR_NAME)}</span>'
-            f'<span class="wn-built-short">Built by {esc(settings.AUTHOR_SHORT_NAME)}</span>'
-            f'<span class="wn-arrow" aria-hidden="true">↗</span></a>')
+def logo_mark():
+    """WhyNow's own mark: 'WHYNOW' in a wide geometric face, navy, inside an emerald pill."""
+    return f'<span class="wn-logo-mark" aria-label="{esc(settings.APP_NAME)}">{esc(settings.APP_NAME.upper())}</span>'
 
 
-HOME_URL = "./"   # the home page without "?sample=1"; loading it starts fresh, so the report is cleared
-SAMPLE_URL = "./?sample=1"   # opens the saved sample report
+def announcement():
+    """A thin lavender line above the navigation, about one real, public feature."""
+    text, href = settings.ANNOUNCEMENT
+    label = (f'<span class="wn-long">{esc(text)}</span><span class="wn-short">{esc(settings.ANNOUNCEMENT_SHORT)}</span>'
+             ' <span aria-hidden="true">→</span>')
+    return f'<div class="wn-announce">{a(href, label)}</div>'
+
+
+# Icons are drawn by CSS (style.css, ".wn-ico-…"): Streamlit removes <svg> from page HTML, but keeps CSS
+def ico(name):
+    return f'<span class="wn-ico wn-ico-{name}" aria-hidden="true"></span>'
+
+
+CHEVRON = ico("chevron")
+SEARCH_ICON = ico("search")
+MENU_ICON = ico("menu")
+LINKEDIN_ICON = ico("linkedin")
+GITHUB_ICON = ico("github")
+
+
+def nav_menus(home=True):
+    """The menu items and their links. Section links only work on the home page, so elsewhere they go home."""
+    section = (lambda anchor: anchor) if home else (lambda anchor: HOME_URL)
+    return [
+        ("Product", [("What you get", section("#what-you-get")), ("See it in action", section("#showcase")),
+                     ("Results", section("#proof"))]),
+        ("How it works", [("Step-by-step guide", settings.DOCS_URL), ("README", settings.README_URL)]),
+        ("Sample report", [("Full report: Paddle", settings.SAMPLE_LINK), ("Sample email", settings.SAMPLE_EMAIL_LINK),
+                           ("Sample PDF", settings.SAMPLE_PDF_LINK)]),
+        ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
+                     ("GitHub", settings.AUTHOR_GITHUB), ("Book a call", settings.BOOK_CALL_URL)]),
+    ]
+
+
+def nav(home=True):
+    """
+    The light top bar (sticky): logo, four menus with small dropdowns, then search, 'Book a call' and
+    'Try it live'. On phones the menus fold into one menu button. Plain HTML details elements, so no scripts.
+    """
+    menus = nav_menus(home)
+    drops = "".join(
+        f'<details class="wn-menu"><summary>{esc(title)}{CHEVRON}</summary><div class="wn-drop">'
+        + "".join(a(href, esc(label)) for label, href in items) + "</div></details>"
+        for title, items in menus)
+    burger = "".join(f'<div class="wn-burger-group"><div class="wn-burger-title">{esc(title)}</div>'
+                     + "".join(a(href, esc(label)) for label, href in items) + "</div>" for title, items in menus)
+    return (f'<nav class="wn-nav" aria-label="Main">'
+            f'<a class="wn-nav-logo" href="{HOME_URL}" target="_self" title="WhyNow home">{logo_mark()}</a>'
+            f'<div class="wn-menus">{drops}</div>'
+            f'<div class="wn-nav-actions">'
+            f'<a class="wn-icon-btn" href="#search" target="_self" aria-label="Search for a company">{SEARCH_ICON}</a>'
+            f'{a(settings.BOOK_CALL_URL, "Book a call", "wn-btn wn-btn-outline wn-hide-sm")}'
+            f'{a("#search", "Try it live", "wn-btn wn-btn-navy")}'
+            f'<details class="wn-burger"><summary aria-label="Menu">{MENU_ICON}</summary>'
+            f'<div class="wn-burger-panel">{burger}</div></details>'
+            f'</div></nav>')
+
+
+def nav_script():
+    """
+    A tiny script for the menus: opening one closes the others, and a click elsewhere, a chosen link or
+    Esc closes them. It also opens outside links (LinkedIn, Book a call…) and the sample PDF in a new tab:
+    Streamlit removes target="_blank" from page HTML. Added once per page. No '<' inside the script.
+    """
+    return ('<div class="wn-nav-script"></div><script>(function(){var w=window.parent||window,d=w.document;'
+            'if(w.wnNavReady){return;}w.wnNavReady=true;'
+            "function close(keep){var all=d.querySelectorAll('details.wn-menu[open],details.wn-burger[open]');"
+            'for(var i=0;all.length>i;i++){if(all[i]!==keep){all[i].removeAttribute(\'open\');}}}'
+            "d.addEventListener('click',function(e){var t=e.target;var link=t.closest?t.closest('a[href]'):null;"
+            "if(link&&!e.defaultPrevented){var h=link.getAttribute('href')||'';"
+            "if((/^https?:/.test(h)&&link.host!==w.location.host)||/[.]pdf$/.test(h)){e.preventDefault();"
+            "w.open(link.href,'_blank','noopener');}}"
+            "var mine=t.closest?t.closest('details.wn-menu,details.wn-burger'):null;"
+            "if(t.closest&&t.closest('.wn-drop a,.wn-burger-panel a')){close(null);return;}close(mine);},true);"
+            "d.addEventListener('keydown',function(e){if(e.key==='Escape'){close(null);}});})();</script>")
+
+
+def search_anchor():
+    """An invisible marker just above the search bar, so '#search' links scroll to it."""
+    return '<div id="search" class="wn-anchor"></div>'
+
+
+def hero():
+    """The dark hero's text: a huge 'WhyNow', the headline and the quiet animated 'Because…' line (pure CSS)."""
+    typing = "".join(f"<span>{esc(line)}</span>" for line in settings.APP_TYPING_LINES[:4])
+    return (f'<div class="wn-hero-text"><h1 class="wn-hero-title">{esc(settings.APP_NAME)}</h1>'
+            f'<p class="wn-hero-sub">{esc(settings.APP_HEADLINE)}</p>'
+            f'<div class="wn-typing" aria-label="{esc(settings.APP_TYPING_LINES[0])}">{typing}</div></div>')
+
+
+def section_head(anchor, title, kicker=None):
+    kick = f'<div class="wn-kicker">{esc(kicker)}</div>' if kicker else ""
+    return f'<div id="{esc(anchor)}" class="wn-section-head">{kick}<h2>{esc(title)}</h2></div>'
+
+
+def what_you_get():
+    """'What you get': four soft lavender cards, each with a pill, 'Best for', four bullets and two working buttons."""
+    cards = []
+    for c in settings.WHAT_YOU_GET:
+        (p_label, p_href), (s_label, s_href) = c["primary"], c["secondary"]
+        download = " download" if p_href.endswith(".pdf") else ""
+        primary = a(p_href, esc(p_label), "wn-btn wn-btn-light").replace("<a ", f"<a{download} ", 1)
+        cards.append(
+            f'<article class="wn-offer-card"><span class="wn-pill">{esc(c["pill"])}</span>'
+            f'<h3>{esc(c["title"])}</h3><p class="wn-offer-line">{esc(c["line"])}</p>'
+            f'<p class="wn-best"><b>Best for:</b> {esc(c["best_for"])}</p>'
+            f'<ul>' + "".join(f"<li>{esc(b)}</li>" for b in c["bullets"]) + '</ul>'
+            f'<div class="wn-card-btns">{primary}{a(s_href, esc(s_label), "wn-btn wn-btn-outline")}</div></article>')
+    return (f'<section class="wn-section">{section_head("what-you-get", "What you get")}'
+            f'<div class="wn-offer-grid">{"".join(cards)}</div></section>')
+
+
+def showcase():
+    """Text on the left; on the right a dark frame with three real screenshots (report, email, PDF), switched by
+    dots. A CSS-only carousel (radio buttons and labels), so it needs no scripts and no page reload."""
+    sc = settings.SHOWCASE
+    slides = sc["slides"]
+    radios = "".join(f'<input type="radio" name="wn-slide" id="wn-slide-{i}" class="wn-slide-radio"'
+                     f'{" checked" if i == 0 else ""} aria-label="Show {esc(label)}">'
+                     for i, (label, _, _) in enumerate(slides))
+    images = "".join(f'<figure class="wn-slide"><img src="app/static/{esc(file)}" alt="{esc(alt)}" loading="lazy">'
+                     f'</figure>' for _, file, alt in slides)
+    tabs = "".join(f'<label for="wn-slide-{i}" class="wn-tab">{esc(label)}</label>' for i, (label, _, _) in enumerate(slides))
+    dots = "".join(f'<label for="wn-slide-{i}" class="wn-dot" title="{esc(label)}"></label>'
+                   for i, (label, _, _) in enumerate(slides))
+    return (f'<section class="wn-section wn-showcase" id="showcase">'
+            f'<div class="wn-showcase-text"><h2>{esc(sc["heading"])}</h2><p>{esc(sc["text"])}</p>'
+            f'{a("#search", "Try it now", "wn-btn wn-btn-navy wn-btn-lg")}</div>'
+            f'<div class="wn-carousel">{radios}<div class="wn-frame"><div class="wn-tabs">{tabs}</div>'
+            f'<div class="wn-track-window"><div class="wn-track">{images}</div></div></div>'
+            f'<div class="wn-dots">{dots}</div></div></section>')
+
+
+def proof():
+    """Four plain stat blocks, all measured (README 'Results') or counted (the test suite)."""
+    blocks = "".join(f'<div class="wn-proof-block"><div class="wn-proof-num">{esc(n)}</div>'
+                     f'<div class="wn-proof-label">{esc(label)}</div></div>' for n, label in settings.PROOF)
+    return f'<section class="wn-section wn-proof" id="proof">{blocks}</section>'
+
+
+def footer():
+    """Light, multi-column footer: Product, Builder, Resources, Contact, social icons and the copyright line."""
+    cols = [
+        ("Product", [("Live app", settings.LIVE_APP_URL), ("Sample report", settings.SAMPLE_LINK),
+                     ("How it works", settings.DOCS_URL)]),
+        ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
+                     ("GitHub", settings.AUTHOR_GITHUB)]),
+        ("Resources", [("GitHub repo", settings.REPO_URL), ("README", settings.README_URL)]),
+        ("Contact", [("Book a call", settings.BOOK_CALL_URL)]),
+    ]
+    columns = "".join(f'<div class="wn-foot-col"><h4>{esc(title)}</h4>'
+                      + "".join(a(href, esc(label)) for label, href in links) + "</div>" for title, links in cols)
+    social = (a(settings.AUTHOR_LINKEDIN, LINKEDIN_ICON, "wn-social").replace("<a ", '<a aria-label="LinkedIn" ', 1)
+              + a(settings.AUTHOR_GITHUB, GITHUB_ICON, "wn-social").replace("<a ", '<a aria-label="GitHub" ', 1))
+    return (f'<footer class="wn-footer"><div class="wn-foot-top">'
+            f'<div class="wn-foot-brand">{logo_mark()}<p>{esc(settings.APP_HEADLINE)} Account research for '
+            f'SDRs, built by {esc(settings.AUTHOR_NAME)}.</p><div class="wn-socials">{social}</div></div>'
+            f'<div class="wn-foot-cols">{columns}</div></div>'
+            f'<div class="wn-foot-bottom"><span>{esc(settings.APP_NAME)} · {esc(settings.APP_LABEL)}</span>'
+            f'<span>© {settings.COPYRIGHT_YEAR} {esc(settings.AUTHOR_NAME)}</span></div></footer>')
 
 
 def searches_left_line(left):
@@ -160,120 +312,6 @@ def phone_placeholder_script():
 def back_link():
     """'← Back to home' above every report (live or sample)."""
     return f'<a class="wn-back" href="{HOME_URL}" target="_self">← Back to home</a>'
-
-
-def hero():
-    """Left column: wordmark, headline, and the animated 'Because…' line (pure CSS)."""
-    typing = "".join(f"<span>{esc(line)}</span>" for line in settings.APP_TYPING_LINES[:4])
-    # Each sentence in its own span, so a line only ever breaks between sentences
-    sentences = [x.strip() for x in settings.APP_HEADLINE.replace(". ", ".|").split("|")]
-    headline = " ".join(f"<span>{esc(x)}</span>" for x in sentences)
-    return (f'<div class="wn-hero"><div class="wn-title">{wordmark()}'
-            f'<h2 class="wn-headline">{headline}</h2></div>'
-            f'<div class="wn-typing" aria-label="{esc(settings.APP_TYPING_LINES[0])}">{typing}</div></div>')
-
-
-def _background_svg():
-    """
-    The landing background, drawn as one picture: a faint grid that fades towards the edges,
-    a soft blue-green glow behind the wordmark, and a thin glowing line chart rising
-    from bottom-left to top-right with 4 dots. Being a background, it can never cover content.
-    """
-    dots = [(200, 742), (560, 598), (1300, 262), (1500, 148)]   # none under the "What you get" card
-    dot_svg = "".join(f'<circle cx="{x}" cy="{y}" r="11" fill="url(#dotglow)"/>'
-                      f'<circle cx="{x}" cy="{y}" r="3.5" fill="#E2F8F0"/>' for x, y in dots)
-    path = "M 30 780 C 260 740, 380 650, 560 598 S 820 560, 940 470 S 1180 380, 1300 262 S 1460 160, 1600 110"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860">
-<defs>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.09" stroke-width="1"/></pattern>
-  <radialGradient id="fade" cx="50%" cy="40%" r="60%">
-    <stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <mask id="gridmask"><rect width="1600" height="860" fill="url(#fade)"/></mask>
-  <radialGradient id="auroraBlue" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.32"/><stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
-  <radialGradient id="auroraGreen" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#10B981" stop-opacity="0.24"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></radialGradient>
-  <linearGradient id="line" x1="0" y1="1" x2="1" y2="0">
-    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.15"/><stop offset="45%" stop-color="#3B82F6" stop-opacity="0.75"/>
-    <stop offset="100%" stop-color="#10B981" stop-opacity="0.9"/></linearGradient>
-  <radialGradient id="dotglow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#34D399" stop-opacity="0.75"/><stop offset="100%" stop-color="#34D399" stop-opacity="0"/></radialGradient>
-  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-</defs>
-<ellipse cx="430" cy="290" rx="420" ry="190" fill="url(#auroraBlue)"/>
-<ellipse cx="650" cy="320" rx="380" ry="170" fill="url(#auroraGreen)"/>
-<rect width="1600" height="860" fill="url(#grid)" mask="url(#gridmask)"/>
-<path d="{path}" fill="none" stroke="url(#line)" stroke-width="7" stroke-opacity="0.35" filter="url(#blur)"/>
-<path d="{path}" fill="none" stroke="url(#line)" stroke-width="2.2" stroke-linecap="round"/>
-{dot_svg}
-</svg>"""
-
-
-def landing_background():
-    """CSS that puts the background picture behind the top of the landing page only."""
-    import base64
-    data = base64.b64encode(_background_svg().encode()).decode()
-    return (f'<style>.stApp {{ background-image: url("data:image/svg+xml;base64,{data}"); '
-            f'background-repeat: no-repeat; background-position: center -40px; background-size: 1600px auto; }}</style>')
-
-
-def how_it_works():
-    """Three compact step cards, one short line each."""
-    steps = [("search", "Find the company", "Official UK company data"),
-             ("radar", "Research the signals", "Hiring, funding, new leaders"),
-             ("speed", "Score the fit", "1–10 with reasons")]
-    tiles = "".join(f'<div class="wn-step">{icon(i)}<div><div class="wn-step-text">{esc(t)}</div>'
-                    f'<div class="wn-step-sub">{esc(sub)}</div></div></div>' for i, t, sub in steps)
-    return f'<div class="wn-steps">{tiles}</div>'
-
-
-def preview_card(sample=None):
-    """
-    Right column: what a report looks like. With the saved sample, it shows that real report's facts;
-    without it, a neutral example layout with no company facts at all.
-    """
-    if sample:
-        p = sample["profile"]
-        name = (p.get("brand") or {}).get("value") or sample["company"]["name"]
-        meta = " · ".join(esc(f["value"]) for f in (p.get("industry"), p.get("headquarters")) if f) or "UK company"
-        score = sample["fit_score"]
-        sample_sources = {x["id"]: x for x in sample.get("all_sources", [])}
-        signals = [signal_label(s, sample_sources) for s in sample["signals"][:3]]
-        source_count = len(sample["sources"])
-        logo_html = logo(p)
-        subtitle = f"Real result for {esc(name)}, saved {esc(sample.get('saved_on', ''))}"
-        note = '<div class="wn-pv-view">View full report →</div>'
-    else:
-        name, meta, score, source_count = "Your target company", "Industry · Headquarters", 8, 12
-        signals = [SIGNALS["hiring_sales"], SIGNALS["funding"], SIGNALS["new_sales_leader"]]
-        logo_html = f'<div class="wn-logo">{icon("domain")}</div>'
-        subtitle = "Example layout. Every report is built from live, sourced data."
-        note = ""
-    kind, label = fit_band(score)
-    lines = "".join(f'<div class="wn-pv-line">{icon(i)}{esc(t)}</div>' for t, i in signals) \
-        or '<div class="wn-pv-line wn-empty">None found</div>'
-    opening = (f'<a class="wn-preview wn-preview-link" href="{SAMPLE_URL}" title="Open the full sample report">'
-               if sample else '<div class="wn-preview">')
-    closing = "</a>" if sample else "</div>"
-    return (f'{opening}<div class="wn-preview-title">EXAMPLE REPORT</div>'
-            f'<div class="wn-preview-sub">{subtitle}</div>'
-            f'<div class="wn-pv"><div class="wn-pv-company">{logo_html}'
-            f'<div><div class="wn-pv-name">{esc(name)}</div><div class="wn-pv-meta">{meta}</div></div></div></div>'
-            f'<div class="wn-pv-grid">'
-            f'<div class="wn-pv"><div class="wn-pv-label">Fit score</div><div class="wn-pv-score">'
-            f'<div class="wn-badge {kind}"><div class="wn-badge-circle">{int(score)}</div></div>'
-            f'<div class="wn-badge {kind}"><div class="wn-badge-label">{esc(label)}</div></div></div></div>'
-            f'<div class="wn-pv"><div class="wn-pv-label">{esc(settings.SIGNALS_TITLE)}</div>{lines}</div>'
-            f'<div class="wn-pv"><div class="wn-pv-label">Sources</div><div class="wn-pv-big">{source_count}</div>'
-            f'<div class="wn-pv-meta">every fact linked</div></div>'
-            f'</div>{note}{closing}')
-
-
-def footer():
-    dot = '<span class="dot">·</span>'
-    return (f'<div class="wn-footer">{esc(settings.AUTHOR_NAME)}{dot}'
-            f'{link(settings.AUTHOR_LINKEDIN, "LinkedIn")}{dot}{link(settings.AUTHOR_GITHUB, "GitHub")}</div>')
 
 
 # ---------------------------------------------------------------------------

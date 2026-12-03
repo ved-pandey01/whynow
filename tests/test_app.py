@@ -95,8 +95,9 @@ def research_and_open(at):
 def test_landing_shows_brand_slogan_and_how_it_works(app):
     app.run()
     page = html(app)
-    for text in [settings.APP_LABEL, "Why<span>Now</span>", "Know the fit.", "Know the moment.",
-                 "Find the company", "Research the signals", "Score the fit"]:
+    for text in [settings.APP_LABEL, ">WHYNOW<", "Know the fit. Know the moment.", "What you get",
+                 "Research an account in under a minute", "Account research", "Fit scoring", "Outreach writing",
+                 "Exports and batch", "15 of 15"]:
         assert text in page
     assert app.text_area[0].value.startswith("An AI tool that helps SDR teams")
     assert any(c.value == settings.OFFER_HINT for c in app.caption)

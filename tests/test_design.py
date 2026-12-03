@@ -1,0 +1,118 @@
+"""
+Tests for the site design (3 Dec 2026): the home page sections use real content only, every button goes
+somewhere real, the colours pass WCAG AA contrast, and the stylesheet can't be dropped by Streamlit. Offline.
+"""
+
+import re
+from pathlib import Path
+
+import pytest
+
+from whynow import settings
+from whynow.ui import components as ui
+
+ROOT = Path(__file__).resolve().parent.parent
+CSS = ui.CSS_FILE.read_text()
+
+
+def token(name):
+    return re.search(rf"--{name}:\s*(#[0-9A-Fa-f]{{6}})", CSS).group(1)
+
+
+def contrast(a, b):
+    def lum(hex_colour):
+        rgb = [int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        rgb = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+# --- Colours ----------------------------------------------------------------------------------
+@pytest.mark.parametrize("text, background", [
+    ("ink", "page"), ("muted", "page"), ("ink", "card"), ("muted", "card"), ("ink", "lavender"), ("muted", "lavender"),
+    ("link", "page"), ("link", "card"), ("link", "tint"), ("on-dark", "navy"), ("on-dark-muted", "navy"),
+    ("on-dark-muted", "navy-2"), ("ink", "emerald"), ("green", "green-bg"), ("amber", "amber-bg"), ("red", "red-bg"),
+    ("green", "card"), ("amber", "card"), ("red", "card"),
+])
+def test_text_colours_pass_wcag_aa(text, background):
+    assert contrast(token(text), token(background)) >= 4.5, (text, background)
+
+
+def test_requested_colours_are_used():
+    assert token("page").upper() == "#F7F8FC" and token("ink").upper() == "#0B1430"
+    assert token("lavender").upper() == "#E4E7FB" and token("emerald").upper() == "#34D399"
+
+
+def test_stylesheet_has_no_angle_bracket():
+    """Real problem: a comment mentioning an svg tag made Streamlit drop the whole stylesheet (an unstyled page)."""
+    assert "<" not in CSS
+
+
+def test_one_type_scale_and_8px_spacing():
+    assert "--f-head: 'Inter Tight'" in CSS and "--f-body: 'Inter'" in CSS
+    spaces = re.findall(r"--s\d+:\s*(\d+)px", CSS)
+    assert spaces and all(int(x) % 8 == 0 for x in spaces)
+
+
+# --- Real content only --------------------------------------------------------------------------
+def test_proof_numbers_match_the_readme():
+    readme = (ROOT / "README.md").read_text()
+    assert "15 of 15 companies matched, 0 unsourced claims, about 45 seconds per report" in readme
+    assert f"tests-{settings.TEST_COUNT}%20passing" in readme      # keep TEST_COUNT and the badge in step
+    out = ui.proof()
+    for number in ("About 45s", "15 of 15", ">0<", f">{settings.TEST_COUNT}<"):
+        assert number in out
+
+
+def test_what_you_get_cards_are_complete():
+    out = ui.what_you_get()
+    assert out.count('class="wn-offer-card"') == 4
+    for card in settings.WHAT_YOU_GET:
+        assert len(card["bullets"]) == 4 and card["pill"] and card["best_for"]
+        assert ui.esc(card["title"]) in out
+    assert "lorem" not in out.lower() and "ipsum" not in out.lower()
+
+
+def test_every_home_page_button_goes_somewhere_real():
+    hrefs = re.findall(r'href="([^"]+)"', ui.nav() + ui.what_you_get() + ui.showcase() + ui.footer() + ui.announcement())
+    assert hrefs and "#" not in hrefs
+    for href in hrefs:
+        if href.startswith("app/static/"):
+            assert (ROOT / "static" / href.split("/")[-1]).exists(), href
+        else:
+            assert href.startswith(("https://", "./", "#search", "#what-you-get", "#showcase", "#proof")), href
+    for anchor in ("what-you-get", "showcase", "proof"):
+        assert f'id="{anchor}"' in ui.what_you_get() + ui.showcase() + ui.proof()
+
+
+def test_showcase_pictures_and_sample_pdf_exist():
+    for _, file, alt in settings.SHOWCASE["slides"]:
+        assert (ROOT / "static" / file).stat().st_size > 10_000 and alt
+    assert (ROOT / "static" / Path(settings.SAMPLE_PDF_LINK).name).read_bytes().startswith(b"%PDF")
+    assert "enableStaticServing = true" in (ROOT / ".streamlit" / "config.toml").read_text()
+
+
+def test_carousel_needs_no_script():
+    out = ui.showcase()
+    assert "<script" not in out and out.count('type="radio"') == 3 and out.count('class="wn-dot"') == 3
+
+
+def test_footer_has_the_requested_links():
+    out = ui.footer()
+    for url in (settings.PORTFOLIO_URL, settings.AUTHOR_LINKEDIN, settings.AUTHOR_GITHUB, settings.REPO_URL,
+                settings.BOOK_CALL_URL, settings.LIVE_APP_URL):
+        assert f'href="{url}"' in out
+    assert f"© {settings.COPYRIGHT_YEAR} Ved Prakash Pandey" in out
+    assert 'aria-label="LinkedIn"' in out and 'aria-label="GitHub"' in out
+
+
+def test_nav_script_has_no_angle_bracket_and_opens_outside_links_in_a_new_tab():
+    script = ui.nav_script()
+    inside = script[script.index("<script>") + len("<script>"):-len("</script>")]
+    assert "<" not in inside and "w.open(" in inside
+
+
+def test_announcement_is_about_a_public_feature():
+    """'Research a list' is owner-only on the live demo, so the announcement mustn't promise it to visitors."""
+    assert "list" not in settings.ANNOUNCEMENT[0].lower()
