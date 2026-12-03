@@ -144,7 +144,9 @@ def fill(at, where="footer", first="Ada", last="Lovelace", email="ada@example.co
 
 def test_footer_signup_unlocks_three_more(page):
     page.run()
-    assert any(m.value == f"**{settings.SIGNUP_TITLE}**" for m in page.markdown)
+    assert f'<h4 class="wn-signup-title">{settings.SIGNUP_TITLE}</h4>' in " ".join(h.proto.body for h in page.get("html"))
+    assert page.text_input(key="wn_email_footer").placeholder == "Work email"
+    assert "[privacy note](#privacy-note)" in page.checkbox(key="wn_consent_footer").label
     fill(page)
     assert not page.exception
     assert any(s.value == "Done, you have 3 more searches today" for s in page.success)
@@ -214,13 +216,15 @@ def test_privacy_note_says_what_why_and_how_to_delete():
 
 
 # --- FAQ and footer icons ------------------------------------------------------------------------------
-def test_faq_has_eight_real_answers_first_open():
+def test_faq_shows_the_first_five_real_answers_first_open():
     out = ui.faq()
-    assert "Frequently asked questions" in out and out.count('class="wn-faq-item"') == 8
-    assert out.count("<details") == 8 and out.count(" open>") == 1 and out.index(" open>") < out.index("Where does")
-    assert f"{settings.VISITOR_LIVE_SEARCHES_PER_DAY} per visitor" in out and "UK only for now" in out
-    assert f"Companies House data for {settings.COMPANIES_HOUSE_CACHE_DAYS} days" in out
-    assert f'href="{settings.PORTFOLIO_URL}"' in out and f'href="{settings.AUTHOR_LINKEDIN}"' in out
+    assert "Frequently asked questions" in out and out.count('class="wn-faq-item"') == 5
+    assert out.count("<details") == 5 and out.count(" open>") == 1 and out.index(" open>") < out.index("Where does")
+    for question in ("What does WhyNow do?", "Where does the data come from?", "How do I know the facts are right?",
+                     "How is the fit score worked out?", "Why only 2 free searches a day?"):
+        assert question in out
+    assert "Is my search data stored?" not in out and "Who built it?" not in out
+    assert f"{settings.VISITOR_LIVE_SEARCHES_PER_DAY} per visitor" in out
 
 
 def test_footer_icons_are_solid_and_labelled():
@@ -239,3 +243,16 @@ def test_sheet_credentials_never_in_the_repo():
     root = Path(__file__).resolve().parent.parent
     assert "secrets/" in (root / ".gitignore").read_text().split()
     assert "GOOGLE_SHEET_ID=\n" in (root / ".env.example").read_text()
+
+
+def test_sample_email_page_has_its_own_heading_and_the_email_first(page):
+    page.query_params["sample"] = "paddle"
+    page.query_params["show"] = "email"
+    page.run()
+    assert not page.exception
+    body = " ".join(h.proto.body for h in page.get("html"))
+    assert "<h1>Sample email</h1>" in body
+    assert page.code and page.code[0].value.startswith("Hi")                 # the saved email, straight away
+    assert 'class="wn-name"' not in body                                      # not the whole report
+    next(b for b in page.button if b.key == "wn_full_report").click().run()
+    assert 'class="wn-name"' in " ".join(h.proto.body for h in page.get("html"))

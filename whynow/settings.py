@@ -133,7 +133,7 @@ APP_LABEL = "AI account research agent"
 APP_HEADLINE = "Know the fit. Know the moment."
 SIGNALS_TITLE = "Why reach out now"   # the heading for "why now" signals, in the report and the landing preview
 APP_TYPING_LINES = [             # the animated amber line on the landing page
-    "Because they're hiring SDRs…",
+    "Because they're hiring a sales team…",
     "Because they just raised funding…",
     "Because they hired a new sales leader…",
     "Because they're expanding to new markets…",
@@ -193,12 +193,12 @@ SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scrip
 COPYRIGHT_YEAR = 2026
 ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
 ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
-TEST_COUNT = 573                   # keep in step with the README badge (a test checks they match)
+TEST_COUNT = 576                   # keep in step with the README badge (a test checks they match)
 
 WHAT_YOU_GET = [
     {"pill": "About 45 seconds", "title": "Account research",
      "line": "A sourced brief on any UK company, from official and public data.",
-     "best_for": "SDRs preparing a first touch.",
+     "best_for": "Sales teams, job seekers and founders researching a company.",
      "bullets": ["Companies House status, directors, owners and filings",
                  "News and buying signals from the last 6 months",
                  "Brands found under their registered name",
@@ -244,17 +244,17 @@ SIGNUP_TITLE = f"Get {SIGNUP_BONUS_SEARCHES} more searches today"
 SIGNUP_CONSENT = "I agree to be contacted by Ved Prakash Pandey about WhyNow. See the privacy note."
 SIGNUP_DONE = f"Done, you have {SIGNUP_BONUS_SEARCHES} more searches today"
 UPSELL_TEXT = "Need more? Book a 15-minute call and I'll set you up."
-PRIVACY_NOTE = f"""**What's collected:** your first name, last name and work email, when you sign up for extra searches.
-
-**Why:** to unlock {SIGNUP_BONUS_SEARCHES} extra searches for you today and, as you agreed, so Ved Prakash Pandey can \
-contact you about WhyNow.
-
-**Where it's kept:** a private Google Sheet that only Ved can open. WhyNow's server keeps only a scrambled \
-code (a hash) of your email, to allow one sign-up per email per day.
-
-**Never sold or shared** with anyone.
-
-**To have your details deleted,** email [{AUTHOR_EMAIL}](mailto:{AUTHOR_EMAIL})."""
+PRIVACY_POINTS = [   # (bold start, the rest); the deletion line links the email address
+    ("What's collected:", "your first name, last name and work email, when you sign up for extra searches."),
+    ("Why:", f"to unlock {SIGNUP_BONUS_SEARCHES} extra searches for you today and, as you agreed, so Ved Prakash "
+             "Pandey can contact you about WhyNow."),
+    ("Where it's kept:", "a private Google Sheet that only Ved can open. WhyNow's server keeps only a scrambled code "
+                         "(a hash) of your email, to allow one sign-up per email per day."),
+    ("Never sold or shared", "with anyone."),
+    ("To have your details deleted,", f"email {AUTHOR_EMAIL}."),
+]
+PRIVACY_NOTE = "\n\n".join(f"**{head}** {text}" for head, text in PRIVACY_POINTS).replace(
+    f"email {AUTHOR_EMAIL}.", f"email [{AUTHOR_EMAIL}](mailto:{AUTHOR_EMAIL}).")
 
 PROOF = [   # from the live test on 19 Nov 2026 (README "Results") and the test suite
     ("About 45s", "per report, on average"),
@@ -281,7 +281,10 @@ MAX_SEARCH_CHARS = 100              # longest company name or website accepted
 
 # ---------------------------------------------------------------------------
 # FAQ on the home page: real answers only (README and the code). (question, answer, links)
+# Only the first FAQ_SHOWN are on the page (the rest are kept here for later).
 # ---------------------------------------------------------------------------
+FAQ_SHOWN = 5
+FOOTER_TAGLINE = "Know the fit. Know the moment. Research any UK company in under a minute. Built by Ved Prakash Pandey."
 FAQ = [
     ("What does WhyNow do?",
      "It researches any UK company from official and public sources, scores its fit from 1 to 10 against what "

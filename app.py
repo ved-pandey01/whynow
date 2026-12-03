@@ -181,12 +181,6 @@ def owner_login():
             st.error("That password isn't right.")
 
 
-@st.dialog("Privacy note")
-def privacy_note():
-    """What the sign-up collects, why, and how to have it deleted."""
-    st.markdown(settings.PRIVACY_NOTE)
-
-
 def signup_box(where):
     """
     'Get 3 more searches today': first name, last name, work email and consent. On a valid sign-up, this visitor
@@ -204,17 +198,19 @@ def signup_box(where):
             else:
                 st.html(ui.upsell())
             return
-        st.markdown(f"**{settings.SIGNUP_TITLE}**")
+        st.html(f'<h4 class="wn-signup-title">{ui.esc(settings.SIGNUP_TITLE)}</h4>')
         with st.form(f"wn_signup_form_{where}", border=False, clear_on_submit=False):
             first_col, last_col = st.columns(2)
-            first = first_col.text_input("First name", max_chars=leads.MAX_NAME, key=f"wn_first_{where}")
-            last = last_col.text_input("Last name", max_chars=leads.MAX_NAME, key=f"wn_last_{where}")
+            first = first_col.text_input("First name", max_chars=leads.MAX_NAME, key=f"wn_first_{where}",
+                                         placeholder="First name", label_visibility="collapsed")
+            last = last_col.text_input("Last name", max_chars=leads.MAX_NAME, key=f"wn_last_{where}",
+                                       placeholder="Last name", label_visibility="collapsed")
             email = st.text_input("Work email", max_chars=leads.MAX_EMAIL, key=f"wn_email_{where}",
-                                  placeholder="name@company.com")
-            consent = st.checkbox(settings.SIGNUP_CONSENT, key=f"wn_consent_{where}")
+                                  placeholder="Work email", label_visibility="collapsed")
+            # The consent line links to the privacy note (a small popup on the page, see ui.privacy_popup)
+            consent = st.checkbox(settings.SIGNUP_CONSENT.replace("privacy note", "[privacy note](#privacy-note)"),
+                                  key=f"wn_consent_{where}")
             sent = st.form_submit_button("Unlock searches", type="primary")
-        if st.button("Privacy note", key=f"wn_privacy_{where}", type="tertiary"):
-            privacy_note()
         if sent:
             unlock_searches(visitor, first, last, email, consent, where)
 
@@ -242,15 +238,16 @@ def unlock_searches(visitor, first, last, email, consent, where):
 def site_footer():
     """The light footer: logo, the sign-up box and icons on the left; the link columns on the right."""
     with st.container(key="wn_footer"):
-        left, right = st.columns([2, 3], gap="large")
-        with left:
-            st.html(ui.footer_brand())
+        st.html(ui.footer_brand())                       # the logo and tagline, above the whole footer row
+        left, right = st.columns([2, 4])                 # the left column is about as wide as two link columns
+        with left, st.container(key="wn_foot_left"):
             if not is_owner():
                 st.html('<div id="signup" class="wn-anchor"></div>')
                 signup_box("footer")
             st.html(ui.footer_icons())
         right.html(ui.footer_links())
         st.html(ui.footer_bottom())
+        st.html(ui.privacy_popup())
 
 
 def limit_card_if_reached():
@@ -427,7 +424,7 @@ def start_search(typed, paid_lookup=True):
     Free: a visitor's free search is only used when research starts. paid_lookup=False skips the public-sources
     lookup for brand names (about 2 Tavily credits), so a link alone can never spend credits.
     """
-    for key in ("report", "email", "emails", "sample", "limit_reason"):
+    for key in ("report", "email", "emails", "sample", "limit_reason", "email_page"):
         st.session_state.pop(key, None)
     st.session_state["offer"] = current_offer()
     st.session_state["typed"] = typed
@@ -479,7 +476,7 @@ def try_chips():
 def run_try(chip):
     """Research a 'Try' company straight away, using its fixed Companies House number (no search, no guessing)."""
     name, website, number = chip
-    for key in ("report", "email", "emails", "sample", "matches", "last_matches", "chosen", "limit_reason"):
+    for key in ("report", "email", "emails", "sample", "matches", "last_matches", "chosen", "limit_reason", "email_page"):
         st.session_state.pop(key, None)
     st.session_state["offer"] = current_offer()
     st.session_state.pop("brand", None)   # a Try company has its own website
@@ -522,7 +519,7 @@ def open_sample_from_link():
                 st.session_state["wn_email_link"] = True   # once per visit
                 persona = sample["saved_email"].get("persona", settings.DEFAULT_PERSONA)
                 st.session_state["emails"] = {persona: sample["saved_email"]}
-                st.session_state["scroll_to_email"] = True
+                st.session_state["email_page"] = True     # the 'Sample email' page, not the whole report
     elif st.query_params.get("report"):
         r = cached_report(st.query_params["report"])
         if r:
@@ -547,12 +544,12 @@ def landing():
 def open_sample(sample, show_email=False):
     """Open the saved Paddle report (free: no API calls). show_email also shows its saved email and scrolls to it."""
     st.session_state.update(report=sample, sample=True, matches=None)
-    for key in ("email", "emails", "limit_reason"):
+    for key in ("email", "emails", "limit_reason", "email_page"):
         st.session_state.pop(key, None)
     if show_email and sample.get("saved_email"):
         persona = sample["saved_email"].get("persona", settings.DEFAULT_PERSONA)
         st.session_state["emails"] = {persona: sample["saved_email"]}
-        st.session_state["scroll_to_email"] = True
+        st.session_state["email_page"] = True
     st.rerun()
 
 
@@ -848,7 +845,23 @@ def report_bar(r):
                            mime="text/csv", icon=":material/table_view:")
 
 
+def email_page(r):
+    """'Sample email' (from the menu or a ?sample=paddle&show=email link): the heading, then the email card."""
+    by_id = {s["id"]: s for s in r["all_sources"]}
+    name = exports.company_name(r)
+    st.html(f'{ui.back_link()}<div class="wn-page-head"><h1>Sample email</h1>'
+            f'<p>A real outreach email WhyNow wrote for {ui.esc(name)}, saved {ui.esc(r.get("saved_on", ""))}. '
+            f'It opens with a sourced reason to reach out now.</p></div>')
+    show_email(r, by_id)
+    if st.button(f"See the full {name} report", key="wn_full_report", icon=":material/description:"):
+        st.session_state.pop("email_page", None)
+        st.rerun()
+
+
 def show_report(r):
+    if st.session_state.get("email_page") and st.session_state.get("sample"):
+        email_page(r)
+        return
     by_id = {s["id"]: s for s in r["all_sources"]}
     if st.session_state.pop("scroll_to_report", False):
         scroll_to(".st-key-wn_report_links", "report")   # the top of the report: its 'Back to home' row

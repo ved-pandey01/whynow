@@ -50,7 +50,7 @@ def test_stylesheet_has_no_angle_bracket():
 
 
 def test_one_type_scale_and_8px_spacing():
-    assert "--f-head: 'Inter'" in CSS and "--f-body: 'Inter'" in CSS and "--f-display: 'Inter Tight'" in CSS
+    assert "--f-head: 'Inter Tight'" in CSS and "--f-body: 'Inter'" in CSS
     spaces = re.findall(r"--s\d+:\s*(\d+)px", CSS)
     assert spaces and all(int(x) % 8 == 0 for x in spaces)
 
@@ -123,9 +123,13 @@ def test_footer_has_email_above_book_a_call_and_an_email_icon():
 
 def test_sample_menu_lists_all_three_samples():
     out = ui.nav()
+    menu = out[out.index("<summary>Sample report"):]
+    menu = menu[:menu.index("</details>")]
+    assert '<div class="wn-drop-head">Sample reports</div>' in menu
     for name, key in (("Paddle", "paddle"), ("Cognism", "cognism"), ("Darktrace", "darktrace")):
-        assert f'href="./?sample={key}" target="_self">Full report: {name}<' in out
-    assert ">Sample email<" in out and ">Sample PDF<" in out
+        assert f'href="./?sample={key}" target="_self">{name}<' in menu
+    assert "Full report" not in menu
+    assert menu.index("Darktrace<") < menu.index('wn-drop-divider') < menu.index(">Sample email<") < menu.index(">Sample PDF<")
 
 
 def test_start_research_focuses_the_search_bar():
@@ -133,16 +137,33 @@ def test_start_research_focuses_the_search_bar():
     assert "'#search'" in script and ".st-key-wn_company input" in script and "focus(" in script
 
 
-def test_calmer_headings_and_rounded_panels():
-    """Section headings and card titles: Inter semi-bold, normal letter spacing; the hero and band are rounded panels."""
+def test_original_headings_smaller_hero_and_rounded_panels():
+    """Headings keep the original style (Inter Tight, extra-bold, tight); the hero title is 20% smaller."""
     def rule(selector):
         return CSS.split(selector + " {")[1].split("}")[0]
-    for selector, size in ((".stApp .wn-section h2", "--t-48"), (".stApp .wn-offer-card h3", "--t-28")):
+    for selector, size, spacing in ((".stApp .wn-section h2", "--t-40", "-0.03em"),
+                                    (".stApp .wn-offer-card h3", "--t-28", "-0.02em")):
         body = rule(selector)
-        assert "font-weight: 600" in body and "letter-spacing: 0" in body and size in body
-    assert "font-weight: 800" in rule(".stApp .wn-hero-title") and "letter-spacing: -0.03em" in rule(".stApp .wn-hero-title")
+        assert "font-weight: 800" in body and f"letter-spacing: {spacing}" in body and size in body
+    hero = rule(".stApp .wn-hero-title")
+    assert "calc(var(--t-96) * 0.8)" in hero and "font-weight: 800" in hero and "letter-spacing: -0.045em" in hero
+    assert "font-weight: 800" in CSS.split(".wn-faq-item > summary {")[1].split("}")[0]      # FAQ questions too
     assert "--panel-gap: 24px" in CSS and "--r-panel: 28px" in CSS
     assert "border-radius: var(--r-panel)" in rule(".st-key-wn_hero::before, .st-key-wn_hero::after, .st-key-wn_band::before")
+
+
+def test_wording_is_for_everyone_not_only_sdrs():
+    site = " ".join([ui.hero(), ui.what_you_get(), ui.faq(), ui.footer_brand(), ui.nav(), ui.showcase()])
+    assert "SDR" not in site.replace("SDR teams research accounts", "")   # the default offer is a feature, kept
+    assert settings.FOOTER_TAGLINE == ("Know the fit. Know the moment. Research any UK company in under a minute. "
+                                       "Built by Ved Prakash Pandey.")
+    assert ui.esc(settings.FOOTER_TAGLINE) in ui.footer_brand()
+
+
+def test_privacy_popup_opens_from_the_consent_line():
+    out = ui.privacy_popup()
+    assert 'id="privacy-note"' in out and 'href="mailto:vedpandey0108@gmail.com"' in out and ">Close<" in out
+    assert ".wn-modal:target { display: flex; }" in CSS
 
 
 def test_announcement_is_about_a_public_feature():

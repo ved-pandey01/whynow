@@ -137,9 +137,10 @@ def nav_menus(home=True):
         ("Product", [("What you get", section("#what-you-get")), ("See it in action", section("#showcase")),
                      ("Results", section("#proof"))]),
         ("How it works", [("Step-by-step guide", settings.DOCS_URL), ("README", settings.README_URL)]),
-        ("Sample report", [(f"Full report: {name}", f"./?sample={key}")
-                           for key, (name, *_rest) in settings.SAMPLE_COMPANIES.items()]
-                          + [("Sample email", settings.SAMPLE_EMAIL_LINK), ("Sample PDF", settings.SAMPLE_PDF_LINK)]),
+        # (label, None) is a small heading; ("", None) is a divider
+        ("Sample report", [("Sample reports", None)]
+                          + [(name, f"./?sample={key}") for key, (name, *_rest) in settings.SAMPLE_COMPANIES.items()]
+                          + [("", None), ("Sample email", settings.SAMPLE_EMAIL_LINK), ("Sample PDF", settings.SAMPLE_PDF_LINK)]),
         ("Builder", [("Portfolio", settings.PORTFOLIO_URL), ("LinkedIn", settings.AUTHOR_LINKEDIN),
                      ("GitHub", settings.AUTHOR_GITHUB), ("Book a call", settings.BOOK_CALL_URL)]),
     ]
@@ -151,12 +152,18 @@ def nav(home=True):
     'Try it live'. On phones the menus fold into one menu button. Plain HTML details elements, so no scripts.
     """
     menus = nav_menus(home)
+
+    def entry(label, href):
+        if href:
+            return a(href, esc(label))
+        return f'<div class="wn-drop-head">{esc(label)}</div>' if label else '<div class="wn-drop-divider"></div>'
+
     drops = "".join(
         f'<details class="wn-menu"><summary>{esc(title)}{CHEVRON}</summary><div class="wn-drop">'
-        + "".join(a(href, esc(label)) for label, href in items) + "</div></details>"
+        + "".join(entry(label, href) for label, href in items) + "</div></details>"
         for title, items in menus)
     burger = "".join(f'<div class="wn-burger-group"><div class="wn-burger-title">{esc(title)}</div>'
-                     + "".join(a(href, esc(label)) for label, href in items) + "</div>" for title, items in menus)
+                     + "".join(a(href, esc(label)) for label, href in items if href) + "</div>" for title, items in menus)
     return (f'<nav class="wn-nav" aria-label="Main">'
             f'<a class="wn-nav-logo" href="{HOME_URL}" target="_self" title="WhyNow home">{logo_mark()}</a>'
             f'<div class="wn-menus">{drops}</div>'
@@ -173,13 +180,17 @@ def nav_script():
     """
     A tiny script for the menus: opening one closes the others, and a click elsewhere, a chosen link or
     Esc closes them. It also opens outside links (LinkedIn, Book a call…) and the sample PDF in a new tab:
-    Streamlit removes target="_blank" from page HTML. Added once per page. No '<' inside the script.
+    Streamlit removes target="_blank" from page HTML. The consent line's 'privacy note' link opens the privacy
+    popup without ticking the box (Streamlit's checkbox would otherwise catch the click).
+    Added once per page. No '<' inside the script.
     """
     return ('<div class="wn-nav-script"></div><script>(function(){var w=window.parent||window,d=w.document;'
             'if(w.wnNavReady){return;}w.wnNavReady=true;'
             "function close(keep){var all=d.querySelectorAll('details.wn-menu[open],details.wn-burger[open]');"
             'for(var i=0;all.length>i;i++){if(all[i]!==keep){all[i].removeAttribute(\'open\');}}}'
             "d.addEventListener('click',function(e){var t=e.target;var link=t.closest?t.closest('a[href]'):null;"
+            "if(link&&link.getAttribute('href')==='#privacy-note'){e.preventDefault();e.stopPropagation();"
+            "w.location.hash='privacy-note';return;}"
             "if(link&&!e.defaultPrevented){var h=link.getAttribute('href')||'';"
             "if((/^https?:/.test(h)&&link.host!==w.location.host)||/[.]pdf$/.test(h)){e.preventDefault();"
             "w.open(link.href,'_blank','noopener');}}"
@@ -264,9 +275,17 @@ FOOTER_COLUMNS = [
 
 
 def footer_brand():
-    """The footer's left column, top: the logo and one line about WhyNow."""
-    return (f'<div class="wn-foot-brand">{logo_mark()}<p>{esc(settings.APP_HEADLINE)} Account research for '
-            f'SDRs, built by {esc(settings.AUTHOR_NAME)}.</p></div>')
+    """Above the footer row: the logo and one line about WhyNow."""
+    return f'<div class="wn-foot-brand">{logo_mark()}<p>{esc(settings.FOOTER_TAGLINE)}</p></div>'
+
+
+def privacy_popup():
+    """The privacy note as a small CSS-only popup: the consent line's 'privacy note' link opens it (#privacy-note)."""
+    mail = f"mailto:{settings.AUTHOR_EMAIL}"
+    body = "".join(f"<p><b>{esc(head)}</b> {esc(text)}</p>" for head, text in settings.PRIVACY_POINTS).replace(
+        esc(settings.AUTHOR_EMAIL) + ".", a(mail, esc(settings.AUTHOR_EMAIL)) + ".")
+    return (f'<div id="privacy-note" class="wn-modal" role="dialog" aria-label="Privacy note"><div class="wn-modal-box">'
+            f'<h4>Privacy note</h4>{body}<a class="wn-btn wn-btn-navy" href="#signup" target="_self">Close</a></div></div>')
 
 
 def footer_links():
@@ -299,7 +318,7 @@ def footer():
 def faq():
     """'Frequently asked questions': heading on the left, an accordion on the right (plain HTML, first one open)."""
     items = []
-    for i, (question, answer, links) in enumerate(settings.FAQ):
+    for i, (question, answer, links) in enumerate(settings.FAQ[:settings.FAQ_SHOWN]):
         extra = ""
         if links:
             extra = '<p class="wn-faq-links">' + " · ".join(a(url, esc(label)) for label, url in links) + "</p>"
