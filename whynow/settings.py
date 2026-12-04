@@ -197,7 +197,7 @@ SAMPLE_PDF_LINK = "app/static/whynow-sample-report-paddle.pdf"   # made by scrip
 COPYRIGHT_YEAR = 2026
 ANNOUNCEMENT = ("New: search by company number, or add a brand name in Filters", "#search")
 ANNOUNCEMENT_SHORT = "New: search by company number"   # on phones, so it fits on one line
-TEST_COUNT = 583                   # keep in step with the README badge (a test checks they match)
+TEST_COUNT = 584                   # keep in step with the README badge (a test checks they match)
 
 WHAT_YOU_GET_TITLE = "Inside every report"
 WHAT_YOU_GET_SUB = "Four things you get from a single search."
@@ -211,11 +211,11 @@ WHAT_YOU_GET = [
                  "Every fact linked to its source"],
      "primary": ("Research a company", "#search"), "secondary": ("See a sample report", SAMPLE_LINK)},
     {"pill": "Scored 1 to 10", "title": "Fit scoring",
-     "line": "An ICP fit score against what you sell, with the reasons behind it.",
+     "line": "An ICP fit score against your goals, with the reasons behind it.",
      "best_for": "Deciding who to contact first.",
      "bullets": ["2 to 3 sourced reasons for every score",
                  "Company-size rules checked in code, not left to the AI",
-                 "Scored against your own offer",
+                 "Tailored to you",
                  "A suggested role to contact, with a LinkedIn search"],
      "primary": ("See a scored report", SAMPLE_LINK), "secondary": ("How scoring works", DOCS_URL)},
     {"pill": "Under 120 words", "title": "Outreach writing",

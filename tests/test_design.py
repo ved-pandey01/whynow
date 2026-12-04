@@ -233,3 +233,10 @@ def test_inside_every_report_heading_is_smaller_with_a_grey_line():
     assert 'class="wn-section-head smaller"' in out and "What you get</h2>" not in out
     assert "calc(var(--t-48) * 0.7)" in CSS.split(".stApp .wn-section .wn-section-head.smaller h2 {")[1].split("}")[0]
     assert "color: var(--muted)" in CSS.split(".wn-section-sub {")[1].split("}")[0]
+
+
+def test_fit_scoring_card_wording_and_less_space_above_inside_every_report():
+    card = next(c for c in settings.WHAT_YOU_GET if c["title"] == "Fit scoring")
+    assert card["line"] == "An ICP fit score against your goals, with the reasons behind it."
+    assert "Tailored to you" in card["bullets"] and "Scored against your own offer" not in card["bullets"]
+    assert ".wn-section:has(> #what-you-get) { margin-top: var(--s6); }" in CSS      # 48px instead of 96px

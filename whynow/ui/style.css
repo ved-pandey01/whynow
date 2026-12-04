@@ -344,7 +344,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 /* ---------- Home page sections (light) ---------- */
 .wn-section { margin: var(--s12) 0 0; scroll-margin-top: 96px; }
 .wn-section-head { scroll-margin-top: 96px; margin-bottom: var(--s5); }
-/* 'Inside every report': 30% smaller than the other section headings, with a short grey line under it */
+/* 'Inside every report': 30% smaller than the other section headings, with a short grey line under it,
+   and about half the usual space above it (it comes straight after the hero) */
+.wn-section:has(> #what-you-get) { margin-top: var(--s6); }
 .stApp .wn-section .wn-section-head.smaller h2 { font-size: calc(var(--t-48) * 0.7); }
 .wn-section-sub { font-size: var(--t-18); color: var(--muted); margin: var(--s1) 0 0; }
 .wn-kicker { font-size: var(--t-14); font-weight: 600; color: var(--muted); margin-bottom: var(--s1); }
