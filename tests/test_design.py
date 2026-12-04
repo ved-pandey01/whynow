@@ -142,10 +142,11 @@ def test_lighter_headings_smaller_hero_and_rounded_panels():
     stays Inter Tight extra-bold, 30% smaller than the 77px before."""
     def rule(selector):
         return CSS.split(selector + " {")[1].split("}")[0]
-    for selector, size in ((".stApp .wn-section h2", "--t-48"), (".stApp .wn-page-head h1", "--t-44"),
-                           (".wn-name", "--t-44"), (".stApp .wn-offer-card h3", "--t-28")):
+    for selector, size, spacing in ((".stApp .wn-section h2", "--t-48", "-0.01em"), (".stApp .wn-page-head h1", "--t-44", "-0.01em"),
+                                    (".wn-name", "--t-44", "-0.01em"), (".stApp .wn-offer-card h3", "--t-28", "0")):
         body = rule(selector)
-        assert "font-weight: 600" in body and "letter-spacing: 0" in body and size in body, selector
+        assert "font-weight: 600" in body and f"letter-spacing: {spacing};" in body and size in body, selector
+    assert "letter-spacing: -0.01em" in rule(".stApp .wn-hero-headline")      # big headings: about -1%
     assert "font-weight: 600" in CSS.split(".wn-faq-item > summary {")[1].split("}")[0]
     hero = rule(".stApp .wn-hero-title")
     assert "var(--f-display)" in hero and "calc(var(--t-96) * 0.56)" in hero and "font-weight: 800" in hero

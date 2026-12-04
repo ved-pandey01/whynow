@@ -188,7 +188,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   0% { -webkit-mask-position: 130% 0, 0 0; mask-position: 130% 0, 0 0; }
   100% { -webkit-mask-position: -30% 0, 0 0; mask-position: -30% 0, 0 0; } }
 .stApp .wn-hero-headline { font-family: var(--f-head) !important; font-size: calc(var(--t-56) * 0.6); font-weight: 700; line-height: 1.1;
-  letter-spacing: 0; color: var(--on-dark); margin: 0; padding: 0; white-space: nowrap; }
+  letter-spacing: -0.01em; color: var(--on-dark); margin: 0; padding: 0; white-space: nowrap; }
 .wn-hero-headline span + span { margin-left: 0.28em; }   /* one line on desktop */
 /* Under the search bar: one small grey row (free searches · Try: … · Filters · Change offer) */
 .st-key-wn_quickrow { gap: var(--s1) var(--s2) !important; flex-wrap: wrap; padding-left: var(--s3); position: relative; z-index: 5; }
@@ -351,7 +351,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 .wn-section-sub { font-size: var(--t-18); color: var(--muted); margin: var(--s1) 0 0; }
 .wn-kicker { font-size: var(--t-14); font-weight: 600; color: var(--muted); margin-bottom: var(--s1); }
 .stApp .wn-section h2 { font-family: var(--f-head) !important; font-size: var(--t-48); font-weight: 600; line-height: 1.15;
-  letter-spacing: 0; color: var(--ink); margin: 0; padding: 0; }
+  letter-spacing: -0.01em; color: var(--ink); margin: 0; padding: 0; }
 /* What you get */
 .wn-offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
 .wn-offer-card { background: var(--lavender); border-radius: var(--r-lg); padding: var(--s5); display: flex; flex-direction: column; }
@@ -433,7 +433,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 .wn-modal-box .wn-btn { margin-top: var(--s1); }
 /* "Sample email" page heading */
 .wn-page-head { margin: var(--s2) 0 var(--s3); }
-.stApp .wn-page-head h1 { font-family: var(--f-head) !important; font-size: var(--t-44); font-weight: 600; letter-spacing: 0;
+.stApp .wn-page-head h1 { font-family: var(--f-head) !important; font-size: var(--t-44); font-weight: 600; letter-spacing: -0.01em;
   line-height: 1.1; color: var(--ink); margin: 0; padding: 0; }
 .wn-page-head p { color: var(--muted); font-size: var(--t-16); margin: var(--s1) 0 0; }
 .stApp .wn-foot-col h4 { font-family: var(--f-head) !important; font-size: var(--t-14); font-weight: 600; color: var(--ink);
@@ -565,7 +565,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   color: var(--on-dark); font-weight: 700; font-size: var(--t-20); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .wn-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10px; background: var(--card);
   border: 1px solid var(--line); border-radius: var(--r-md); box-sizing: border-box; }
-.wn-name { font-family: var(--f-head); font-size: var(--t-44); font-weight: 600; letter-spacing: 0; line-height: 1.15; color: var(--ink); }
+.wn-name { font-family: var(--f-head); font-size: var(--t-44); font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; color: var(--ink); }
 .wn-legal { color: var(--muted); font-size: var(--t-14); margin-top: 4px; }
 .wn-what { margin-top: var(--s2); line-height: 1.6; }
 /* "Read more" in the overview: a plain HTML details element, so no scripts are needed */
